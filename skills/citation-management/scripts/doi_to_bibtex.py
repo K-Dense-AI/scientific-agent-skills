@@ -11,7 +11,7 @@ import time
 import json
 import re
 from typing import Optional, List
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, urlsplit
 
 from _common import citation_key, parse_bibtex, render_entry
 
@@ -37,7 +37,7 @@ class DOIConverter:
         # Clean DOI (remove URL prefix if present)
         doi = doi.strip()
         if re.match(r'^https?://(?:dx\.)?doi\.org/', doi, re.IGNORECASE):
-            doi = unquote(re.sub(r'^https?://(?:dx\.)?doi\.org/', '', doi, flags=re.IGNORECASE))
+            doi = unquote(urlsplit(doi).path[1:])
         doi = re.sub(r'^doi:\s*', '', doi, flags=re.IGNORECASE)
         
         # Request BibTeX from CrossRef content negotiation
