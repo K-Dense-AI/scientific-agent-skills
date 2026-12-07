@@ -56,4 +56,6 @@ A database returning no records is not proof that no relevant work exists. A cit
 
 The workflow needs network access and curl; bundled parsing and pagination helpers use Python 3.11+ and the standard library. Many sources work without credentials. Optional NCBI, Semantic Scholar, CORE, or OpenAlex keys affect access or limits, and some services require a real contact email.
 
+MCP-compatible agents can also query PubMed abstracts and citations through [PubMed Biomedical Literature MCP](https://www.mcpstamp.com/free-servers/pubmed-biomedical-literature-mcp/) without needing an NCBI API key.
+
 [Setup and technical instructions](../../skills/paper-lookup/SKILL.md)
