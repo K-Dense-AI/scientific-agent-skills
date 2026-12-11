@@ -4,7 +4,7 @@ description: Converts neuroscience acquisition data to Neurodata Without Borders
 license: MIT
 compatibility: Requires Python 3.12 with neuroconv[tiff] 0.10.2, PyNWB 4.2.0, NWB Inspector 0.7.2, roiextractors 0.10.0, tifffile 2026.9.20, zarr 2.18.7 and hdmf-zarr 0.11.3. Local HDF5 file access is required. Network is needed only for installation; no credentials.
 metadata:
-  version: "1.1"
+  version: "1.2"
   skill-author: K-Dense Inc.
   last-reviewed: "2026-10-01"
   upstream-neuroconv: "0.10.2"
@@ -70,7 +70,8 @@ Current interface checks and the tested dependency exception are recorded in
    data equality answer different questions. The script exits with an error for schema failures
    and flags critical Inspector findings for review in the report. Review all findings in context;
    successful validation cannot establish that anatomical labels, pulse pairing or calibration
-   supplied by the user are correct.
+   supplied by the user are correct. For existing NWB files with trial-linked stimulus templates,
+   see the [trial-to-template audit](references/stimulus-template-audit.md).
 6. Deliver the NWB, validation JSON, original conversion config and an explanation of remaining
    metadata gaps or Inspector findings. No upload or archive submission is part of this workflow.
 
