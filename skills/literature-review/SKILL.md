@@ -5,7 +5,7 @@ allowed-tools: Read Write Edit Bash
 license: MIT license
 compatibility: Python 3.10+ with requests; network for DOI checks and searches. Optional parallel-cli requires Parallel authentication. PDF export needs Pandoc and XeLaTeX; AI schematics need OPENROUTER_API_KEY.
 metadata:
-  version: "1.11"
+  version: "1.12"
   last-reviewed: "2026-09-30"
   skill-author: K-Dense Inc.
   openclaw:
@@ -82,7 +82,7 @@ review is in [references/example_workflow.md](references/example_workflow.md).
 2. **Choose complementary sources**: Justify database and registry coverage for the question; no fixed number of databases guarantees completeness
 3. **Include preprint servers**: Captures latest unpublished findings
 4. **Document everything**: Search strings, dates, result counts for reproducibility — save all parallel-cli output to `sources/`
-5. **Test and refine**: Run pilot searches, review results, adjust search terms
+5. **Test and refine**: Run pilot searches, review results, and adjust search terms. For PubMed pilots, use short concept queries rather than pasting the question. Inspect the query translation for unintended mappings, especially abbreviations; broaden sparse searches before drawing conclusions. Keep the full Boolean strategy for the formal search and record each exact query and count.
 6. **Preserve all eligible records**: Citation counts can order exploratory reading but must not determine eligibility or replace risk-of-bias assessment
 7. **Verify retrieved content**: Extraction can be incomplete; obtain the actual full report, or record it as not retrieved
 
