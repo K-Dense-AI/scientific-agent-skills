@@ -60,15 +60,21 @@ for train_idx, val_idx in skf.split(X, y):
 
 **TimeSeriesSplit**
 - For time series data
-- Respects temporal order
+- Respects row order, but does not check when training labels become available.
+
+For sorted, equally spaced rows with one row per forecast origin, suppose each label becomes available exactly three steps after its row's origin. If fitting must finish strictly before the first validation origin, omit the last three training rows:
+
 ```python
 from sklearn.model_selection import TimeSeriesSplit
 
-tscv = TimeSeriesSplit(n_splits=5)
+horizon_steps = 3
+tscv = TimeSeriesSplit(n_splits=5, gap=horizon_steps)
 for train_idx, val_idx in tscv.split(X):
     X_train, X_val = X[train_idx], X[val_idx]
     y_train, y_val = y[train_idx], y[val_idx]
 ```
+
+Check that the latest training label is available before the first validation forecast. Choose the gap from actual label timing and the fit schedule; `gap` counts rows, not time. For irregular timestamps, varying horizons, grouped series, or delayed reports, enforce the cutoff using actual availability timestamps. Validation features must still be available at their forecast origin.
 
 **GroupKFold**
 - Ensures samples from same group don't appear in both train and validation
