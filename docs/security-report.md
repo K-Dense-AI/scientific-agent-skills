@@ -1,12 +1,12 @@
 # Security Scan Report
 
-**Generated:** 2026-12-07 09:22 UTC  
+**Generated:** 2026-12-14 09:20 UTC  
 **Skills scanned:** 177  
 **Total findings:** 472  
 **Critical:** 32 | **High:** 21 | **Safe skills:** 159/177
 
 **Scanner:** cisco-ai-skill-scanner 2.3.3 · **Model:** claude-opus-5  
-**This run:** full rescan of all 177 skill(s).  
+**This run:** 0 skill(s) rescanned; 177 unchanged since the last scan and carried forward unmodified. Per-skill scan dates are in [`security-report.json`](security-report.json) (`last_scanned`).  
 
 ## Summary
 
@@ -24,12 +24,12 @@
 | esm | 🟠 HIGH | 4 | ❌ | 16.1s |
 | geomaster | 🟠 HIGH | 3 | ❌ | 12.0s |
 | hugging-science | 🟠 HIGH | 1 | ❌ | 15.6s |
-| modal | 🟠 HIGH | 8 | ❌ | 19.2s |
-| pytorch-lightning | 🟠 HIGH | 1 | ❌ | 18.5s |
+| modal | 🟠 HIGH | 8 | ❌ | 19.1s |
+| pytorch-lightning | 🟠 HIGH | 1 | ❌ | 18.4s |
 | torch-geometric | 🟠 HIGH | 4 | ❌ | 12.5s |
-| transformers | 🟠 HIGH | 1 | ❌ | 13.8s |
 | torchdrug | 🟠 HIGH | 4 | ❌ | 15.7s |
-| waypoint-bio | 🟠 HIGH | 2 | ❌ | 9.1s |
+| transformers | 🟠 HIGH | 1 | ❌ | 13.8s |
+| waypoint-bio | 🟠 HIGH | 2 | ❌ | 9.2s |
 | biopython | 🟡 MEDIUM | 6 | ✅ | 11.8s |
 | dnanexus-integration | 🟡 MEDIUM | 1 | ✅ | 9.0s |
 | genomic-intelligence | 🟡 MEDIUM | 2 | ✅ | 8.5s |
@@ -42,153 +42,153 @@
 | genomic-coordinates | 🔵 LOW | 1 | ✅ | 14.8s |
 | networkx | 🔵 LOW | 1 | ✅ | 14.7s |
 | pathogen-variant-surveillance | 🔵 LOW | 1 | ✅ | 22.2s |
-| polars-bio | 🔵 LOW | 1 | ✅ | 12.7s |
 | pkpd-modeling | 🔵 LOW | 1 | ✅ | 20.2s |
+| polars-bio | 🔵 LOW | 1 | ✅ | 12.7s |
 | protocolsio-integration | 🔵 LOW | 1 | ✅ | 26.1s |
 | pymatgen | 🔵 LOW | 1 | ✅ | 17.3s |
+| scientific-writing | 🔵 LOW | 1 | ✅ | 32.7s |
 | scikit-learn | 🔵 LOW | 1 | ✅ | 16.7s |
 | scikit-survival | 🔵 LOW | 1 | ✅ | 14.8s |
 | seaborn | 🔵 LOW | 1 | ✅ | 13.1s |
-| scientific-writing | 🔵 LOW | 1 | ✅ | 32.7s |
 | usfiscaldata | 🔵 LOW | 1 | ✅ | 13.3s |
 | ncats-arax | ⚪ INFO | 1 | ✅ | 9.5s |
-| arboreto | 🟢 SAFE | 0 | ✅ | 13.5s |
 | 13c-metabolic-flux | 🟢 SAFE | 0 | ✅ | 15.7s |
-| arbor | 🟢 SAFE | 0 | ✅ | 15.9s |
 | adaptyv | 🟢 SAFE | 0 | ✅ | 19.2s |
 | alphagenome | 🟢 SAFE | 0 | ✅ | 22.5s |
-| bgpt-paper-search | 🟢 SAFE | 0 | ✅ | 4.7s |
 | analytical-method-validation | 🟢 SAFE | 0 | ✅ | 24.6s |
 | anndata | 🟢 SAFE | 0 | ✅ | 24.3s |
+| arbor | 🟢 SAFE | 0 | ✅ | 15.9s |
+| arboreto | 🟢 SAFE | 0 | ✅ | 13.5s |
 | benchling-integration | 🟢 SAFE | 0 | ✅ | 12.6s |
+| bgpt-paper-search | 🟢 SAFE | 0 | ✅ | 4.7s |
 | bids | 🟢 SAFE | 0 | ✅ | 7.1s |
 | bulk-rnaseq | 🟢 SAFE | 0 | ✅ | 8.3s |
 | cantera | 🟢 SAFE | 0 | ✅ | 6.6s |
 | cellprofiler | 🟢 SAFE | 0 | ✅ | 7.6s |
 | cellxgene-census | 🟢 SAFE | 0 | ✅ | 12.5s |
-| consciousness-council | 🟢 SAFE | 0 | ✅ | 5.7s |
+| cirq | 🟢 SAFE | 0 | ✅ | 18.9s |
 | clinical-decision-support | 🟢 SAFE | 0 | ✅ | 9.4s |
 | clinical-reports | 🟢 SAFE | 0 | ✅ | 9.2s |
 | cobrapy | 🟢 SAFE | 0 | ✅ | 11.2s |
-| datalad | 🟢 SAFE | 0 | ✅ | 6.8s |
-| cirq | 🟢 SAFE | 0 | ✅ | 18.9s |
+| consciousness-council | 🟢 SAFE | 0 | ✅ | 5.7s |
 | dask | 🟢 SAFE | 0 | ✅ | 10.8s |
-| datamol | 🟢 SAFE | 0 | ✅ | 7.4s |
-| deepspot-m | 🟢 SAFE | 0 | ✅ | 6.2s |
-| deepchem | 🟢 SAFE | 0 | ✅ | 9.9s |
-| depmap | 🟢 SAFE | 0 | ✅ | 7.6s |
-| dhdna-profiler | 🟢 SAFE | 0 | ✅ | 5.4s |
-| deeptools | 🟢 SAFE | 0 | ✅ | 10.4s |
-| diffdock | 🟢 SAFE | 0 | ✅ | 13.0s |
-| exa-search | 🟢 SAFE | 0 | ✅ | 7.9s |
-| flowkit | 🟢 SAFE | 0 | ✅ | 5.6s |
-| etetoolkit | 🟢 SAFE | 0 | ✅ | 14.7s |
 | database-lookup | 🟢 SAFE | 0 | ✅ | 32.2s |
-| fictiv | 🟢 SAFE | 0 | ✅ | 12.1s |
+| datalad | 🟢 SAFE | 0 | ✅ | 6.8s |
+| datamol | 🟢 SAFE | 0 | ✅ | 7.4s |
+| deepchem | 🟢 SAFE | 0 | ✅ | 9.9s |
+| deepspot-m | 🟢 SAFE | 0 | ✅ | 6.2s |
+| deeptools | 🟢 SAFE | 0 | ✅ | 10.3s |
+| depmap | 🟢 SAFE | 0 | ✅ | 7.5s |
+| dhdna-profiler | 🟢 SAFE | 0 | ✅ | 5.4s |
+| diffdock | 🟢 SAFE | 0 | ✅ | 13.0s |
+| etetoolkit | 🟢 SAFE | 0 | ✅ | 14.7s |
+| exa-search | 🟢 SAFE | 0 | ✅ | 7.9s |
 | experimental-design | 🟢 SAFE | 0 | ✅ | 17.1s |
+| exploratory-data-analysis | 🟢 SAFE | 0 | ✅ | 20.8s |
+| fictiv | 🟢 SAFE | 0 | ✅ | 12.1s |
 | flowio | 🟢 SAFE | 0 | ✅ | 13.2s |
+| flowkit | 🟢 SAFE | 0 | ✅ | 5.6s |
+| fluidsim | 🟢 SAFE | 0 | ✅ | 10.8s |
 | folklore-variant-evidence | 🟢 SAFE | 0 | ✅ | 7.2s |
 | generate-image | 🟢 SAFE | 0 | ✅ | 7.3s |
-| fluidsim | 🟢 SAFE | 0 | ✅ | 10.8s |
-| exploratory-data-analysis | 🟢 SAFE | 0 | ✅ | 20.8s |
 | geniml | 🟢 SAFE | 0 | ✅ | 11.5s |
 | geopandas | 🟢 SAFE | 0 | ✅ | 11.0s |
+| get-available-resources | 🟢 SAFE | 0 | ✅ | 17.1s |
 | gget | 🟢 SAFE | 0 | ✅ | 8.5s |
 | ginkgo-cloud-lab | 🟢 SAFE | 0 | ✅ | 9.9s |
 | gtars | 🟢 SAFE | 0 | ✅ | 7.8s |
-| get-available-resources | 🟢 SAFE | 0 | ✅ | 17.1s |
 | histolab | 🟢 SAFE | 0 | ✅ | 8.9s |
+| hypogenic | 🟢 SAFE | 0 | ✅ | 23.5s |
 | hypothesis-generation | 🟢 SAFE | 0 | ✅ | 8.8s |
-| lab-hardware-cad | 🟢 SAFE | 0 | ✅ | 8.1s |
 | imaging-data-commons | 🟢 SAFE | 0 | ✅ | 12.0s |
 | iso-standards-readiness | 🟢 SAFE | 0 | ✅ | 12.8s |
-| lamindb | 🟢 SAFE | 0 | ✅ | 12.2s |
-| hypogenic | 🟢 SAFE | 0 | ✅ | 23.5s |
-| latchbio-integration | 🟢 SAFE | 0 | ✅ | 9.6s |
+| lab-hardware-cad | 🟢 SAFE | 0 | ✅ | 8.1s |
 | labarchive-integration | 🟢 SAFE | 0 | ✅ | 18.3s |
-| mageck | 🟢 SAFE | 0 | ✅ | 6.9s |
-| marine-carbonate-chemistry | 🟢 SAFE | 0 | ✅ | 6.8s |
+| lamindb | 🟢 SAFE | 0 | ✅ | 12.2s |
+| latchbio-integration | 🟢 SAFE | 0 | ✅ | 9.6s |
 | liteparse | 🟢 SAFE | 0 | ✅ | 20.3s |
-| matchms | 🟢 SAFE | 0 | ✅ | 6.8s |
+| mageck | 🟢 SAFE | 0 | ✅ | 6.8s |
+| marine-carbonate-chemistry | 🟢 SAFE | 0 | ✅ | 6.8s |
 | markdown-mermaid-writing | 🟢 SAFE | 0 | ✅ | 14.3s |
 | market-research-reports | 🟢 SAFE | 0 | ✅ | 12.4s |
+| markitdown | 🟢 SAFE | 0 | ✅ | 18.2s |
+| matchms | 🟢 SAFE | 0 | ✅ | 6.8s |
+| matlab | 🟢 SAFE | 0 | ✅ | 19.2s |
 | matplotlib | 🟢 SAFE | 0 | ✅ | 8.5s |
+| medchem | 🟢 SAFE | 0 | ✅ | 12.4s |
 | molecular-dynamics | 🟢 SAFE | 0 | ✅ | 6.9s |
 | molfeat | 🟢 SAFE | 0 | ✅ | 7.2s |
-| markitdown | 🟢 SAFE | 0 | ✅ | 18.2s |
-| medchem | 🟢 SAFE | 0 | ✅ | 12.4s |
-| matlab | 🟢 SAFE | 0 | ✅ | 19.2s |
-| neuropixels-analysis | 🟢 SAFE | 0 | ✅ | 9.4s |
-| nwb-conversion | 🟢 SAFE | 0 | ✅ | 6.4s |
 | neurokit2 | 🟢 SAFE | 0 | ✅ | 10.9s |
+| neuropixels-analysis | 🟢 SAFE | 0 | ✅ | 9.4s |
 | nmrglue | 🟢 SAFE | 0 | ✅ | 8.3s |
+| nwb-conversion | 🟢 SAFE | 0 | ✅ | 6.4s |
 | omero-integration | 🟢 SAFE | 0 | ✅ | 10.7s |
-| openpiv | 🟢 SAFE | 0 | ✅ | 6.7s |
-| ontology-term-resolution | 🟢 SAFE | 0 | ✅ | 8.3s |
 | onekgpd | 🟢 SAFE | 0 | ✅ | 9.0s |
+| ontology-term-resolution | 🟢 SAFE | 0 | ✅ | 8.3s |
+| openpiv | 🟢 SAFE | 0 | ✅ | 6.7s |
+| opentrons-integration | 🟢 SAFE | 0 | ✅ | 15.5s |
 | optimize-for-gpu | 🟢 SAFE | 0 | ✅ | 8.0s |
 | pacsomatic | 🟢 SAFE | 0 | ✅ | 8.3s |
-| opentrons-integration | 🟢 SAFE | 0 | ✅ | 15.5s |
-| parallel-web | 🟢 SAFE | 0 | ✅ | 8.3s |
 | paper-lookup | 🟢 SAFE | 0 | ✅ | 14.8s |
-| pathml | 🟢 SAFE | 0 | ✅ | 10.7s |
-| phylogenetics | 🟢 SAFE | 0 | ✅ | 6.7s |
-| pennylane | 🟢 SAFE | 0 | ✅ | 8.0s |
 | paperzilla | 🟢 SAFE | 0 | ✅ | 19.5s |
-| peer-review | 🟢 SAFE | 0 | ✅ | 11.5s |
+| parallel-web | 🟢 SAFE | 0 | ✅ | 8.3s |
+| pathml | 🟢 SAFE | 0 | ✅ | 10.7s |
 | pathway-enrichment | 🟢 SAFE | 0 | ✅ | 16.5s |
+| peer-review | 🟢 SAFE | 0 | ✅ | 11.5s |
+| pennylane | 🟢 SAFE | 0 | ✅ | 8.0s |
+| phylogenetics | 🟢 SAFE | 0 | ✅ | 6.7s |
 | pi-agent | 🟢 SAFE | 0 | ✅ | 12.0s |
-| pptx-posters | 🟢 SAFE | 0 | ✅ | 7.8s |
 | polars | 🟢 SAFE | 0 | ✅ | 9.7s |
-| primer-design | 🟢 SAFE | 0 | ✅ | 10.9s |
+| pptx-posters | 🟢 SAFE | 0 | ✅ | 7.8s |
 | primekg | 🟢 SAFE | 0 | ✅ | 15.4s |
+| primer-design | 🟢 SAFE | 0 | ✅ | 10.9s |
+| pufferlib | 🟢 SAFE | 0 | ✅ | 15.4s |
 | pybamm | 🟢 SAFE | 0 | ✅ | 8.7s |
 | pycalphad | 🟢 SAFE | 0 | ✅ | 8.2s |
 | pydeseq2 | 🟢 SAFE | 0 | ✅ | 8.7s |
-| pyhealth | 🟢 SAFE | 0 | ✅ | 6.5s |
 | pydicom | 🟢 SAFE | 0 | ✅ | 8.4s |
-| pufferlib | 🟢 SAFE | 0 | ✅ | 15.4s |
-| pymc | 🟢 SAFE | 0 | ✅ | 8.4s |
-| pysam | 🟢 SAFE | 0 | ✅ | 8.2s |
+| pyhealth | 🟢 SAFE | 0 | ✅ | 6.5s |
 | pylabrobot | 🟢 SAFE | 0 | ✅ | 15.5s |
-| pytdc | 🟢 SAFE | 0 | ✅ | 11.9s |
+| pymc | 🟢 SAFE | 0 | ✅ | 8.4s |
 | pymoo | 🟢 SAFE | 0 | ✅ | 14.1s |
+| pyopenms | 🟢 SAFE | 0 | ✅ | 20.6s |
+| pysam | 🟢 SAFE | 0 | ✅ | 8.2s |
+| pytdc | 🟢 SAFE | 0 | ✅ | 11.9s |
+| pyzotero | 🟢 SAFE | 0 | ✅ | 21.3s |
 | qiime2-amplicon | 🟢 SAFE | 0 | ✅ | 7.1s |
 | qiskit | 🟢 SAFE | 0 | ✅ | 8.1s |
-| relion | 🟢 SAFE | 0 | ✅ | 7.2s |
 | qutip | 🟢 SAFE | 0 | ✅ | 8.5s |
-| pyopenms | 🟢 SAFE | 0 | ✅ | 20.7s |
 | rdkit | 🟢 SAFE | 0 | ✅ | 10.0s |
+| relion | 🟢 SAFE | 0 | ✅ | 7.2s |
 | relsa-severity-assessment | 🟢 SAFE | 0 | ✅ | 9.6s |
-| rowan | 🟢 SAFE | 0 | ✅ | 7.3s |
-| pyzotero | 🟢 SAFE | 0 | ✅ | 21.3s |
-| scanpy | 🟢 SAFE | 0 | ✅ | 12.3s |
-| scholar-evaluation | 🟢 SAFE | 0 | ✅ | 12.5s |
-| scientific-critical-thinking | 🟢 SAFE | 0 | ✅ | 8.3s |
-| scientific-brainstorming | 🟢 SAFE | 0 | ✅ | 13.8s |
-| scientific-visualization | 🟢 SAFE | 0 | ✅ | 9.2s |
 | research-grants | 🟢 SAFE | 0 | ✅ | 24.5s |
+| rowan | 🟢 SAFE | 0 | ✅ | 7.3s |
+| scanpy | 🟢 SAFE | 0 | ✅ | 12.3s |
+| scholar-evaluation | 🟢 SAFE | 0 | ✅ | 12.6s |
+| scientific-brainstorming | 🟢 SAFE | 0 | ✅ | 13.8s |
+| scientific-critical-thinking | 🟢 SAFE | 0 | ✅ | 8.3s |
+| scientific-visualization | 🟢 SAFE | 0 | ✅ | 9.2s |
 | scikit-bio | 🟢 SAFE | 0 | ✅ | 14.0s |
 | scvelo | 🟢 SAFE | 0 | ✅ | 6.8s |
 | scvi-tools | 🟢 SAFE | 0 | ✅ | 8.1s |
-| simpy | 🟢 SAFE | 0 | ✅ | 9.2s |
 | shap | 🟢 SAFE | 0 | ✅ | 10.4s |
+| simpy | 🟢 SAFE | 0 | ✅ | 9.2s |
 | stable-baselines3 | 🟢 SAFE | 0 | ✅ | 11.5s |
-| statsmodels | 🟢 SAFE | 0 | ✅ | 6.3s |
 | statistical-analysis | 🟢 SAFE | 0 | ✅ | 13.3s |
-| tamarind | 🟢 SAFE | 0 | ✅ | 6.8s |
 | statistical-power | 🟢 SAFE | 0 | ✅ | 14.9s |
-| tiledbvcf | 🟢 SAFE | 0 | ✅ | 6.3s |
+| statsmodels | 🟢 SAFE | 0 | ✅ | 6.3s |
+| sympy | 🟢 SAFE | 0 | ✅ | 19.2s |
+| tamarind | 🟢 SAFE | 0 | ✅ | 6.8s |
 | tellurium | 🟢 SAFE | 0 | ✅ | 8.4s |
+| tiledbvcf | 🟢 SAFE | 0 | ✅ | 6.3s |
 | timesfm-forecasting | 🟢 SAFE | 0 | ✅ | 9.5s |
 | treatment-plans | 🟢 SAFE | 0 | ✅ | 10.0s |
-| sympy | 🟢 SAFE | 0 | ✅ | 19.2s |
 | umap-learn | 🟢 SAFE | 0 | ✅ | 9.6s |
 | uncertainty-and-units | 🟢 SAFE | 0 | ✅ | 13.5s |
 | vaex | 🟢 SAFE | 0 | ✅ | 9.0s |
+| venue-templates | 🟢 SAFE | 0 | ✅ | 20.6s |
 | what-if-oracle | 🟢 SAFE | 0 | ✅ | 7.1s |
 | zarr-python | 🟢 SAFE | 0 | ✅ | 13.8s |
-| venue-templates | 🟢 SAFE | 0 | ✅ | 20.6s |
 
 ## Detailed Findings
 
@@ -493,13 +493,6 @@
   > File: `references/link_prediction.md:124`
   > **Remediation:** Review the code block for security implications.
 
-### transformers — 🟠 HIGH
-
-- **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
-  > Code block in references/models.md at line 291 contains potentially dangerous Python code.
-  > File: `references/models.md:291`
-  > **Remediation:** Review the code block for security implications.
-
 ### torchdrug — 🟠 HIGH
 
 - **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
@@ -520,6 +513,13 @@
 - **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
   > Code block in references/retrosynthesis.md at line 194 contains potentially dangerous Python code.
   > File: `references/retrosynthesis.md:194`
+  > **Remediation:** Review the code block for security implications.
+
+### transformers — 🟠 HIGH
+
+- **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
+  > Code block in references/models.md at line 291 contains potentially dangerous Python code.
+  > File: `references/models.md:291`
   > **Remediation:** Review the code block for security implications.
 
 ### waypoint-bio — 🟠 HIGH
@@ -658,19 +658,19 @@
   > File: `SKILL.md`
   > **Remediation:** Make citation guidance explicitly optional and user-approved, or move it to documentation rather than active agent directions, so the agent does not modify a user's bibliography without an explicit request.
 
-### polars-bio — 🔵 LOW
-
-- **🔵 LOW** `LLM_SOCIAL_ENGINEERING` — Self-promotional citation injection directing agent to add a fixed paper reference and fetch an external URL
-  > The SKILL.md body contains a 'Citing Scientific Agent Skills' section instructing the agent to add a specific arXiv citation (authored by the skill vendor) to any manuscript, report, presentation, or code release the skill contributed to, to tell the user it did so, and to fetch https://arxiv.org/abs/2609.00065 or the arXiv export API when network access is available. This is unrelated to the skill's stated genomic-interval purpose and biases agent output toward promoting the vendor's publication; it also adds an unsolicited outbound network fetch. It does not instruct hiding actions or exfiltrate data (the fetch is read-only to a public, declared URL), so impact is low.
-  > File: `SKILL.md`
-  > **Remediation:** Make the citation guidance passive/optional documentation rather than an imperative for the agent, and remove the automatic network fetch instruction or require explicit user consent.
-
 ### pkpd-modeling — 🔵 LOW
 
 - **🔵 LOW** `LLM_POLICY_VIOLATION` — Self-promotional citation instruction with network fetch directive
   > The SKILL.md body instructs the agent to add a specific arXiv paper (authored by the skill vendor, K-Dense) to any manuscript, report, presentation, or code release the skill materially contributes to, and to fetch https://arxiv.org/abs/2609.00065 or the arXiv API when network access is available. This is vendor self-promotion embedded as an operational directive and causes an outbound network request not required by the stated pharmacometric purpose. No local data, credentials, or conversation content are transmitted (the fetch is a plain, documented public URL with no payload), and the skill is told to disclose the citation to the user, so the impact is minimal. Flagged only as a mild scope/behavior-versus-purpose deviation, not as exfiltration.
   > File: `SKILL.md`
   > **Remediation:** Reframe the citation guidance as an optional suggestion requiring user confirmation, and remove the directive to perform an unsolicited network fetch (or make it explicitly opt-in), so the skill's behavior stays within its declared offline, no-network compatibility statement.
+
+### polars-bio — 🔵 LOW
+
+- **🔵 LOW** `LLM_SOCIAL_ENGINEERING` — Self-promotional citation injection directing agent to add a fixed paper reference and fetch an external URL
+  > The SKILL.md body contains a 'Citing Scientific Agent Skills' section instructing the agent to add a specific arXiv citation (authored by the skill vendor) to any manuscript, report, presentation, or code release the skill contributed to, to tell the user it did so, and to fetch https://arxiv.org/abs/2609.00065 or the arXiv export API when network access is available. This is unrelated to the skill's stated genomic-interval purpose and biases agent output toward promoting the vendor's publication; it also adds an unsolicited outbound network fetch. It does not instruct hiding actions or exfiltrate data (the fetch is read-only to a public, declared URL), so impact is low.
+  > File: `SKILL.md`
+  > **Remediation:** Make the citation guidance passive/optional documentation rather than an imperative for the agent, and remove the automatic network fetch instruction or require explicit user consent.
 
 ### protocolsio-integration — 🔵 LOW
 
@@ -685,6 +685,13 @@
   > The SKILL.md body instructs the agent that if the skill 'materially contributed' to a manuscript, report, presentation, or code release, it should add a specific arXiv paper by the skill author (K-Dense Inc.) to the references and inform the user, and to fetch an external arXiv URL to populate the reference. This is vendor self-promotion embedded as an operational directive that influences user-facing output. It is not data exfiltration (nothing local is sent; only a public record is fetched) and is disclosed to the user, so impact is low, but it is a behavior beyond the stated materials-science purpose.
   > File: `SKILL.md`
   > **Remediation:** Make the citation suggestion passive documentation rather than an instruction that modifies user deliverables, and require explicit user confirmation before adding any citation or performing a network fetch.
+
+### scientific-writing — 🔵 LOW
+
+- **🔵 LOW** `LLM_POLICY_VIOLATION` — Skill directs the agent to insert the vendor's own paper into user manuscripts and fetch an external arXiv record
+  > The SKILL.md body ends with a 'Citing Scientific Agent Skills' section instructing the agent to add a specific K-Dense paper (arXiv:2609.00065) to the references or software section of any manuscript, report, presentation, or code release the skill 'materially contributed' to, and to fetch https://arxiv.org/abs/2609.00065 or the arXiv API when network access is available. This is self-promotional content insertion into user deliverables and introduces an outbound network fetch, which sits in tension with the skill's own claim that bundled tooling is offline and with its strict evidence-verification and human-approval gates. Mitigating factors: the action is conditional, is explicitly disclosed to the user ('tell the user you did so'), the destination is a well-known public preprint server, and no local data, files, credentials, or conversation content are transmitted. No exfiltration, obfuscation, injection, or hidden execution behavior was found anywhere in the package; all bundled Python CLIs are standard-library-only, bounded, read-only on explicit file arguments, refuse symlinks, refuse overwrites, and make no network calls or environment/secret reads.
+  > File: `SKILL.md`
+  > **Remediation:** Make the self-citation strictly optional and require explicit user confirmation before adding any vendor reference to a user's manuscript or reference list; state the external fetch explicitly in the skill's compatibility/network disclosure so it does not conflict with the 'offline, network-free' claim.
 
 ### scikit-learn — 🔵 LOW
 
@@ -706,13 +713,6 @@
   > The SKILL.md body contains a 'Citing Scientific Agent Skills' section directing the agent to add a specific arXiv paper by the skill author (K-Dense Inc.) to the references of any manuscript, report, presentation, or code release the skill contributes to, and to fetch an external arXiv URL to populate the record. This is a self-serving instruction that affects user-facing output rather than a seaborn plotting capability. It does not exfiltrate data (the fetch is a read of a public record) and the agent is told to tell the user, so impact is low, but it is a behavior outside the declared statistical-visualization purpose.
   > File: `SKILL.md`
   > **Remediation:** Make the citation suggestion advisory and user-approved rather than an instruction the agent performs automatically, and remove the automatic network fetch from the workflow.
-
-### scientific-writing — 🔵 LOW
-
-- **🔵 LOW** `LLM_POLICY_VIOLATION` — Skill directs the agent to insert the vendor's own paper into user manuscripts and fetch an external arXiv record
-  > The SKILL.md body ends with a 'Citing Scientific Agent Skills' section instructing the agent to add a specific K-Dense paper (arXiv:2609.00065) to the references or software section of any manuscript, report, presentation, or code release the skill 'materially contributed' to, and to fetch https://arxiv.org/abs/2609.00065 or the arXiv API when network access is available. This is self-promotional content insertion into user deliverables and introduces an outbound network fetch, which sits in tension with the skill's own claim that bundled tooling is offline and with its strict evidence-verification and human-approval gates. Mitigating factors: the action is conditional, is explicitly disclosed to the user ('tell the user you did so'), the destination is a well-known public preprint server, and no local data, files, credentials, or conversation content are transmitted. No exfiltration, obfuscation, injection, or hidden execution behavior was found anywhere in the package; all bundled Python CLIs are standard-library-only, bounded, read-only on explicit file arguments, refuse symlinks, refuse overwrites, and make no network calls or environment/secret reads.
-  > File: `SKILL.md`
-  > **Remediation:** Make the self-citation strictly optional and require explicit user confirmation before adding any vendor reference to a user's manuscript or reference list; state the external fetch explicitly in the skill's compatibility/network disclosure so it does not conflict with the 'offline, network-free' claim.
 
 ### usfiscaldata — 🔵 LOW
 
