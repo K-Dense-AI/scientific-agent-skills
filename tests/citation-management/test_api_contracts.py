@@ -109,6 +109,13 @@ class MetadataEndpointTests(unittest.TestCase):
         self.assertEqual(get.call_args.kwargs['headers']['Accept'], 'application/x-bibtex')
         self.assertEqual(_common.parse_bibtex(entry)[0]['key'], 'Doe2026study')
 
+    def test_resolver_url_uses_only_its_encoded_path(self):
+        converter = doi_to_bibtex.DOIConverter()
+        bib = '@article{key, title={A study}, year={2026}}'
+        with patch.object(converter.session, 'get', return_value=response(text=bib)) as get:
+            converter.doi_to_bibtex('https://dx.doi.org/10.1234/a%23b%3Fc?source=library#cite')
+        self.assertEqual(get.call_args.args[0], 'https://doi.org/10.1234/a%23b%3Fc')
+
     def test_doi_negotiation_rejects_html(self):
         converter = doi_to_bibtex.DOIConverter()
         with patch.object(converter.session, 'get', return_value=response(text='<html>Captcha</html>')):
