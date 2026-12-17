@@ -186,6 +186,18 @@ class LinearityTests(unittest.TestCase):
         )
         self.assertGreater(abs(linear["r"]), abs(curved["r"]))
 
+    def test_series_in_different_orders_are_paired_by_label(self) -> None:
+        x = pd.Series([1.0, 2.0, 3.0, 4.0], index=list("abcd"))
+        y = (2 * x).iloc[::-1]
+        result = assumption_checks.check_linearity(x, y, plot=False)
+        self.assertAlmostEqual(result["r"], 1.0)
+
+    def test_series_with_different_labels_are_rejected(self) -> None:
+        x = pd.Series([1.0, 2.0, 3.0, 4.0], index=list("abcd"))
+        y = pd.Series([2.0, 4.0, 6.0, 8.0], index=list("abce"))
+        with self.assertRaises(ValueError):
+            assumption_checks.check_linearity(x, y, plot=False)
+
 
 class ComprehensiveCheckTests(unittest.TestCase):
     def test_the_combined_check_reports_on_every_assumption(self) -> None:
