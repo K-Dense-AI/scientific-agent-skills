@@ -103,6 +103,9 @@ packages = []
 [skills.paperzilla]
 packages = []
 
+[skills.rbai-scholar]
+packages = []
+
 [skills.bgpt-paper-search]
 packages = []
 
