@@ -167,8 +167,15 @@ def check_linearity(x: Union[np.ndarray, pd.Series], y: Union[np.ndarray, pd.Ser
                     x_name: str = "X", y_name: str = "Y", plot: bool = True) -> Dict:
     """Simple-regression scatter/residual plots; Pearson r does not test linearity.
 
-    Rows missing either variable are omitted together, preserving pairing.
+    Rows missing either variable are omitted together, preserving pairing. When
+    both inputs are pandas Series, their indices must already be identical and
+    aligned; otherwise a ValueError is raised.
     """
+    if isinstance(x, pd.Series) and isinstance(y, pd.Series) and not x.index.equals(y.index):
+        raise ValueError(
+            "x and y Series must have identical, aligned indices; "
+            "align them (e.g. y.reindex(x.index)) or pass arrays for positional pairing"
+        )
     x, y = _array(x), _array(y)
     if len(x) != len(y):
         raise ValueError("x and y must have the same length and aligned rows")
