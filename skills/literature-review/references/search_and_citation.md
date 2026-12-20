@@ -6,10 +6,7 @@ illustrative discovery recipes, not executed searches or complete corpora.
 
 ## Supplementary web search
 
-Parallel CLI 0.9.3 supports the flags below. Authenticate with `parallel-cli auth`
-or `PARALLEL_API_KEY`; installation and authentication are described in the
-[official CLI guide](https://docs.parallel.ai/integrations/cli). It is optional
-for the review workflow and may incur provider charges.
+Parallel CLI 0.9.3 supports the flags below. Run `parallel-cli login` to sign in or set `PARALLEL_API_KEY`. Run `parallel-cli auth` to check your sign-in status. The CLI is optional for the review workflow and may incur provider charges. [Official CLI guide](https://docs.parallel.ai/integrations/cli)
 
 ```bash
 mkdir -p sources
