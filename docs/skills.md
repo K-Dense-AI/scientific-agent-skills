@@ -1,6 +1,6 @@
 # Scientific Skills
 
-This checkout contains **177 skills**. The catalog below groups skills by domain. Summaries mirror each skill's
+This checkout contains **178 skills**. The catalog below groups skills by domain. Summaries mirror each skill's
 current `description`; open its linked `SKILL.md` for setup, tested versions, workflows,
 and limitations. Browse the [illustrated skill guides](skill-guides/README.md) for
 scientist-facing explanations, or see [workflow examples](examples.md) for ways to combine them.
@@ -192,6 +192,7 @@ scientist-facing explanations, or see [workflow examples](examples.md) for ways 
 - **[SymPy](../skills/sympy/SKILL.md)** - Performs exact symbolic mathematics with SymPy for algebra, calculus, equation solving, symbolic linear algebra, physics, and lambdify or LaTeX code generation. Use when a task needs symbolic results, explicit assumptions, or exact arithmetic; use NumPy or SciPy for purely numerical workloads.
 
 ### Data Analysis & Visualization
+- **[City2Graph](../skills/city2graph/SKILL.md)** - Builds, combines, and analyses urban and spatial networks in Python with City2Graph: streets, buildings, public transport, zones, points of interest, and mobility flows, separately or as one multi-layer graph. Accepts local GIS files, GeoDataFrames, and CSV tables, Overture Maps, GTFS, and GBFS, and generates GTFS from OpenStreetMap or custom route tables when no feed exists. Use for isochrones, travel times and access to facilities, centrality, road-closure and transit scenarios, urban form, proximity and contiguity graphs, spatial weights, commuting and migration flows, or conversion between GeoPandas, NetworkX, and PyTorch Geometric. Not for raster or satellite imagery, or for graphs without a spatial component.
 - **[Dask](../skills/dask/SKILL.md)** - Scales pandas, NumPy, and custom Python research workflows beyond memory or across clusters with Dask. Covers DataFrames, Arrays, Bags, Futures, chunking, schedulers, and distributed diagnostics. Use for partitioned file processing, scientific array computation, or parallel tasks whose memory and dependency structure require Dask.
 - **[GeoMaster](../skills/geomaster/SKILL.md)** - Supports geospatial research workflows for remote sensing, vector and raster GIS, spatial statistics, terrain and network analysis, and machine learning for Earth observation. Use when processing satellite imagery, aligning coordinate systems and raster grids, accessing STAC catalogs, analyzing geospatial time series, or implementing scientific GIS workflows in Python, R, Julia, JavaScript, C++, Java, Go, or Rust.
 - **[GeoPandas](../skills/geopandas/SKILL.md)** - Guidance and local audit tools for Python workflows that directly use GeoPandas GeoSeries, GeoDataFrame, spatial operations, or vector-data I/O.
