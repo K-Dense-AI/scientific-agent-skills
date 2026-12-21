@@ -4,7 +4,7 @@ description: Guided statistical analysis for research data - test selection, ass
 license: MIT license
 compatibility: Requires Python 3.12+ and the documented isolated scientific Python environment; network access only for installation and documentation.
 metadata:
-  version: "2.0"
+  version: "2.1"
   last-reviewed: "2026-10-01"
   skill-author: K-Dense Inc.
 ---
@@ -122,7 +122,7 @@ print(result['recommendation'])
 - A non-significant Shapiro/Levene result does not verify normality/equal variance. There is no universal n=30 robustness rule; tails, skewness, imbalance, dependence and the target estimator matter.
 - For paired t-tests diagnose differences; for regression inspect residuals. Rank tests change the question and retain assumptions.
 - Prespecify Welch for independent mean comparisons; use Games-Howell pairwise comparisons when appropriate to a heteroscedastic one-way design. Regression HC3 addresses heteroscedasticity, not clustering, confounding or a wrong mean model.
-- The helper rejects infinities, undersized or degenerate samples, reports omitted NaNs, retains original outlier positions, and rejects missing group labels. No binary Shapiro verdict is returned above 5000 observations, where its p-value may be inaccurate.
+- The helper rejects infinities, undersized or degenerate samples, reports omitted NaNs, retains original outlier positions, and rejects missing group labels. `check_linearity` pairs two Series by index label: reordered labels are aligned before pairing, and Series whose labels do not match are rejected. Pass plain arrays to pair by position instead. No binary Shapiro verdict is returned above 5000 observations, where its p-value may be inaccurate.
 - Grouped output uses `outliers_per_group`; legacy `is_normal`/`is_homogeneous` and the `Normal` table label mean only non-rejection. Independence is established through design review, never this helper. Pass `ordered=True` to regression diagnostics only for meaningful row order; Durbin-Watson is descriptive without a universal cutoff.
 
 See [assumptions and diagnostics](references/assumptions_and_diagnostics.md).
