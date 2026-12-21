@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Python 3.11+ and uv for pinned examples. Bundled CLIs are network-free and load Matplotlib, Pillow, or pypdf only when needed. Plotly static export with Kaleido v1 requires a compatible Chrome/Chromium installation.
 allowed-tools: Read Write Edit Bash Glob Grep
 metadata:
-  version: "1.4"
+  version: "1.5"
   last-reviewed: "2026-10-01"
   skill-author: K-Dense Inc.
 ---
@@ -176,7 +176,9 @@ Use an opaque explicit background unless transparency is required; blending agai
 3. Compare against a dated publisher snapshot.
 4. View at final size in the manuscript/web context.
 5. Manually review fonts, embedded rasters, clipping, legends, scale bars, image integrity, caption, alt text, and source data.
-6. Re-check the live target-journal page immediately before upload.
+   Read the rendering warnings, including any produced during save. A successful export can still replace missing glyphs with boxes. If Matplotlib reports `Glyph ... missing from font`, inspect affected labels in the exported file. Use a font with the missing glyphs or spell out the symbol without changing its meaning. Re-export, check that the warning is gone, and reopen the output to confirm the fix.
+6. Open the final rendered file for every figure you describe, including each panel you discuss. Base claims about trends, comparisons, and visible features on what you inspected, not on the plotting code or an export report. Log how many figures you inspected and flag any you could not open; do not describe those figures as if you saw them.
+7. Re-check the live target-journal page immediately before upload.
 
 ## Pinned snapshot
 
