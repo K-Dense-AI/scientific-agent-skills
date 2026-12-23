@@ -1,0 +1,10 @@
+##gff-version 3
+# Synthetic two-transcript GFF3 fixture with a shared multi-parent exon.
+chr1	.	gene	1001	1500	.	+	.	ID=gene1;Name=GENE1
+chr1	.	mRNA	1001	1300	.	+	.	ID=txA;Parent=gene1
+chr1	.	mRNA	1001	1500	.	+	.	ID=txB;Parent=gene1
+chr1	.	exon	1001	1100	.	+	.	Parent=txA,txB
+chr1	.	CDS	1051	1100	.	+	0	Parent=txA,txB
+chr1	.	exon	1201	1300	.	+	.	Parent=txA
+chr1	.	CDS	1251	1300	.	+	2	Parent=txA
+chr1	.	exon	1401	1500	.	+	.	Parent=txB
