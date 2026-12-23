@@ -2,10 +2,10 @@
 name: experimental-design
 description: Designs experiments and studies BEFORE data is collected — choosing a design, randomizing, blocking, and laying out treatment combinations so results are interpretable. Use whenever someone is planning a study, asks how to assign subjects/samples to groups, mentions randomization, blocking, stratification, controls, factorial or fractional-factorial designs, design of experiments (DOE), screening many factors, response-surface optimization, crossover or repeated-measures or split-plot designs, cluster/group randomization, Latin squares, plate layouts, batch/run-order effects, replication vs. pseudoreplication, or sequential/adaptive/group-sequential designs. Trigger even for informal phrasings like "how should I set up this experiment", "how do I avoid confounding", "what's the best way to test these 6 factors", or "assign these mice to conditions". For computing the sample size or power once the design is chosen, use statistical-power; for analyzing data already collected, use statistical-analysis.
 allowed-tools: Read Write Edit Bash
-compatibility: Requires Python >=3.12 with numpy, pandas, and pydoe 1.5.0 (DOE matrices). Network access is needed only to install packages; no credentials are required.
+compatibility: Requires Python >=3.12 with numpy, pandas, and pydoe 1.5.0 (DOE matrices); the allocation audit CLI uses only the standard library. Network access is needed only to install packages; no credentials are required.
 license: MIT license
 metadata:
-  version: "1.5"
+  version: "1.6"
   last-reviewed: "2026-09-30"
   skill-author: K-Dense Inc.
 ---
@@ -182,6 +182,30 @@ generators, reading the alias structure, and choosing resolution. These wrappers
 shuffle globally: for split plots, plates, or a CCD run in separate batches, retain
 block IDs and randomize only within the permitted structure.
 
+### Auditing a realized allocation schedule - `scripts/audit_allocation.py`
+
+After generating and exporting a schedule CSV, audit the realized allocation
+before unblinding. The script is standard-library only and reads the CSV
+directly:
+
+```bash
+python scripts/audit_allocation.py allocation_schedule.csv \
+  --ratio treatment=2,control=1 --block-col block --stratum-col stratum \
+  --unit-col unit_id --covariate baseline_weight
+```
+
+It reports arm counts and proportion deviations against the target allocation
+(equal by default, or explicit `arm=weight` pairs), checks each complete block
+against the ratio and treats a smaller final block as `partial` only when no arm
+exceeds its full-block allowance, checks per-stratum proportions, and computes
+pairwise standardized mean differences for numeric covariates (missing values
+ignored pairwise and counted). Default tolerances are 0.05 absolute proportion
+deviation and |SMD| <= 0.10; override with `--proportion-tolerance` and
+`--smd-threshold`. Exit codes: 0 no flags, 1 balance flag(s), 2 invalid input.
+`--format json` emits the full report. This audits realized balance only; it
+does not check whether the randomization sequence was unpredictable or
+concealed.
+
 ---
 
 ## The mistakes that ruin studies
@@ -241,9 +265,12 @@ These are structural — they can't be fixed in analysis, only in design.
 - `scripts/randomization.py` — seeded allocation schedules: `simple_randomization`,
   `block_randomization`, `stratified_block_randomization`, `cluster_randomization`,
   `assign_factorial_runs`, `arm_balance`.
-- `scripts/doe_designs.py` — DOE matrices in real units: `full_factorial`,
+- `scripts/doe_designs.py` - DOE matrices in real units: `full_factorial`,
   `two_level_factorial`, `fractional_factorial`, `plackett_burman`,
   `central_composite`, `box_behnken`, `latin_hypercube`.
+- `scripts/audit_allocation.py` - standard-library CLI auditing an exported
+  schedule CSV for arm, block, stratum, and numeric covariate balance
+  (`audit_schedule`, `parse_ratio`, `read_schedule`, `format_text`).
 
 ### References
 - `references/randomization_and_blocking.md` — randomization methods, blocking,
