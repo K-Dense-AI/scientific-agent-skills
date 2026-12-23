@@ -138,15 +138,18 @@ def parcel_stats(
     min_clear: float = 0.6,
     clear_classes: Iterable[int] = CLEAR_SCL,
 ) -> list[dict]:
-    """Per-parcel, per-date statistics over clear pixels.
+    """Per-parcel, per-date statistics over usable pixels.
+
+    A pixel is usable on a date when its SCL class is clear and every requested
+    band (and NDVI, when computed) is finite.
 
     Parameters
     ----------
     labels : (y, x) int array, 0 outside parcels, k+1 inside ``parcel_ids[k]``.
     reflectance : band name -> (t, y, x) reflectance arrays.
     scl : (t, y, x) SCL classes.
-    min_clear : a (parcel, date) is kept only if at least this fraction of the
-        parcel's valid pixels is clear.
+    min_clear : a (parcel, date) is kept only if at least this fraction of all
+        the parcel's pixels is usable.
 
     Returns one dict per kept (parcel, date) with ``n_pixels``, ``n_clear``,
     ``clear_fraction``, ``<band>_mean`` and, when B04 and B08 are present,
@@ -157,24 +160,28 @@ def parcel_stats(
     has_ndvi = "B04" in reflectance and "B08" in reflectance
     for t, day in enumerate(dates):
         clear_t = clear_mask(scl[t], clear_classes)
-        valid_t = np.isfinite(np.asarray(scl[t], dtype="float64")) & (np.asarray(scl[t]) != 0)
         vi = ndvi(reflectance["B04"][t], reflectance["B08"][t]) if has_ndvi else None
+        usable_t = clear_t.copy()
+        for arr in reflectance.values():
+            usable_t &= np.isfinite(arr[t])
+        if vi is not None:
+            usable_t &= np.isfinite(vi)
         for k, pid in enumerate(parcel_ids):
             inside = labels == k + 1
-            n_valid = int((inside & valid_t).sum())
-            use = inside & clear_t
+            n_pixels = int(inside.sum())
+            use = inside & usable_t
             n_clear = int(use.sum())
-            if n_valid == 0 or n_clear / n_valid < min_clear:
+            if n_clear == 0 or n_clear / n_pixels < min_clear:
                 continue
-            row = {"parcel_id": pid, "date": day, "n_pixels": int(inside.sum()),
-                   "n_clear": n_clear, "clear_fraction": round(n_clear / n_valid, 4)}
+            row = {"parcel_id": pid, "date": day, "n_pixels": n_pixels,
+                   "n_clear": n_clear, "clear_fraction": round(n_clear / n_pixels, 4)}
             for band, arr in reflectance.items():
-                row[f"{band}_mean"] = float(np.nanmean(arr[t][use]))
+                row[f"{band}_mean"] = float(np.mean(arr[t][use]))
             if vi is not None:
                 v = vi[use]
-                row["ndvi_mean"] = float(np.nanmean(v))
-                row["ndvi_median"] = float(np.nanmedian(v))
-                row["ndvi_std"] = float(np.nanstd(v))
+                row["ndvi_mean"] = float(np.mean(v))
+                row["ndvi_median"] = float(np.median(v))
+                row["ndvi_std"] = float(np.std(v))
             rows.append(row)
     return rows
 

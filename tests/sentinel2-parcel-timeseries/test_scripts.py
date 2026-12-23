@@ -19,6 +19,7 @@ import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 import pytest
 
@@ -160,6 +161,30 @@ class ParcelStatsTests(unittest.TestCase):
         expected = np.mean([(0.50 - 0.05) / 0.55, 0.25 / 0.35, 0.25 / 0.35])
         self.assertAlmostEqual(row["ndvi_mean"], expected)
 
+    def test_missing_reflectance_lowers_the_coverage(self) -> None:
+        # four SCL-clear pixels, but only one has data in both bands
+        labels = np.array([[1, 1], [1, 1]])
+        red = np.array([[[0.05, np.nan], [np.nan, 0.05]]])
+        nir = np.array([[[0.30, 0.30], [0.30, np.nan]]])
+        scl = np.full((1, 2, 2), 4.0)
+        args = (labels, ["A"], {"B04": red, "B08": nir}, scl, ["2024-06-01"])
+        self.assertEqual(s2.parcel_stats(*args), [])
+        row = s2.parcel_stats(*args, min_clear=0.25)[0]
+        self.assertEqual((row["n_pixels"], row["n_clear"]), (4, 1))
+        self.assertAlmostEqual(row["clear_fraction"], 0.25)
+
+    def test_all_missing_band_is_rejected(self) -> None:
+        reflectance = dict(self.reflectance, B11=np.full((2, 4, 4), np.nan))
+        rows = s2.parcel_stats(self.labels, ["A", "B"], reflectance, self.scl,
+                               ["2024-06-01", "2024-06-06"], min_clear=0.0)
+        self.assertEqual(rows, [])
+
+    def test_pixels_outside_the_swath_count_against_coverage(self) -> None:
+        self.scl[0, :, 3] = 0.0                  # all of parcel B is no-data on date 1
+        self.scl[0, 0, 3] = 4.0                  # except one pixel
+        kept = {(r["parcel_id"], r["date"]) for r in self.rows()}
+        self.assertNotIn(("B", "2024-06-01"), kept)
+
     def test_parcel_without_pixels_yields_no_rows(self) -> None:
         rows = s2.parcel_stats(self.labels, ["A", "B", "C"], self.reflectance, self.scl,
                                ["2024-06-01", "2024-06-06"])
@@ -260,8 +285,54 @@ class ParcelValidationTests(unittest.TestCase):
             table.to_csv(path, index=False)
             X, y, groups, used = m.load_csv(str(path), "parcel_id", "label", "_m04$")
         self.assertEqual(used, ["ndvi_m04"])
-        self.assertFalse(np.isnan(X).any())      # missing value filled
+        self.assertTrue(np.isnan(X[1, 0]))       # left for the in-fold imputer
         self.assertEqual(groups.tolist(), ["a", "a", "b", "b"])
+
+    def test_held_out_values_cannot_change_the_training_imputation(self) -> None:
+        m = cv()
+        # both classes remain in training whichever parcel is held out
+        y = np.array([0, 0, 1, 1, 0, 0, 0, 0, 1, 1])
+        groups = np.array(["a", "a", "c", "c", "b", "b", "b", "b", "d", "d"])
+
+        def medians_without_b(held_out: float) -> list:
+            X = np.array([0.0, np.nan, 0.0, 0.0] + [held_out] * 4 + [0.0, 0.0]).reshape(-1, 1)
+            seen = {}
+
+            def fit_predict(X_train, y_train, X_test):
+                model = m.make_estimator("logistic").fit(X_train, y_train)
+                seen[len(X_test)] = model[0].statistics_.tolist()
+                return model.predict_proba(X_test)[:, 1]
+
+            # only parcel b has four pixels, so seen[4] is the fold holding it out
+            m.leave_one_parcel_out(X, y, groups, fit_predict)
+            return seen[4]
+
+        self.assertEqual(medians_without_b(100.0), [0.0])
+        self.assertEqual(medians_without_b(-500.0), [0.0])
+
+    def test_both_models_accept_missing_values(self) -> None:
+        m = cv()
+        X, y, groups = m.synthetic_parcels(n_parcels=6, pixels=5, seed=1)
+        X = X.copy()
+        X[::4, 0] = np.nan
+        for name in ("rf", "logistic"):
+            with self.subTest(model=name):
+                prob = m.leave_one_parcel_out(X, y, groups, m.make_model(name))
+                self.assertFalse(np.isnan(prob).any())
+
+    def test_permutation_test_uses_the_unrounded_auc(self) -> None:
+        m = cv()
+        X = (np.arange(6) / 5).reshape(-1, 1)
+        y = np.array([1, 0, 0, 0, 1, 1])         # parcel AUC is 2/3
+        groups = np.array(list("abcdef"))
+
+        def identity(name, seed=0):
+            return lambda X_train, y_train, X_test: X_test[:, 0]
+
+        with mock.patch.object(m, "make_model", identity):
+            result = m.report(X, y, groups, "logistic", 200, False, 0)
+        self.assertEqual(result["parcel_auc_leave_one_parcel_out"], 0.667)
+        self.assertAlmostEqual(result["permutation_p_value"], 0.3582, places=4)
 
 
 if __name__ == "__main__":

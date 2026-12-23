@@ -92,7 +92,9 @@ Observed on two 5 ha test parcels in the Gharb plain (Morocco):
 ```
 
 The CSV has one row per kept parcel and date: `parcel_id`, `date`, `tile`, `n_pixels`,
-`n_clear`, `clear_fraction`, `<band>_mean`, `ndvi_mean`, `ndvi_median`, `ndvi_std`. Dates where
+`n_clear`, `clear_fraction`, `<band>_mean`, `ndvi_mean`, `ndvi_median`, `ndvi_std`. `n_clear`
+counts pixels that are clear in SCL and have data in every requested band; `clear_fraction` is
+`n_clear / n_pixels`. Dates where
 a parcel is cloudy are absent for that parcel, so series have different lengths. Use
 `--tile 30STD` to force a tile, `--min-clear` to change the clear-fraction rule and a smaller
 `--time-chunk` when memory is short. Over June 2024, the same 13 parcel-dates extracted from

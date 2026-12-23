@@ -109,26 +109,39 @@ def permutation_pvalue(X: np.ndarray, y: np.ndarray, groups: np.ndarray,
         shuffled = rng.permutation(label)
         y_perm = shuffled[parcel_of_pixel]
         null[b] = parcel_auc(leave_one_parcel_out(X, y_perm, groups, fit_predict), y_perm, groups)
-    return float((1 + np.sum(null >= observed)) / (1 + n_permutations)), null
+    ties_or_above = null >= observed - 1e-12   # equal AUCs can differ in the last bit
+    return float((1 + np.sum(ties_or_above)) / (1 + n_permutations)), null
 
 
-def make_model(name: str, seed: int = 0) -> FitPredict:
-    """fit_predict closure for a random forest or a standardised logistic regression."""
+def make_estimator(name: str, seed: int = 0):
+    """Unfitted pipeline: median imputation, then a random forest or logistic regression.
+
+    Imputation is a pipeline step so that each fold (and each permutation refit)
+    learns its medians from the training parcels only.
+    """
     from sklearn.ensemble import RandomForestClassifier
+    from sklearn.impute import SimpleImputer
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
 
+    imputer = SimpleImputer(strategy="median", keep_empty_features=True)
+    if name == "rf":
+        return make_pipeline(imputer, RandomForestClassifier(
+            n_estimators=200, class_weight="balanced", min_samples_leaf=5, n_jobs=1,
+            random_state=seed))
+    if name == "logistic":
+        return make_pipeline(imputer, StandardScaler(),
+                             LogisticRegression(max_iter=2000, class_weight="balanced"))
+    raise ValueError(f"unknown model {name!r}")
+
+
+def make_model(name: str, seed: int = 0) -> FitPredict:
+    """fit_predict closure for a random forest or a standardised logistic regression."""
+
     def fit_predict(X_train, y_train, X_test):
-        if name == "rf":
-            model = RandomForestClassifier(n_estimators=200, class_weight="balanced",
-                                           min_samples_leaf=5, n_jobs=1, random_state=seed)
-        elif name == "logistic":
-            model = make_pipeline(StandardScaler(),
-                                  LogisticRegression(max_iter=2000, class_weight="balanced"))
-        else:
-            raise ValueError(f"unknown model {name!r}")
-        return model.fit(X_train, y_train).predict_proba(X_test)[:, 1]
+        model = make_estimator(name, seed).fit(X_train, y_train)
+        return model.predict_proba(X_test)[:, 1]
 
     return fit_predict
 
@@ -164,7 +177,7 @@ def load_csv(path: str, group_col: str, label_col: str, features: str | None):
     if not candidates:
         raise SystemExit("no numeric feature column selected")
     X = table[candidates].to_numpy(float)
-    X = np.where(np.isfinite(X), X, np.nanmedian(X, axis=0))   # simple, fold-independent fill
+    X = np.where(np.isfinite(X), X, np.nan)   # left missing: imputed inside each training fold
     return X, table[label_col].to_numpy(), table[group_col].astype(str).to_numpy(), candidates
 
 
@@ -177,14 +190,14 @@ def report(X, y, groups, model: str, permutations: int, compare_leaky: bool, see
         raise SystemExit(f"need at least 2 parcels of each class, got {per_class}: with one parcel "
                          "of a class, leaving it out leaves a training set with a single class")
     prob = leave_one_parcel_out(X, y, groups, fit_predict)
+    auc = parcel_auc(prob, y, groups)   # full precision for inference, rounded for display
     result = {"pixels": len(y), "parcels": n_parcels, "model": model,
-              "parcel_auc_leave_one_parcel_out": round(parcel_auc(prob, y, groups), 3)}
+              "parcel_auc_leave_one_parcel_out": round(auc, 3)}
     if compare_leaky:
         leaky = random_pixel_cv(X, y, fit_predict, seed=seed)
         result["parcel_auc_random_pixel_split_LEAKY"] = round(parcel_auc(leaky, y, groups), 3)
     if permutations:
-        p, null = permutation_pvalue(X, y, groups, fit_predict,
-                                     result["parcel_auc_leave_one_parcel_out"], permutations, seed)
+        p, null = permutation_pvalue(X, y, groups, fit_predict, auc, permutations, seed)
         result["permutation_p_value"] = round(p, 4)
         result["null_auc_95th_percentile"] = round(float(np.quantile(null, 0.95)), 3)
     return result

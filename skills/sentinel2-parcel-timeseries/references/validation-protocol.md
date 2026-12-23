@@ -67,8 +67,9 @@ that break the correlation, or model the site factor explicitly.
   a different model.
 - **Leakage through preprocessing.** Anything fitted on the data (scalers, feature selection,
   imputation by class, thresholds chosen on results) must be fitted inside each training fold.
-  `parcel_group_cv.py` fills missing values with a column median over all rows, which uses no
-  label and is fold-independent; anything supervised belongs in the model pipeline.
+  Median imputation counts too: held-out parcels must not influence the values used to fill
+  training data. `parcel_group_cv.py` fits its imputer inside the model pipeline, on the
+  training parcels of each fold and of each permutation refit.
 - **Labels mixed within a parcel.** `parcel_table()` raises when one parcel carries two labels,
   which usually reveals a join on the wrong key.
 

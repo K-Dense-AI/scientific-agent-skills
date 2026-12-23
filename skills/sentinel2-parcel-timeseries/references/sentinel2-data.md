@@ -78,8 +78,9 @@ than 0.15 below both neighbours) or a smoother (Savitzky-Golay, Whittaker) on th
 
 ## Per-parcel keep rule
 
-A (parcel, date) is kept when the clear pixels are at least `--min-clear` (default 0.6) of the
-parcel's valid pixels. A parcel mean over a few clear pixels in a mostly cloudy parcel is
+A (parcel, date) is kept when the usable pixels (clear in SCL, with data in every requested
+band) are at least `--min-clear` (default 0.6) of all the parcel's pixels, so a parcel partly
+outside the swath is not reported as fully covered. A parcel mean over a few clear pixels in a mostly cloudy parcel is
 dominated by cloud edges and adjacency effects. Lower the threshold for small parcels only
 after checking the resulting series.
 
