@@ -5,7 +5,7 @@ allowed-tools: Read Write Edit Bash WebSearch WebFetch
 license: MIT License
 compatibility: Requires Python 3.9+ with requests. Google Scholar search additionally needs scholarly. Needs network access to api.openalex.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, doi.org, export.arxiv.org, and api.datacite.org.
 metadata:
-  version: "2.3"
+  version: "2.4"
   last-reviewed: "2026-09-30"
   skill-author: K-Dense Inc.
   openclaw:
@@ -135,6 +135,21 @@ python scripts/format_bibtex.py references.bib --output clean.bib --rekey --dedu
 Writing is opt-in: without `--output` (or `--in-place`) the result goes to
 stdout and the input file is left alone. Use `--rekey` when merging results
 from several sources, so the same paper collapses to one entry.
+
+To hand a cleaned bibliography to Pandoc, Quarto, Zotero, or another CSL-JSON
+consumer, convert it locally without network access:
+
+```bash
+python scripts/bibtex_to_csl_json.py references.bib --output references.csl.json
+```
+
+The converter maps entry types, parses author/editor/translator names (including
+corporate names in braces), converts `year`/`month`/`day` to CSL `issued`
+date-parts, normalizes page ranges, DOI/URL wrappers, and common LaTeX accents
+and punctuation, and rejects duplicate citation keys. It is a metadata mapping,
+not a TeX engine or a BibTeX validator: complex macros and unusual entry types
+should be checked against the rendered output. `--indent 0` emits compact JSON;
+see [`references/script_reference.md`](references/script_reference.md).
 
 ### Phase 4: Citation Validation
 
