@@ -5,8 +5,8 @@ allowed-tools: Read Write Edit Bash
 compatibility: Requires Python >=3.12 with statsmodels, scipy, numpy, pandas, and matplotlib. Optional comparison uses pingouin; survival extensions use lifelines (requires pandas<3). Installation needs network access unless packages are cached. Calculations run locally without credentials.
 license: MIT license
 metadata:
-  version: "1.3"
-  last-reviewed: "2026-10-01"
+  version: "1.4"
+  last-reviewed: "2026-12-23"
   skill-author: K-Dense Inc.
 ---
 
@@ -105,6 +105,27 @@ Supported `test=` values: `t_ind` (two independent means), `t_paired`/`t_one` (p
 
 ---
 
+## Time-to-event endpoints: closed-form log-rank planning
+
+For a first-pass two-arm survival trial plan under proportional hazards, `scripts/survival_power.py` converts an event target into participants using an explicit accrual and follow-up model. It implements the Schoenfeld (1983) log-rank event formula (default) and the more conservative Freedman (1982) approximation, then divides by the event probability implied by exponential survival, the control median, uniform accrual, administrative censoring, and optional loss to follow-up. It uses only the standard library.
+
+```bash
+python scripts/survival_power.py --hr 0.7 --median-survival 24 \
+  --accrual 18 --followup 12 --loss-probability 0.10
+# -> Schoenfeld events 247; n1=324, n2=324 (total 648), achieved power 0.801
+```
+
+```python
+from survival_power import plan_survival_trial
+plan = plan_survival_trial(hr=0.7, median_survival=24, accrual=18,
+                           followup=12, loss_probability=0.10)
+plan["required_events"], plan["n1"], plan["n2"], plan["achieved_power"]
+```
+
+The result names every assumption and returns the event probabilities, unrounded event target, integer arm sizes with `n2 = ceil(allocation * n1)`, expected events, and achieved power. It is not a substitute for simulation or a statistician when hazards are non-proportional, accrual is non-uniform, dropout differs by arm, or interim analyses spend alpha; use `scripts/simulate_power.py` for those designs.
+
+---
+
 ## When analytical assumptions do not fit: simulate
 
 Use an analytical method when its design and assumptions match the planned analysis. For **logistic/Poisson regression, mixed-effects / repeated-measures models, cluster-randomized trials, survival analysis, mediation, or multi-way interactions**, simulation is often useful when available approximations omit material design features. The logic is always the same three steps:
@@ -189,6 +210,7 @@ The numerical example above does not establish that d = 0.50 is clinically impor
 
 ### Scripts
 - `scripts/power.py` — unified closed-form interface (`sample_size`, `power`, `mde`, `power_curve`) over statsmodels/SciPy for all standard tests.
+- `scripts/survival_power.py` — standard-library log-rank planning (`plan_survival_trial`, `events_schoenfeld`, `events_freedman`, `logrank_power`, `event_probability`): converts required events into integer arm sizes under exponential survival, uniform accrual, and loss to follow-up.
 - `scripts/simulate_power.py` — Monte Carlo power harness with `simulate_power()` and `find_sample_size()`, plus worked examples (two-group, logistic regression, cluster-randomized, linear mixed model).
 
 ### References
