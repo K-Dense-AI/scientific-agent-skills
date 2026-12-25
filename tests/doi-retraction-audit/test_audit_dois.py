@@ -108,5 +108,60 @@ class AuditDoisTests(unittest.TestCase):
             self.assertEqual(rc, 0)
 
 
+    def test_mixed_fences_partial_outage_and_compound_surnames(self) -> None:
+        md = (
+            "```markdown\n"
+            "~~~\n"
+            "10.1000/inside-backtick-with-tildes\n"
+            "```\n"
+            "Real prose citation: 10.1038/nature12373\n"
+            "~~~\n"
+            "10.1000/inside-tilde-fence\n"
+            "~~~\n"
+        )
+        self.assertEqual(audit_dois.extract_dois(md), ["10.1038/nature12373"])
+
+        mock = {
+            "10.1000/partial": {
+                "crossref_status": 200,
+                "crossref": {"message": {"title": ["Partial"], "issued": {"date-parts": [[2024]]}}},
+                "openalex_status": 429,
+                "openalex": None,
+            },
+            "10.1000/compound": {
+                "crossref_status": 404,
+                "crossref": None,
+                "openalex_status": 200,
+                "openalex": {
+                    "is_retracted": False,
+                    "publication_year": 2023,
+                    "authorships": [{"author": {"display_name": "P. De Santis"}}],
+                },
+            },
+            "10.1000/substring": {
+                "crossref_status": 404,
+                "crossref": None,
+                "openalex_status": 200,
+                "openalex": {
+                    "is_retracted": False,
+                    "publication_year": 2023,
+                    "authorships": [{"author": {"display_name": "Xin Liu"}}],
+                },
+            },
+        }
+        r_partial = audit_dois.audit_doi("10.1000/partial", None, "test", mock)
+        self.assertEqual(r_partial["status"], "NETWORK_ERROR")
+
+        r_compound = audit_dois.audit_doi(
+            "10.1000/compound", {"year": 2023, "first_author": "De Santis"}, "test", mock
+        )
+        self.assertEqual(r_compound["status"], "VERIFIED")
+
+        r_sub = audit_dois.audit_doi(
+            "10.1000/substring", {"year": 2023, "first_author": "Li"}, "test", mock
+        )
+        self.assertEqual(r_sub["status"], "METADATA_MISMATCH")
+
+
 if __name__ == "__main__":
     unittest.main()

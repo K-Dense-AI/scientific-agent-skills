@@ -20,14 +20,41 @@ BIB_FIELD_RE = re.compile(r"(\w+)\s*=\s*(?:\{([^{}]*)\}|\"([^\"]*)\"|(\d{4}))")
 
 
 def strip_fenced_blocks(text: str) -> str:
-    """Remove Markdown fenced code blocks and ignored lines."""
-    no_fences = re.sub(r"(?:```|~~~)[\s\S]*?(?:```|~~~)", "", text)
-    kept = [
-        line
-        for line in no_fences.splitlines()
-        if "verify-citations: ignore" not in line
-    ]
+    """Remove CommonMark fenced code blocks (matching char & length) and ignored lines."""
+    kept: list[str] = []
+    fence_char = ""
+    fence_len = 0
+    for line in text.splitlines():
+        stripped = line.lstrip(" ")
+        indent = len(line) - len(stripped)
+        if not fence_char:
+            if indent <= 3 and (stripped.startswith("```") or stripped.startswith("~~~")):
+                ch = stripped[0]
+                run = len(stripped) - len(stripped.lstrip(ch))
+                rest = stripped[run:]
+                if ch == "~" or "`" not in rest:
+                    fence_char = ch
+                    fence_len = run
+                    continue
+            if "verify-citations: ignore" not in line:
+                kept.append(line)
+        else:
+            if indent <= 3 and stripped.startswith(fence_char * fence_len):
+                run = len(stripped) - len(stripped.lstrip(fence_char))
+                if run >= fence_len and stripped[run:].strip() == "":
+                    fence_char = ""
+                    fence_len = 0
     return "\n".join(kept)
+
+
+def author_surname_matches(claimed_surname: str, reg_author: str, source: str) -> bool:
+    claimed_tokens = re.findall(r"[^\W_]+(?:-[^\W_]+)*", claimed_surname.lower())
+    reg_tokens = re.findall(r"[^\W_]+(?:-[^\W_]+)*", reg_author.lower())
+    if not claimed_tokens or not reg_tokens:
+        return True
+    if source == "openalex":
+        return len(reg_tokens) >= len(claimed_tokens) and reg_tokens[-len(claimed_tokens):] == claimed_tokens
+    return claimed_tokens == reg_tokens
 
 
 def normalize_doi(raw: str) -> str:
@@ -133,17 +160,21 @@ def audit_doi(
         cr_code, cr_data = fetch_json(f"https://api.crossref.org/works/{enc}", user_agent)
         oa_code, oa_data = fetch_json(f"https://api.openalex.org/works/https://doi.org/{enc}", user_agent)
 
+    cr_ok = cr_code == 200 and isinstance(cr_data, dict)
+    oa_ok = oa_code == 200 and isinstance(oa_data, dict)
+    cr_err = cr_code not in (200, 404)
+    oa_err = oa_code not in (200, 404)
+
     if cr_code == 404 and oa_code == 404:
         return {"doi": doi, "status": "NOT_FOUND", "issues": ["DOI not found in Crossref or OpenAlex"]}
-    if cr_code != 200 and oa_code != 200:
-        return {"doi": doi, "status": "NETWORK_ERROR", "issues": [f"Registry lookup failed (cr={cr_code}, oa={oa_code})"]}
 
     retracted = False
     title = ""
     reg_year: int | None = None
     reg_author = ""
+    reg_author_source = ""
 
-    if cr_code == 200 and isinstance(cr_data, dict):
+    if cr_ok and isinstance(cr_data, dict):
         msg = cr_data.get("message", cr_data)
         retracted = retracted or is_crossref_retracted(msg)
         titles = msg.get("title") or []
@@ -156,8 +187,10 @@ def audit_doi(
         authors = msg.get("author") or []
         if authors:
             reg_author = str(authors[0].get("family", "")).strip()
+            if reg_author:
+                reg_author_source = "crossref"
 
-    if oa_code == 200 and isinstance(oa_data, dict):
+    if oa_ok and isinstance(oa_data, dict):
         retracted = retracted or bool(oa_data.get("is_retracted"))
         if not title:
             title = str(oa_data.get("title") or "")
@@ -167,23 +200,29 @@ def audit_doi(
             authorships = oa_data.get("authorships") or []
             if authorships:
                 dname = str((authorships[0].get("author") or {}).get("display_name") or "").strip()
-                reg_author = dname.split()[-1] if dname else ""
+                if dname:
+                    reg_author = dname
+                    reg_author_source = "openalex"
 
     issues: list[str] = []
     if retracted:
         issues.append("Publication flagged as retracted in scholarly registry")
 
+    if cr_err or oa_err or (not cr_ok and not oa_ok):
+        issues.append(f"Registry lookup incomplete (cr={cr_code}, oa={oa_code})")
+
     if claim:
         cy = claim.get("year")
         if cy and reg_year and abs(cy - reg_year) > 1:
             issues.append(f"Year drift: BibTeX={cy}, registry={reg_year}")
-        ca = (claim.get("first_author") or "").strip().lower()
-        ra = reg_author.strip().lower()
-        if ca and ra and ca != ra:
+        ca = (claim.get("first_author") or "").strip()
+        if ca and reg_author and not author_surname_matches(ca, reg_author, reg_author_source or "crossref"):
             issues.append(f"First-author drift: BibTeX={claim.get('first_author')}, registry={reg_author}")
 
     if retracted:
         status = "RETRACTED"
+    elif cr_err or oa_err or (not cr_ok and not oa_ok):
+        status = "NETWORK_ERROR"
     elif issues:
         status = "METADATA_MISMATCH"
     else:
