@@ -42,7 +42,7 @@ The installed package contains tested scripts for common questions. This prints 
 python -c "import aerosandbox; print(aerosandbox.__path__[0] + '/.agents/skills/aerosandbox/examples')"
 ```
 
-If one of them answers the question at hand, read it first, then copy it and change its inputs. The text at its top says what it assumes and leaves out, and it ends with a second calculation that checks the result. They are also on [GitHub](https://github.com/peterdsharpe/AeroSandbox/tree/master/aerosandbox/.agents/skills/aerosandbox/examples).
+If one of them answers the question at hand, read it first, then copy it and change its inputs. The text at its top says what it assumes and leaves out, and it ends with a second calculation that checks the result. They are also on [GitHub](https://github.com/peterdsharpe/AeroSandbox/tree/main/aerosandbox/.agents/skills/aerosandbox/examples).
 
 | Script | Question it answers |
 |---|---|
