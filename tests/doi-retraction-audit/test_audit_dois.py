@@ -118,6 +118,9 @@ class AuditDoisTests(unittest.TestCase):
             "~~~\n"
             "10.1000/inside-tilde-fence\n"
             "~~~\n"
+            "> ```\n"
+            "> 10.1000/inside-blockquoted-fence\n"
+            "> ```\n"
         )
         self.assertEqual(audit_dois.extract_dois(md), ["10.1038/nature12373"])
 
