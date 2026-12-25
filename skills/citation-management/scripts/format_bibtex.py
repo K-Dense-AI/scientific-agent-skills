@@ -142,7 +142,8 @@ class BibTeXFormatter:
         distinct papers get a letter suffix.
         """
         rekeyed = []
-        used = {}
+        used = set()
+        counts = {}
 
         for entry in entries:
             fields = entry['fields']
@@ -151,13 +152,20 @@ class BibTeXFormatter:
                 fields.get('year', ''),
                 fields.get('title', ''),
             )
-            if base in used:
-                used[base] += 1
-                # 'a' is the original, so the second occurrence becomes 'b'.
-                new_key = f'{base}{chr(ord("a") + used[base])}'
-            else:
-                used[base] = 0
-                new_key = base
+            new_key = base
+            count = counts.get(base, 1)
+            # A suffix can itself be part of another entry's title word.
+            while new_key in used:
+                count += 1
+                # The bare key occupies "a". Continue after "z" with "aa", "ab", ...
+                n = count
+                suffix = ''
+                while n:
+                    n, digit = divmod(n - 1, 26)
+                    suffix = chr(ord('a') + digit) + suffix
+                new_key = base + suffix
+            counts[base] = count
+            used.add(new_key)
 
             updated = dict(entry)
             updated['key'] = new_key
