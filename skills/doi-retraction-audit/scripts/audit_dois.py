@@ -21,7 +21,7 @@ BIB_FIELD_RE = re.compile(r"(\w+)\s*=\s*(?:\{([^{}]*)\}|\"([^\"]*)\"|(\d{4}))")
 
 def strip_fenced_blocks(text: str) -> str:
     """Remove Markdown fenced code blocks and ignored lines."""
-    no_fences = re.sub(r"```[\s\S]*?```", "", text)
+    no_fences = re.sub(r"(?:```|~~~)[\s\S]*?(?:```|~~~)", "", text)
     kept = [
         line
         for line in no_fences.splitlines()
@@ -135,7 +135,7 @@ def audit_doi(
 
     if cr_code == 404 and oa_code == 404:
         return {"doi": doi, "status": "NOT_FOUND", "issues": ["DOI not found in Crossref or OpenAlex"]}
-    if cr_code not in (200, 404) and oa_code not in (200, 404):
+    if cr_code != 200 and oa_code != 200:
         return {"doi": doi, "status": "NETWORK_ERROR", "issues": [f"Registry lookup failed (cr={cr_code}, oa={oa_code})"]}
 
     retracted = False
@@ -179,7 +179,7 @@ def audit_doi(
             issues.append(f"Year drift: BibTeX={cy}, registry={reg_year}")
         ca = (claim.get("first_author") or "").strip().lower()
         ra = reg_author.strip().lower()
-        if ca and ra and ca not in ra and ra not in ca:
+        if ca and ra and ca != ra:
             issues.append(f"First-author drift: BibTeX={claim.get('first_author')}, registry={reg_author}")
 
     if retracted:
