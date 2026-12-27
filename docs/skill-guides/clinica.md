@@ -12,7 +12,7 @@ This skill helps choose a pipeline, write a command the installed version accept
 
 - **Which scans does this study really contain?** Count the available modalities per visit before processing.
 - **Which pipeline fits the question?** Choose between linear, volume, surface and diffusion processing.
-- **Do two groups differ?** Compare cortical thickness, grey matter or PET uptake, with covariates.
+- **Do two groups differ?** Compare grey matter or PET uptake, with covariates.
 
 ## What you bring
 
@@ -45,7 +45,7 @@ Provide a study you are authorised to use, with its images and clinical tables, 
 
 **An output file existing does not mean the processing worked.** Review images for registration and segmentation errors. The volume statistics pipeline produces uncorrected maps first; correct for multiple comparisons before reporting. Results are for research, not diagnosis.
 
-The skill does not provide study access, and ADNI 4 is not supported by the converter. Its command syntax was checked against Clinica 0.12.0. Only the linear T1 pipeline was run, on one synthetic scan; no pipeline was run on real scans.
+The skill does not provide study access, and ADNI 4 is not supported by the converter. Its command syntax was checked against Clinica 0.12.0. Only the linear T1 pipeline and voxel-based classification were run, both on synthetic images; nothing was run on real scans. Surface-based group statistics do not work in Clinica 0.12.0, and the skill says so.
 
 ## Get started
 

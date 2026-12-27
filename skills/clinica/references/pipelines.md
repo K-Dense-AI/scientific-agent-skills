@@ -7,7 +7,7 @@
 | `t1-linear`, `flair-linear` | ANTs 2.2.0+, or `--use-antspy` |
 | `pet-linear` | ANTs 2.2.0+ (no ANTsPy option) |
 | `t1-volume`, `pet-volume`, `statistics-volume` | SPM standalone and the MATLAB Runtime |
-| `t1-freesurfer`, `statistics-surface` | FreeSurfer 6+ |
+| `t1-freesurfer` | FreeSurfer 6+ |
 | `pet-surface` | FreeSurfer 6+, SPM standalone, PETPVC (its docs page also lists FSL) |
 | `dwi-preprocessing-using-t1` | FSL 6.0.1+, ANTs, MRtrix3, Convert3D |
 | `dwi-preprocessing-using-phasediff-fmap` | FSL 6.0.1+, ANTs, MRtrix3 |
@@ -66,7 +66,8 @@ clinica run pet-volume ./bids ./caps ADCN FDG PONS -np 4
 `ADCN` is a group label you choose (letters and digits only). It names the DARTEL template built from these subjects,
 which needs at least two images. Reuse the same label in `pet-volume`, but not for a second `t1-volume` run: if the
 template exists, `t1-volume` segments the images, then warns and ends normally without running the later steps. To process
-new subjects with an existing template, use `t1-volume-existing-template`. Regional values are in `t1/spm/dartel/group-ADCN/atlas_statistics/*.tsv`.
+new subjects with an existing template, use `t1-volume-existing-template`. Regional values are in `t1/spm/dartel/group-ADCN/atlas_statistics/*.tsv`. With Python 3.11 or later, these names
+contain `space-T1AndPetVolumeAtlasName.AAL2` instead of `space-AAL2`.
 
 For partial volume correction, pass `-psf psf.tsv` with columns `participant_id`, `session_id`, `acq_label`, `psf_x`,
 `psf_y`, `psf_z` (mm). `acq_label` must match the file names, so write `18FFDG` even though the command takes `FDG`:
@@ -113,15 +114,16 @@ sub-CLNC0002	ses-M000	Male	AD	81.3
 ```
 
 ```bash
-clinica run statistics-surface ./caps ADvsCNct t1-freesurfer group_comparison covariates.tsv group -c age -c sex -np 4
-clinica run statistics-surface ./caps ADvsCNfdg pet-surface group_comparison covariates.tsv group -acq FDG -suvr PONS -np 4
-clinica run statistics-volume ./caps ADvsCNvol t1-volume covariates.tsv group -dartel ADCN -np 4
+clinica run statistics-volume ./caps ADvsCN t1-volume covariates.tsv group -dartel ADCN -np 4
 ```
 
-- **Use a new label for every analysis.** `statistics-surface` refuses to run if the group folder already exists,
-  including one created by `t1-volume`.
+- **Do not use `statistics-surface` in 0.12.0.** It stops with an error on any input
+  (https://github.com/aramis-lab/clinica/issues/1732), and for PET it also looks for the wrong file names
+  (https://github.com/aramis-lab/clinica/issues/1733). Compare surface data with another tool, or check whether a later
+  release fixes it.
+- `ADvsCN` labels this analysis; use a new label for each one. `-dartel` takes the label given to `t1-volume`.
 - `statistics-volume` needs exactly two values in the contrast column.
-- Results are in `caps/groups/group-<label>/`. In file names, `AD-lt-CN` tests whether AD is **lower than** CN. Both
+- Results are in `caps/groups/group-ADvsCN/`. In file names, `AD-lt-CN` tests whether AD is **lower than** CN. Both
   directions are saved.
 - `statistics-volume` does not correct for multiple comparisons. Read the thresholds from its SPM report, then run
   `statistics-volume-correction`. Do not present uncorrected maps as findings.
@@ -130,11 +132,18 @@ clinica run statistics-volume ./caps ADvsCNvol t1-volume covariates.tsv group -d
 ## Machine learning
 
 ```bash
-clinica run machinelearning-classification ./caps ADCN RegionBased T1w DualSVM RepeatedHoldOut subjects.tsv diagnoses.tsv ./ml -atlas AAL2 -np 4
+clinica run machinelearning-classification ./caps ADCN VoxelBased T1w DualSVM RepeatedHoldOut subjects.tsv diagnoses.tsv ./ml -np 4
 ```
 
 `subjects.tsv` has `participant_id` and `session_id`. `diagnoses.tsv` has `participant_id` and `diagnosis`, with two
-labels. For PET, add `-acq` and `-suvr`. If the DARTEL template was built from test subjects as well, information can leak
+labels. **Keep the rows of both files in the same order**: Clinica pairs them by position, not by ID, so a different order
+mislabels people without any error. For PET, add `-acq` and `-suvr`.
+
+**Use `VoxelBased`, not `RegionBased`, for T1w in 0.12.0.** `RegionBased` looks for a shorter file name than the one
+`t1-volume` writes, so it stops with "doesn't exists". To classify on regional values, read the `atlas_statistics` tables
+with a general machine learning library.
+
+If the DARTEL template was built from test subjects as well, information can leak
 into the evaluation: report this or build the template from training subjects only.
 
 ## Commands to avoid

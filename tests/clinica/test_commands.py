@@ -51,11 +51,9 @@ def test_every_named_command_exists():
     assert named and named <= known, named - known
 
 
-def test_statistics_labels_are_not_reused():
-    position = {"t1-volume": 4, "statistics-surface": 3, "statistics-volume": 3}
-    runs = [param.values[0] for param in _examples()]
-    labels = [words[position[words[1]]] for words in runs if words[1] in position]
-    assert len(labels) == len(set(labels)) > 1, labels
+def test_no_example_uses_a_command_that_fails():
+    commands = [param.id for param in _examples()]
+    assert not [c for c in commands if "statistics-surface" in c or "RegionBased T1w" in c]
 
 
 @pytest.fixture
@@ -67,10 +65,12 @@ def datasets(tmp_path):
         description = {"Name": "test", "BIDSVersion": "1.7.0", "CAPSVersion": "1.0.0", "DatasetType": kind}
         (root / "dataset_description.json").write_text(json.dumps(description))
     visit = Path("sub-01", "ses-M000")
-    raw = bids / visit / "anat" / "sub-01_ses-M000_T1w.nii.gz"
+    for folder, name in (("anat", "T1w"), ("pet", "trc-18FFDG_pet")):
+        for subject in ("sub-01", "sub-02"):
+            image = bids / subject / "ses-M000" / folder / f"{subject}_ses-M000_{name}.nii.gz"
+            image.parent.mkdir(parents=True)
+            image.touch()
     output = caps / "subjects" / visit / "t1_linear"
-    raw.parent.mkdir(parents=True)
-    raw.touch()
     output.mkdir(parents=True)
     prefix = "sub-01_ses-M000_space-MNI152NLin2009cSym"
     for name in ("desc-Crop_res-1x1x1_T1w.nii.gz", "res-1x1x1_T1w.nii.gz", "res-1x1x1_affine.mat"):
@@ -78,7 +78,7 @@ def datasets(tmp_path):
     return bids, caps
 
 
-# The next two tests record faults in Clinica 0.12.0 that the skill warns about.
+# The tests below record faults in Clinica 0.12.0 that the skill warns about.
 # If one fails on a later release, the fault is probably fixed: remove the warning.
 
 
@@ -87,8 +87,66 @@ def test_finished_t1_linear_is_reported_as_missing(datasets, tmp_path):
 
     report = tmp_path / "processing.tsv"
     compute_missing_processing(*datasets, report)
+    # One row only: `sub-02` has no output and is left out instead of being listed.
     header, row = (line.split("\t") for line in report.read_text().splitlines())
     assert dict(zip(header, row))["t1-linear"] == "0"
+
+
+def test_missing_processing_crashes_on_pet_volume_results(datasets, tmp_path):
+    from clinica.iotools.data_handling import compute_missing_processing
+
+    bids, caps = datasets
+    (caps / "groups" / "group-ADCN").mkdir(parents=True)
+    results = caps / "subjects" / "sub-01" / "ses-M000" / "pet" / "preprocessing" / "group-ADCN"
+    results.mkdir(parents=True)
+    (results / "sub-01_ses-M000_trc-18FFDG_pet_space-Ixi549Space_suvr-pons_pet.nii.gz").touch()
+    with pytest.raises(TypeError):
+        compute_missing_processing(bids, caps, tmp_path / "processing.tsv")
+
+
+def test_statistics_surface_cannot_start(tmp_path):
+    from clinica.pipelines.statistics_surface._utils import init_input_node
+
+    table = tmp_path / "covariates.tsv"
+    table.write_text("participant_id\tsession_id\tgroup\n")
+    with pytest.raises(TypeError, match="pipeline_parameters"):
+        init_input_node({}, "group-ADvsCN", tmp_path, table)
+
+
+def test_region_based_t1w_looks_for_a_name_clinica_does_not_write(tmp_path, monkeypatch):
+    from clinica.pipelines.machine_learning.input import CAPSRegionBasedInput
+    from clinica.pipelines.t1_volume_parcellation.t1_volume_parcellation_utils import atlas_statistics
+    from clinica.utils.atlas import T1AndPetVolumeAtlasName
+
+    monkeypatch.setattr("clinica.utils.statistics.statistics_on_atlas", lambda image, atlas, out: out.touch())
+    atlas = T1AndPetVolumeAtlasName.AAL2
+    visit = "subjects/sub-01/ses-M000/t1/spm/dartel/group-ADCN"
+    folder = tmp_path / visit / "atlas_statistics"
+    folder.mkdir(parents=True)
+    monkeypatch.chdir(folder)
+    prefix = "sub-01_ses-M000_T1w_segm-graymatter_space-Ixi549Space_modulated-on"
+    atlas_statistics(str(folder.parent / f"{prefix}_probability.nii.gz"), [atlas])
+    assert len(list(folder.iterdir())) == 1
+
+    reader = CAPSRegionBasedInput.__new__(CAPSRegionBasedInput)
+    reader._images, reader._subjects, reader._sessions = None, ["sub-01"], ["ses-M000"]
+    reader._input_params = {
+        "caps_directory": str(tmp_path), "group_label": "ADCN", "image_type": "T1w", "atlas": atlas
+    }
+    with pytest.raises(Exception, match="doesn't exists"):
+        reader.get_images()
+
+
+def test_classifier_pairs_diagnoses_by_row_order(tmp_path):
+    from clinica.pipelines.machine_learning.input import CAPSVoxelBasedInput
+
+    subjects, diagnoses = tmp_path / "subjects.tsv", tmp_path / "diagnoses.tsv"
+    subjects.write_text("participant_id\tsession_id\nsub-01\tses-M000\nsub-02\tses-M000\n")
+    diagnoses.write_text("participant_id\tdiagnosis\nsub-02\tAD\nsub-01\tCN\n")
+    reader = CAPSVoxelBasedInput(
+        {"subjects_visits_tsv": subjects, "diagnoses_tsv": diagnoses, "image_type": "T1w", "precomputed_kernel": None}
+    )
+    assert dict(zip(reader._subjects, reader._diagnoses)) == {"sub-01": "AD", "sub-02": "CN"}
 
 
 def test_flair_linear_counts_t1_linear_outputs_as_its_own(datasets):

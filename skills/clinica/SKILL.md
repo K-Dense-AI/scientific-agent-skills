@@ -12,8 +12,8 @@ metadata:
 
 Clinica reads a **BIDS** dataset (raw, organised scans) and writes a **CAPS** dataset (processed results).
 Targets Clinica 0.12.0. If the installed version differs, trust `clinica <group> <command> -h` over this file.
-Command syntax was checked against that release. Only `t1-linear` (with ANTsPy) was run, on one synthetic scan; the rest
-was checked against the source code and docs. Treat paths, labels and file names in the examples as illustrative.
+Command syntax was checked against that release. Only `t1-linear` (with ANTsPy) and voxel-based classification were run,
+both on synthetic images; the rest was checked against the source code and docs. Treat paths, labels and file names in the examples as illustrative.
 
 ## When to use
 
@@ -22,7 +22,7 @@ was checked against the source code and docs. Treat paths, labels and file names
 - Comparing groups or classifying diagnoses from Clinica outputs.
 - Working out why a `clinica` command was rejected, stopped or skipped sessions.
 
-For general BIDS organisation, validation or DICOM conversion outside the supported studies, use a BIDS tool instead.
+For general BIDS organisation, validation or DICOM conversion outside the supported studies, use the `bids` skill instead.
 
 ## Rules that prevent most failures
 
@@ -94,8 +94,8 @@ clinica iotools center-nifti ./bids ./bids_centered -m T1w -m pet
 | PET on the cortical surface | `t1-freesurfer`, `pet-surface` |
 | Diffusion maps (FA, MD) | `dwi-preprocessing-using-t1` or `dwi-preprocessing-using-phasediff-fmap`, then `dwi-dti` |
 | Structural connectome | `t1-freesurfer` and DWI preprocessing, then `dwi-connectome` |
-| Compare groups | `statistics-surface` or `statistics-volume` |
-| Classify, e.g. AD vs CN | `t1-volume` or `pet-volume`, then `machinelearning-classification` |
+| Compare groups | `t1-volume` or `pet-volume`, then `statistics-volume` (`statistics-surface` fails in 0.12.0) |
+| Classify, e.g. AD vs CN | `t1-volume` or `pet-volume`, then `machinelearning-classification` with `VoxelBased` |
 
 ### 5. Run on a small subset, then on everyone
 
@@ -124,7 +124,12 @@ clinica iotools check-missing-processing ./bids ./caps ./processing.tsv
 `1` means an output folder or file exists, not that it is good. Diffusion is not covered. **In 0.12.0 the `t1-linear`
 column is always `0`**, because the check looks for a folder named `t1-linear` while the pipeline writes `t1_linear`.
 For that pipeline, look for images in `caps/subjects/*/ses-*/t1_linear/` instead, and do not rerun on the strength of
-the `0`. Look at images before running statistics.
+the `0`. Two more limits in 0.12.0:
+
+- Sessions with no output at all are missing from the table, not shown as `0`. Compare it with the BIDS session list.
+- It crashes with a `TypeError` once `pet-volume` results exist. List the output files instead.
+
+Look at images before running statistics.
 
 ## Troubleshooting
 
@@ -134,8 +139,10 @@ the `0`. Look at images before running statistics.
 | The command appears to hang | It is waiting at a prompt. See rules 3 and 5. |
 | "already processed ... will be ignored" | Output exists in the CAPS folder, so those sessions are skipped. Use a new CAPS folder to redo them. |
 | `flair-linear` skips every session | It mistakes `t1-linear` outputs for its own. Give it a separate CAPS folder. |
-| `t1-linear` shows `0` in `check-missing-processing` | Known fault in 0.12.0: see step 6. |
-| "Group label ... already exists" or "DARTEL template ... already exists" | Choose a new group label. For new subjects on an existing template, use `t1-volume-existing-template`. |
+| `t1-linear` shows `0` in `check-missing-processing`, or it crashes | Known faults in 0.12.0: see step 6. |
+| `statistics-surface` fails | It cannot run in 0.12.0: see [references/pipelines.md](references/pipelines.md). |
+| `RegionBased` classification: `..._statistics.tsv doesn't exists` | File-name fault in 0.12.0: use `VoxelBased`. |
+| "DARTEL template ... already exists" | Choose a new group label. For new subjects on an existing template, use `t1-volume-existing-template`. |
 | "no image was found to run the pipeline" | Check the BIDS names, the `-tsv` contents, the tracer and `-rec`. |
 | More than one PET image matches | Several reconstructions exist: choose one with `-rec`. |
 | Missing software or environment variable | See [references/pipelines.md](references/pipelines.md). |
