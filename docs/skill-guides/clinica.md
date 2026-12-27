@@ -24,7 +24,7 @@ Provide a study you are authorised to use, with its images and clinical tables, 
 2. **Inspect.** Check which modalities are missing and whether images need centring.
 3. **Try a subset.** Run one or two sessions and look at the output.
 4. **Process everyone.** Use a working directory so an interrupted run can resume.
-5. **Check and analyse.** List missing outputs, review images, then run statistics or classification.
+5. **Check and analyse.** Confirm that outputs exist, review images, then run statistics or classification.
 
 ## What you get
 
@@ -45,7 +45,7 @@ Provide a study you are authorised to use, with its images and clinical tables, 
 
 **An output file existing does not mean the processing worked.** Review images for registration and segmentation errors. The volume statistics pipeline produces uncorrected maps first; correct for multiple comparisons before reporting. Results are for research, not diagnosis.
 
-The skill does not provide study access, and ADNI 4 is not supported by the converter. Its command syntax was checked against Clinica 0.12.0, but the pipelines were not run on real scans.
+The skill does not provide study access, and ADNI 4 is not supported by the converter. Its command syntax was checked against Clinica 0.12.0. Only the linear T1 pipeline was run, on one synthetic scan; no pipeline was run on real scans.
 
 ## Get started
 

@@ -12,8 +12,8 @@ metadata:
 
 Clinica reads a **BIDS** dataset (raw, organised scans) and writes a **CAPS** dataset (processed results).
 Targets Clinica 0.12.0. If the installed version differs, trust `clinica <group> <command> -h` over this file.
-Command syntax was checked against that release; the pipelines were not run on real scans, so treat paths, labels and
-file names in the examples as illustrative.
+Command syntax was checked against that release. Only `t1-linear` (with ANTsPy) was run, on one synthetic scan; the rest
+was checked against the source code and docs. Treat paths, labels and file names in the examples as illustrative.
 
 ## When to use
 
@@ -39,7 +39,9 @@ For general BIDS organisation, validation or DICOM conversion outside the suppor
 
    If these are rejected, use the right-hand column: an older click is installed, or a later Clinica release has restored
    the documented names (https://github.com/aramis-lab/clinica/issues/1772). Values are case-sensitive.
-2. **Always pass `-np`, no higher than the CPU count.** Otherwise a pipeline may stop and ask how many threads to use.
+   The same applies to `-rec` (such as `CO_REGISTERED_AVERAGED`) and `-atlas` (`AAL2`, `AICHA`, `HAMMERS`, `LPBA40`,
+   `NEUROMORPHOMETRICS`). Inside a PSF table, always use the file-name form (`18FFDG`).
+2. **Set `-np` to limit CPU and memory use.** The default is all CPUs but one. Values above the CPU count are rejected.
 3. **Every subject needs a session folder** (`sub-X/ses-M000/...`). Without one, Clinica asks to create a copy named
    `<bids>_clinica_compliant`. Tell the user before accepting: it uses extra disk space.
 4. **Pass `-wd <dir>` for long runs.** After a crash, repeat the same command with the same directory to resume.
@@ -113,20 +115,27 @@ clinica run pet-linear ./bids ./caps FDG PONS -tsv subset.tsv -np 4 -wd ./work
 
 ### 6. Check the results
 
+A command can finish without an error after skipping sessions, so read its messages and check the outputs:
+
 ```bash
 clinica iotools check-missing-processing ./bids ./caps ./processing.tsv
 ```
 
-`1` means output exists, not that it is good. It covers the T1, FLAIR and PET
-pipelines, not diffusion. Look at images before running statistics.
+`1` means an output folder or file exists, not that it is good. Diffusion is not covered. **In 0.12.0 the `t1-linear`
+column is always `0`**, because the check looks for a folder named `t1-linear` while the pipeline writes `t1_linear`.
+For that pipeline, look for images in `caps/subjects/*/ses-*/t1_linear/` instead, and do not rerun on the strength of
+the `0`. Look at images before running statistics.
 
 ## Troubleshooting
 
 | Symptom | Likely cause and fix |
 |---|---|
 | `'18FFDG' is not one of 'PIB', ...` | Rule 1: use `FDG`. |
-| The command appears to hang | It is waiting at a prompt. See rules 2, 3 and 5. |
+| The command appears to hang | It is waiting at a prompt. See rules 3 and 5. |
 | "already processed ... will be ignored" | Output exists in the CAPS folder, so those sessions are skipped. Use a new CAPS folder to redo them. |
+| `flair-linear` skips every session | It mistakes `t1-linear` outputs for its own. Give it a separate CAPS folder. |
+| `t1-linear` shows `0` in `check-missing-processing` | Known fault in 0.12.0: see step 6. |
+| "Group label ... already exists" or "DARTEL template ... already exists" | Choose a new group label. For new subjects on an existing template, use `t1-volume-existing-template`. |
 | "no image was found to run the pipeline" | Check the BIDS names, the `-tsv` contents, the tracer and `-rec`. |
 | More than one PET image matches | Several reconstructions exist: choose one with `-rec`. |
 | Missing software or environment variable | See [references/pipelines.md](references/pipelines.md). |

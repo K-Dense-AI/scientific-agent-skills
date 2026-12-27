@@ -15,7 +15,8 @@
 | `dwi-connectome` | FreeSurfer, FSL, MRtrix3 |
 | `machinelearning-classification` | nothing extra |
 
-`pet-volume` needs PETPVC only for partial volume correction. No MATLAB licence is needed.
+`pet-volume` needs PETPVC only for partial volume correction. SPM standalone must be version 25 or later, with the MATLAB
+Runtime it was built for. No MATLAB licence is needed.
 
 | Software | Environment variables |
 |---|---|
@@ -38,17 +39,22 @@ Ask before editing the user's shell configuration.
 
 Subject outputs are under `caps/subjects/<sub>/<ses>/`.
 
-### Linear: `t1_linear/`, `pet_linear/`
+### Linear: `t1_linear/`, `flair_linear/`, `pet_linear/`
 
 ```bash
 clinica run t1-linear ./bids ./caps -np 4 --random_seed 42
 clinica run t1-linear ./bids ./caps -np 4 --use-antspy
-clinica run flair-linear ./bids ./caps -np 4
+clinica run flair-linear ./bids ./caps_flair -np 4
 clinica run pet-linear ./bids ./caps AV45 CEREBELLUM_PONS2 -np 4 --save_pet_in_t1w_space
 ```
 
 Images are cropped to 169x208x179 at 1 mm unless `-ui` is given. Results vary slightly between runs unless
-`--random_seed` is set. The docs describe the ANTsPy option as not extensively tested.
+`--random_seed` is set (the docs ask for ANTs 2.3.0+ for this). The docs describe the ANTsPy option as not extensively
+tested.
+
+**Give `flair-linear` its own CAPS folder.** In 0.12.0 it looks for `t1-linear` outputs to decide what is already done, so
+in a shared folder it skips those sessions and still ends normally. If both outputs do end up in one folder, `pet-linear`
+finds two transforms with the same name and fails.
 
 ### Volume: `t1/spm/`
 
@@ -58,11 +64,19 @@ clinica run pet-volume ./bids ./caps ADCN FDG PONS -np 4
 ```
 
 `ADCN` is a group label you choose (letters and digits only). It names the DARTEL template built from these subjects,
-which needs at least two images. Reuse the same label in `pet-volume`. To process new subjects with an existing template,
-use `t1-volume-existing-template`. Regional values are in `t1/spm/dartel/group-ADCN/atlas_statistics/*.tsv`.
+which needs at least two images. Reuse the same label in `pet-volume`, but not for a second `t1-volume` run: if the
+template exists, `t1-volume` segments the images, then warns and ends normally without running the later steps. To process
+new subjects with an existing template, use `t1-volume-existing-template`. Regional values are in `t1/spm/dartel/group-ADCN/atlas_statistics/*.tsv`.
 
 For partial volume correction, pass `-psf psf.tsv` with columns `participant_id`, `session_id`, `acq_label`, `psf_x`,
-`psf_y`, `psf_z` (mm). Get these from the scanner information. Do not guess them.
+`psf_y`, `psf_z` (mm). `acq_label` must match the file names, so write `18FFDG` even though the command takes `FDG`:
+
+```text
+participant_id	session_id	acq_label	psf_x	psf_y	psf_z
+sub-CLNC0001	ses-M000	18FFDG	<x>	<y>	<z>
+```
+
+Get the values from the scanner information. Do not guess them.
 
 ### Surface: `t1/freesurfer_cross_sectional/`, `pet/surface/`
 
@@ -83,8 +97,10 @@ clinica run dwi-dti ./caps -np 4
 clinica run dwi-connectome ./caps -np 4
 ```
 
-The DWI JSON files must contain `PhaseEncodingDirection` and `TotalReadoutTime`. Use the `phasediff-fmap` version when a
-phase-difference fieldmap exists. `dwi-dti` and `dwi-connectome` take only the CAPS folder.
+The DWI JSON files must contain `PhaseEncodingDirection` and `TotalReadoutTime` (or `EstimatedTotalReadoutTime`). Use the
+`phasediff-fmap` version when a phase-difference fieldmap exists; its JSON must contain `EchoTime1` and `EchoTime2`.
+`dwi-dti` and `dwi-connectome` take only the CAPS folder. Outputs are in `preprocessing/`, `dti_based_processing/` and
+`connectome_based_processing/`.
 
 ## Group statistics
 
@@ -97,12 +113,15 @@ sub-CLNC0002	ses-M000	Male	AD	81.3
 ```
 
 ```bash
-clinica run statistics-surface ./caps ADvsCN t1-freesurfer group_comparison covariates.tsv group -c age -c sex -np 4
-clinica run statistics-surface ./caps ADvsCN pet-surface group_comparison covariates.tsv group -acq FDG -suvr PONS -np 4
-clinica run statistics-volume ./caps ADvsCN t1-volume covariates.tsv group -dartel ADCN -np 4
+clinica run statistics-surface ./caps ADvsCNct t1-freesurfer group_comparison covariates.tsv group -c age -c sex -np 4
+clinica run statistics-surface ./caps ADvsCNfdg pet-surface group_comparison covariates.tsv group -acq FDG -suvr PONS -np 4
+clinica run statistics-volume ./caps ADvsCNvol t1-volume covariates.tsv group -dartel ADCN -np 4
 ```
 
-- Results are in `caps/groups/group-ADvsCN/`. In file names, `AD-lt-CN` tests whether AD is **lower than** CN. Both
+- **Use a new label for every analysis.** `statistics-surface` refuses to run if the group folder already exists,
+  including one created by `t1-volume`.
+- `statistics-volume` needs exactly two values in the contrast column.
+- Results are in `caps/groups/group-<label>/`. In file names, `AD-lt-CN` tests whether AD is **lower than** CN. Both
   directions are saved.
 - `statistics-volume` does not correct for multiple comparisons. Read the thresholds from its SPM report, then run
   `statistics-volume-correction`. Do not present uncorrected maps as findings.
