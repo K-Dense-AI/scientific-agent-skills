@@ -148,6 +148,39 @@ Core areas:
 
 The tool requires the core item IDs but permits additional safe IDs. It reports gaps and specialist-review triggers without a score.
 
+## Optional evidence overlap audit
+
+```bash
+python3 scripts/audit_evidence_overlap.py \
+  assets/claim_evidence_matrix_template.csv assets/evidence_overlap_template.json
+```
+
+Use after intake for two checks of the same outcome, scope and revision.
+Start from the synthetic JSON pair. For each check, record a distinct `check_id`,
+the same `claim_id` and `revision_id`, and one `evidence_id` from that matrix row.
+Two readers may inspect the same evidence. The report flags this separately as
+`same_evidence_id`. Verify the revision yourself because the CSV has no revision field.
+
+List up to 100 entries per role in `datasets`, `exporters`, `scorers` and
+`execution_logs`. Use consistent, case-sensitive local IDs for the same source
+and version. Keep paths, identities, manuscript text and log contents out of the file.
+
+- Use `[]` only for a role known to be unused, and `[null]` for an unknown source.
+- Use a single null alongside known IDs for partial information, e.g. `["SET-A", null]`.
+- A matching ID within a role gives `SHARED`. The report retains `unknown_for` even
+  when some IDs match. Otherwise a gap gives `UNKNOWN`, and fully declared lists
+  without a match give `NO_DECLARED_MATCH`.
+
+In the example, the log IDs differ and the second scorer is unknown. Both checks
+used the same exporter, which retained completed cases. Compare each raw case
+list with its export to see whether both missed timeouts. A shared dataset may
+be intentional for a rerun. State which observations each check adds.
+
+The tool compares declarations only. It cannot detect aliases, infer sample overlap,
+verify execution or establish independence. It leaves support labels unchanged.
+Exit 0 means comparison completed, including shared or unknown sources. Invalid
+input exits 2. Keep the report private under the review policy.
+
 ## Citation/reference consistency audit
 
 The Markdown must use Pandoc-style citation keys:
