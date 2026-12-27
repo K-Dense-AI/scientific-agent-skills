@@ -4,7 +4,7 @@ description: Prepares evidence-bounded, constructive peer-review drafts and stru
 license: MIT
 compatibility: Python 3.11+ standard library. Bundled CLIs are deterministic and local-only; they accept bounded JSON, CSV, or Markdown and make no network, model, image, or external-service calls.
 metadata:
-  version: "2.4"
+  version: "2.5"
   last-reviewed: "2026-10-01"
   skill-author: K-Dense Inc.
 ---
@@ -148,6 +148,15 @@ python3 scripts/validate_claim_evidence.py local-claim-matrix.csv
 
 Start from `assets/claim_evidence_matrix_template.csv`. The report emits IDs and counts, not claim text.
 
+For an exact change in an unadjusted binary rate across all assigned units, optionally
+pair selected claim IDs with counts from `assets/binary_outcomes_template.json`.
+Check the protocol before classifying omissions. Keep unknown outcomes separate from
+documented failures. See `references/tool_reference.md` for assumptions and limits.
+
+```bash
+python3 scripts/audit_binary_outcomes.py local-claim-matrix.csv local-outcomes.json
+```
+
 ### 5. Review methods and statistics
 
 Assess in this order:
@@ -279,6 +288,7 @@ Before handoff:
 - `scripts/validate_review_intake.py` — scope, authorization, conflicts, policy, handling
 - `scripts/select_reporting_guidelines.py` — dated selector and non-scoring coverage audit
 - `scripts/validate_claim_evidence.py` — claim/evidence alignment matrix
+- `scripts/audit_binary_outcomes.py` — reported denominators and missing-outcome bounds
 - `scripts/audit_statistics_reproducibility.py` — methods/statistics/reproducibility checklist
 - `scripts/audit_citations.py` — local citation/reference consistency
 - `scripts/generate_review_scaffold.py` — separated private Markdown scaffold
