@@ -165,5 +165,5 @@ into the evaluation: report this or build the template from training subjects on
 `deeplearning-prepare-data` is deprecated. The docs say `merge-tsv`, `create-subjects-visits` and
 `check-missing-modalities` will move to the separate `clinicaio` library in a later release. In 0.12.0 they
 still run, with limits: `check-missing-modalities` can stop early (see SKILL.md), and `merge-tsv` with `-caps` stops by
-default if the CAPS folder holds `dwi-dti` results or has no `groups/` folder. Naming pipelines with `-p`, such as
-`-p t1-freesurfer`, avoids this.
+default if the CAPS folder holds `dwi-dti` results or has no `groups/` folder. Naming only other pipelines
+with `-p`, such as `-p t1-freesurfer`, avoids this.
