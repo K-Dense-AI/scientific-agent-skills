@@ -12,6 +12,7 @@ metadata:
 
 Clinica reads a **BIDS** dataset (raw, organised scans) and writes a **CAPS** dataset (processed results).
 Targets Clinica 0.12.0. If the installed version differs, trust `clinica <group> <command> -h` over this file.
+Faults marked 0.12.0 may be fixed in later releases: check the release notes or try one session.
 Command syntax was checked against that release. Only `t1-linear` (with ANTsPy) and voxel-based classification were run,
 both on synthetic images; the rest was checked against the source code and docs. Treat paths, labels and file names in the examples as illustrative.
 
@@ -139,8 +140,6 @@ Look at images before running statistics.
 | The command appears to hang | It is waiting at a prompt. See rules 3 and 5. |
 | "already processed ... will be ignored" | Output exists in the CAPS folder, so those sessions are skipped. Use a new CAPS folder to redo them. |
 | `flair-linear` skips every session | It mistakes `t1-linear` outputs for its own. Give it a separate CAPS folder. |
-| `t1-linear` shows `0` in `check-missing-processing`, or it crashes | Known faults in 0.12.0: see step 6. |
-| `statistics-surface` fails | It cannot run in 0.12.0: see [references/pipelines.md](references/pipelines.md). |
 | `RegionBased` classification: `..._statistics.tsv doesn't exists` | File-name fault in 0.12.0: use `VoxelBased`. |
 | "DARTEL template ... already exists" | Choose a new group label. For new subjects on an existing template, use `t1-volume-existing-template`. |
 | "no image was found to run the pipeline" | Check the BIDS names, the `-tsv` contents, the tracer and `-rec`. |

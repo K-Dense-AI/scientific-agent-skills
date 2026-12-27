@@ -66,8 +66,10 @@ clinica run pet-volume ./bids ./caps ADCN FDG PONS -np 4
 `ADCN` is a group label you choose (letters and digits only). It names the DARTEL template built from these subjects,
 which needs at least two images. Reuse the same label in `pet-volume`, but not for a second `t1-volume` run: if the
 template exists, `t1-volume` segments the images, then warns and ends normally without running the later steps. To process
-new subjects with an existing template, use `t1-volume-existing-template`. Regional values are in `t1/spm/dartel/group-ADCN/atlas_statistics/*.tsv`. With Python 3.11 or later, these names
-contain `space-T1AndPetVolumeAtlasName.AAL2` instead of `space-AAL2`.
+new subjects with an existing template, use `t1-volume-existing-template`.
+
+Regional values are in `t1/spm/dartel/group-ADCN/atlas_statistics/*.tsv`. With Python 3.11 or later, these names, and
+those of the `pet-volume` tables, contain `space-T1AndPetVolumeAtlasName.AAL2` instead of `space-AAL2`.
 
 For partial volume correction, pass `-psf psf.tsv` with columns `participant_id`, `session_id`, `acq_label`, `psf_x`,
 `psf_y`, `psf_z` (mm). `acq_label` must match the file names, so write `18FFDG` even though the command takes `FDG`:
@@ -118,8 +120,8 @@ clinica run statistics-volume ./caps ADvsCN t1-volume covariates.tsv group -dart
 ```
 
 - **Do not use `statistics-surface` in 0.12.0.** It stops with an error on any input
-  (https://github.com/aramis-lab/clinica/issues/1732), and for PET it also looks for the wrong file names
-  (https://github.com/aramis-lab/clinica/issues/1733). Compare surface data with another tool, or check whether a later
+  (https://github.com/aramis-lab/clinica/issues/1732), and for PET with Python 3.11 or later it also looks for the wrong
+  file names (https://github.com/aramis-lab/clinica/issues/1733). Compare surface data with another tool, or check whether a later
   release fixes it.
 - `ADvsCN` labels this analysis; use a new label for each one. `-dartel` takes the label given to `t1-volume`.
 - `statistics-volume` needs exactly two values in the contrast column.
@@ -139,9 +141,9 @@ clinica run machinelearning-classification ./caps ADCN VoxelBased T1w DualSVM Re
 labels. **Keep the rows of both files in the same order**: Clinica pairs them by position, not by ID, so a different order
 mislabels people without any error. For PET, add `-acq` and `-suvr`.
 
-**Use `VoxelBased`, not `RegionBased`, for T1w in 0.12.0.** `RegionBased` looks for a shorter file name than the one
-`t1-volume` writes, so it stops with "doesn't exists". To classify on regional values, read the `atlas_statistics` tables
-with a general machine learning library.
+**Use `VoxelBased`, not `RegionBased`, in 0.12.0.** For T1w, `RegionBased` looks for a shorter file name than the one
+`t1-volume` writes, so it stops with "doesn't exists". It was not tested for PET. To classify on regional values, read
+the `atlas_statistics` tables with a general machine learning library.
 
 If the DARTEL template was built from test subjects as well, information can leak
 into the evaluation: report this or build the template from training subjects only.

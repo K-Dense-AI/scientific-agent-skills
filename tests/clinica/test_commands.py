@@ -53,7 +53,7 @@ def test_every_named_command_exists():
 
 def test_no_example_uses_a_command_that_fails():
     commands = [param.id for param in _examples()]
-    assert not [c for c in commands if "statistics-surface" in c or "RegionBased T1w" in c]
+    assert not [c for c in commands if "statistics-surface" in c or "RegionBased" in c]
 
 
 @pytest.fixture
@@ -79,7 +79,7 @@ def datasets(tmp_path):
 
 
 # The tests below record faults in Clinica 0.12.0 that the skill warns about.
-# If one fails on a later release, the fault is probably fixed: remove the warning.
+# If one fails on a later release, recheck the fault, then update the warning and the test.
 
 
 def test_finished_t1_linear_is_reported_as_missing(datasets, tmp_path):
