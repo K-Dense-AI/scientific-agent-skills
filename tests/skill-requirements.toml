@@ -624,6 +624,9 @@ packages = [
 [skills.bids]
 packages = ["pybids", "nibabel", "pydicom", "heudiconv", "dcm2bids", "bids-validator-deno==3.0.2"]
 
+[skills.clinica]
+packages = ["clinica==0.12.0"]
+
 [skills.imaging-data-commons]
 packages = [
     "idc-index",

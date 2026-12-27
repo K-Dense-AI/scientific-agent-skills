@@ -1,0 +1,151 @@
+---
+name: clinica
+description: Runs Clinica, the command-line platform for clinical neuroimaging studies of Alzheimer's disease and other dementias. Use to convert ADNI, AIBL, OASIS, NIFD, GENFI, HABS, IXI or UK Biobank downloads to BIDS, to process T1w MRI, FLAIR, PET (FDG, amyloid, tau) or diffusion MRI into a CAPS dataset, to run group statistics or machine learning on the results, or to diagnose a failing `clinica` command.
+license: MIT
+compatibility: Linux or macOS, Python 3.10 to 3.13. Most pipelines also need external software such as ANTs, FreeSurfer, FSL, MRtrix3 or SPM standalone.
+metadata:
+  version: "1.0"
+  skill-author: noel1155
+---
+
+# Clinica
+
+Clinica reads a **BIDS** dataset (raw, organised scans) and writes a **CAPS** dataset (processed results).
+Targets Clinica 0.12.0. If the installed version differs, trust `clinica <group> <command> -h` over this file.
+Command syntax was checked against that release; the pipelines were not run on real scans, so treat paths, labels and
+file names in the examples as illustrative.
+
+## When to use
+
+- Turning a downloaded dementia study into BIDS.
+- Processing T1w, FLAIR, PET or diffusion scans of many subjects with one consistent tool.
+- Comparing groups or classifying diagnoses from Clinica outputs.
+- Working out why a `clinica` command was rejected, stopped or skipped sessions.
+
+For general BIDS organisation, validation or DICOM conversion outside the supported studies, use a BIDS tool instead.
+
+## Rules that prevent most failures
+
+1. **Use the names printed by `-h` for tracers and regions.** The online docs show `18FFDG` and `pons`.
+   With click 8.2 or later, which current installs use, the CLI rejects those and accepts only the names below.
+
+   | Meaning | Type this | Appears in file names as |
+   |---|---|---|
+   | FDG | `FDG` | `18FFDG` |
+   | Amyloid | `AV45`, `FBB`, `FMM`, `PIB` | `18FAV45`, `18FFBB`, `18FFMM`, `11CPIB` |
+   | Tau | `AV1451` | `18FAV1451` |
+   | Regions usual for FDG | `PONS`, `PONS2` | `pons`, `pons2` |
+   | Regions usual for amyloid | `CEREBELLUM_PONS`, `CEREBELLUM_PONS2` | `cerebellumPons`, `cerebellumPons2` |
+
+   If these are rejected, use the right-hand column: an older click is installed, or a later Clinica release has restored
+   the documented names (https://github.com/aramis-lab/clinica/issues/1772). Values are case-sensitive.
+2. **Always pass `-np`, no higher than the CPU count.** Otherwise a pipeline may stop and ask how many threads to use.
+3. **Every subject needs a session folder** (`sub-X/ses-M000/...`). Without one, Clinica asks to create a copy named
+   `<bids>_clinica_compliant`. Tell the user before accepting: it uses extra disk space.
+4. **Pass `-wd <dir>` for long runs.** After a crash, repeat the same command with the same directory to resume.
+5. **Never answer a prompt blindly** (for example with `yes |`). Clinica also asks when disk space is short and before
+   deleting files in a non-empty `center-nifti` output folder.
+6. **Start with one or two sessions** using `-tsv`, inspect the output, then run everyone.
+
+## Workflow
+
+### 1. Install and check
+
+```bash
+pip install clinica
+clinica --version
+```
+
+Then install only the software the chosen pipeline needs: see [references/pipelines.md](references/pipelines.md).
+
+### 2. Get a BIDS dataset
+
+Already BIDS: go to step 3. A supported public study: see [references/converters.md](references/converters.md).
+Other DICOM data: use a general BIDS converter, since Clinica only converts specific studies.
+
+```bash
+clinica convert adni-to-bids ./ADNI ./ADNI_clinical ./bids -m T1 -m PET_FDG -np 4
+```
+
+### 3. Inspect it
+
+```bash
+clinica iotools describe ./bids
+clinica iotools check-missing-modalities ./bids ./reports
+```
+
+SPM-based pipelines can fail or give blank images when the image origin is far from the centre. If Clinica warns about this:
+
+```bash
+clinica iotools center-nifti ./bids ./bids_centered -m T1w -m pet
+```
+
+### 4. Pick a pipeline
+
+| Goal | Run, in order |
+|---|---|
+| T1w scans aligned to MNI, e.g. for deep learning | `t1-linear` |
+| PET aligned to MNI, scaled to a reference region (SUVR) | `t1-linear`, `pet-linear` |
+| Grey matter maps and regional values | `t1-volume` |
+| Regional or voxel PET values | `t1-volume`, `pet-volume` |
+| Cortical thickness and subcortical volumes | `t1-freesurfer` |
+| PET on the cortical surface | `t1-freesurfer`, `pet-surface` |
+| Diffusion maps (FA, MD) | `dwi-preprocessing-using-t1` or `dwi-preprocessing-using-phasediff-fmap`, then `dwi-dti` |
+| Structural connectome | `t1-freesurfer` and DWI preprocessing, then `dwi-connectome` |
+| Compare groups | `statistics-surface` or `statistics-volume` |
+| Classify, e.g. AD vs CN | `t1-volume` or `pet-volume`, then `machinelearning-classification` |
+
+### 5. Run on a small subset, then on everyone
+
+`subset.tsv` is tab-separated:
+
+```text
+participant_id	session_id
+sub-CLNC0001	ses-M000
+```
+
+```bash
+clinica run t1-linear ./bids ./caps -tsv subset.tsv -np 4 -wd ./work
+clinica run pet-linear ./bids ./caps FDG PONS -tsv subset.tsv -np 4 -wd ./work
+```
+
+`t1-freesurfer` takes about 10 to 15 hours per scan, so agree the scope with the user first.
+
+### 6. Check the results
+
+```bash
+clinica iotools check-missing-processing ./bids ./caps ./processing.tsv
+```
+
+`1` means output exists, not that it is good. It covers the T1, FLAIR and PET
+pipelines, not diffusion. Look at images before running statistics.
+
+## Troubleshooting
+
+| Symptom | Likely cause and fix |
+|---|---|
+| `'18FFDG' is not one of 'PIB', ...` | Rule 1: use `FDG`. |
+| The command appears to hang | It is waiting at a prompt. See rules 2, 3 and 5. |
+| "already processed ... will be ignored" | Output exists in the CAPS folder, so those sessions are skipped. Use a new CAPS folder to redo them. |
+| "no image was found to run the pipeline" | Check the BIDS names, the `-tsv` contents, the tracer and `-rec`. |
+| More than one PET image matches | Several reconstructions exist: choose one with `-rec`. |
+| Missing software or environment variable | See [references/pipelines.md](references/pipelines.md). |
+| Blank or failed SPM segmentation | Centre the images (step 3). |
+| PETPVC "Failed to allocate memory" | Rerun with the same `-wd` and a lower `-np`. |
+| `gtmseg` fails in `pet-surface` on macOS | Known problem with long CAPS paths: use a short one. |
+| `crash-*.pklz` file | Read it with `nipypecli crash <file>`. Open only files from your own runs. |
+
+Logs go to the current folder unless `CLINICA_LOGGING_DIR` is set.
+
+## Working with patient data
+
+- These studies have data use agreements. Do not upload scans, clinical tables or identifiers to other services.
+- Prefer counts and summaries over printing participant rows.
+- Outputs are for research, not diagnosis. Report exclusions and failed sessions with any result.
+
+## References
+
+- [references/converters.md](references/converters.md): inputs and options for each study.
+- [references/pipelines.md](references/pipelines.md): software, commands, outputs, statistics and machine learning.
+- Documentation: https://aramislab.paris.inria.fr/clinica/docs/public/latest/
+- To cite: Routier et al., 2021, https://doi.org/10.3389/fninf.2021.689675, plus the papers on each pipeline's page.
