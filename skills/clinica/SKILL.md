@@ -49,6 +49,9 @@ For general BIDS organisation, validation or DICOM conversion outside the suppor
 5. **Never answer a prompt blindly** (for example with `yes |`). Clinica also asks when disk space is short and before
    deleting files in a non-empty `center-nifti` output folder.
 6. **Start with one or two sessions** using `-tsv`, inspect the output, then run everyone.
+7. **Two faults in 0.12.0 give wrong results without an error.** `oasis3-to-bids` can write another person's clinical
+   scores: do not use them (see [references/converters.md](references/converters.md)). `machinelearning-classification`
+   pairs diagnoses with people by row order, not by ID: keep both tables in the same order.
 
 ## Workflow
 
@@ -76,6 +79,9 @@ clinica convert adni-to-bids ./ADNI ./ADNI_clinical ./bids -m T1 -m PET_FDG -np 
 clinica iotools describe ./bids
 clinica iotools check-missing-modalities ./bids ./reports
 ```
+
+In 0.12.0, `check-missing-modalities` needs a `sub-X/sub-X_sessions.tsv` file for every subject and fails on OASIS-2
+session names (`ses-MR1`). If it stops there, the `missing_mods_ses-*.tsv` tables are already written and usable.
 
 SPM-based pipelines can fail or give blank images when the image origin is far from the centre. If Clinica warns about this:
 

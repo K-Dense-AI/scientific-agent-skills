@@ -56,7 +56,7 @@ tested.
 in a shared folder it skips those sessions and still ends normally. If both outputs do end up in one folder, `pet-linear`
 finds two transforms with the same name and fails.
 
-### Volume: `t1/spm/`
+### Volume: `t1/spm/`, `pet/preprocessing/`
 
 ```bash
 clinica run t1-volume ./bids ./caps ADCN -np 4
@@ -68,8 +68,9 @@ which needs at least two images. Reuse the same label in `pet-volume`, but not f
 template exists, `t1-volume` segments the images, then warns and ends normally without running the later steps. To process
 new subjects with an existing template, use `t1-volume-existing-template`.
 
-Regional values are in `t1/spm/dartel/group-ADCN/atlas_statistics/*.tsv`. With Python 3.11 or later, these names, and
-those of the `pet-volume` tables, contain `space-T1AndPetVolumeAtlasName.AAL2` instead of `space-AAL2`.
+Regional values are in `t1/spm/dartel/group-ADCN/atlas_statistics/*.tsv` and, for PET, in
+`pet/preprocessing/group-ADCN/atlas_statistics/*.tsv`. With Python 3.11 or later, these names contain
+`space-T1AndPetVolumeAtlasName.AAL2` instead of `space-AAL2`.
 
 For partial volume correction, pass `-psf psf.tsv` with columns `participant_id`, `session_id`, `acq_label`, `psf_x`,
 `psf_y`, `psf_z` (mm). `acq_label` must match the file names, so write `18FFDG` even though the command takes `FDG`:
@@ -124,7 +125,8 @@ clinica run statistics-volume ./caps ADvsCN t1-volume covariates.tsv group -dart
   file names (https://github.com/aramis-lab/clinica/issues/1733). Compare surface data with another tool, or check whether a later
   release fixes it.
 - `ADvsCN` labels this analysis; use a new label for each one. `-dartel` takes the label given to `t1-volume`.
-- `statistics-volume` needs exactly two values in the contrast column.
+- `statistics-volume` needs exactly two values in the contrast column, and an image for every row: a missing one stops it
+  with an `IndexError`.
 - Results are in `caps/groups/group-ADvsCN/`. In file names, `AD-lt-CN` tests whether AD is **lower than** CN. Both
   directions are saved.
 - `statistics-volume` does not correct for multiple comparisons. Read the thresholds from its SPM report, then run
@@ -137,13 +139,23 @@ clinica run statistics-volume ./caps ADvsCN t1-volume covariates.tsv group -dart
 clinica run machinelearning-classification ./caps ADCN VoxelBased T1w DualSVM RepeatedHoldOut subjects.tsv diagnoses.tsv ./ml -np 4
 ```
 
-`subjects.tsv` has `participant_id` and `session_id`. `diagnoses.tsv` has `participant_id` and `diagnosis`, with two
-labels. **Keep the rows of both files in the same order**: Clinica pairs them by position, not by ID, so a different order
-mislabels people without any error. For PET, add `-acq` and `-suvr`.
+`subjects.tsv` has only `participant_id` and `session_id`, in that order. `diagnoses.tsv` has `participant_id`
+and `diagnosis`, with two labels. **Keep the rows of both files in the same order**: Clinica pairs them by position, not by
+ID, so a different order mislabels people without any error. For PET, add `-acq` and `-suvr`.
 
 **Use `VoxelBased`, not `RegionBased`, in 0.12.0.** For T1w, `RegionBased` looks for a shorter file name than the one
-`t1-volume` writes, so it stops with "doesn't exists". It was not tested for PET. To classify on regional values, read
-the `atlas_statistics` tables with a general machine learning library.
+`t1-volume` writes, so it stops with "doesn't exists". It was not checked for PET on tables
+written by `pet-volume`. To classify on regional values, read the `atlas_statistics` tables with a general machine learning
+library.
+
+Use `RepeatedHoldOut`: `RepeatedKFoldCV` crashes in 0.12.0 (https://github.com/aramis-lab/clinica/issues/1735).
+
+Reading the results:
+
+- Labels are sorted alphabetically and the second is the positive class. With `AD` and `CN`, `sensitivity` is the rate for
+  CN and `specificity` the rate for AD.
+- With `DualSVM`, do not report `auc` as it is: it comes from separately fitted probabilities and can be reversed or stuck
+  near 0.5, even with hundreds of people and a good classifier. Use the balanced accuracy.
 
 If the DARTEL template was built from test subjects as well, information can leak
 into the evaluation: report this or build the template from training subjects only.
@@ -151,4 +163,7 @@ into the evaluation: report this or build the template from training subjects on
 ## Commands to avoid
 
 `deeplearning-prepare-data` is deprecated. The docs say `merge-tsv`, `create-subjects-visits` and
-`check-missing-modalities` will move to the separate `clinicaio` library in a later release. They still work in 0.12.0.
+`check-missing-modalities` will move to the separate `clinicaio` library in a later release. In 0.12.0 they
+still run, with limits: `check-missing-modalities` can stop early (see SKILL.md), and `merge-tsv` with `-caps` stops by
+default if the CAPS folder holds `dwi-dti` results or has no `groups/` folder. Naming pipelines with `-p`, such as
+`-p t1-freesurfer`, avoids this.

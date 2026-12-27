@@ -149,6 +149,26 @@ def test_classifier_pairs_diagnoses_by_row_order(tmp_path):
     assert dict(zip(reader._subjects, reader._diagnoses)) == {"sub-01": "AD", "sub-02": "CN"}
 
 
+def test_oasis3_scores_are_matched_by_session_only():
+    import pandas as pd
+    from clinica.converters.oasis3_to_bids._utils import _merge_clinical_scores
+
+    columns = ["mmse", "cdr", "commun", "dx1", "homehobb", "judgment", "memory", "orient", "perscare", "sumbox"]
+    people = ["OAS30001", "OAS30002"]
+    scans = pd.DataFrame({"Subject": people, "session": [0, 0]})
+    visits = pd.DataFrame({"Subject": people, "Date": ["d0000", "d0000"], **{c: [30, 10] for c in columns}})
+    merged = _merge_clinical_scores(scans, visits)
+    assert set(merged.loc[merged.Subject == "OAS30002", "mmse"]) == {30, 10}
+
+
+def test_classifier_treats_the_second_label_as_positive():
+    from clinica.pipelines.machine_learning.input import CAPSVoxelBasedInput
+
+    reader = CAPSVoxelBasedInput.__new__(CAPSVoxelBasedInput)
+    reader._y, reader._diagnoses = None, ["CN", "AD"]
+    assert list(reader.get_y()) == [1, 0]
+
+
 def test_flair_linear_counts_t1_linear_outputs_as_its_own(datasets):
     from clinica.pipelines.t1_linear.anat_linear_pipeline import AnatLinear
 
