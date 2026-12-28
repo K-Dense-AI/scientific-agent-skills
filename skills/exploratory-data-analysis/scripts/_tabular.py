@@ -320,6 +320,17 @@ class ColumnAccumulator:
         return report
 
 
+def _row_fingerprint(row: Sequence[str]) -> bytes:
+    """Hash ordered fields with unambiguous byte-length prefixes."""
+
+    digest = hashlib.blake2s(digest_size=16)
+    for value in row:
+        encoded = value.encode("utf-8", errors="surrogatepass")
+        digest.update(len(encoded).to_bytes(8, "big"))
+        digest.update(encoded)
+    return digest.digest()
+
+
 def profile_table(
     path: Path,
     *,
@@ -351,10 +362,7 @@ def profile_table(
                 row_index=row_index,
                 missing_tokens=missing,
             )
-        fingerprint = hashlib.blake2s(
-            "\0".join(row).encode("utf-8", errors="surrogatepass"),
-            digest_size=16,
-        ).digest()
+        fingerprint = _row_fingerprint(row)
         if fingerprint in row_hashes:
             duplicate_rows += 1
         elif len(row_hashes) < MAX_TRACKED_LEAKAGE_KEYS:
@@ -763,13 +771,7 @@ def audit_missingness_and_leakage(
         row_without_split = [
             value for index, value in enumerate(row) if index != split_index
         ]
-        fingerprint = hashlib.blake2s(
-            "\0".join(row_without_split).encode(
-                "utf-8",
-                errors="surrogatepass",
-            ),
-            digest_size=16,
-        ).digest()
+        fingerprint = _row_fingerprint(row_without_split)
         if fingerprint in row_splits or len(row_splits) < MAX_TRACKED_LEAKAGE_KEYS:
             row_splits.setdefault(fingerprint, set()).add(split_token)
         elif fingerprint not in row_splits:
