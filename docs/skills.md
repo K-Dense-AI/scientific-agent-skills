@@ -1,6 +1,6 @@
 # Scientific Skills
 
-This checkout contains **177 skills**. The catalog below groups skills by domain. Summaries mirror each skill's
+This checkout contains **178 skills**. The catalog below groups skills by domain. Summaries mirror each skill's
 current `description`; open its linked `SKILL.md` for setup, tested versions, workflows,
 and limitations. Browse the [illustrated skill guides](skill-guides/README.md) for
 scientist-facing explanations, or see [workflow examples](examples.md) for ways to combine them.
@@ -116,6 +116,7 @@ scientist-facing explanations, or see [workflow examples](examples.md) for ways 
 - **[CellProfiler](../skills/cellprofiler/SKILL.md)** - Runs reproducible CellProfiler microscopy pipelines for nuclear segmentation, cell counts, and per-object fluorescence measurements. Supports image/channel manifests, headless batch execution, segmentation overlays, and measurement QC for 2D fluorescence assays.
 - **[DeepSpot-M](../skills/deepspot-m/SKILL.md)** - Generates transcriptome-wide virtual spatial transcriptomics from H&E histology with DeepSpot-M. Used for predicted log1p-CPM expression from 224x224 tiles at about 20x, querying the released protein-coding gene panel by symbol, and whole-slide prediction after resolution-aware tiling with histolab.
 - **[histolab](../skills/histolab/SKILL.md)** - Extracts and preprocesses whole-slide histology image tiles with Histolab. Use for WSI inspection, tissue masks, random/grid/score-based tile extraction, H&E stain normalization, and tile dataset preparation. For multiplexed imaging or deep learning inference pipelines, use pathml.
+- **[MRI Bloch Simulation](../skills/mri-bloch-simulation/SKILL.md)** - Builds and checks MRI pulse sequences written with PyPulseq for Bloch simulation with KomaMRI or another simulator. Finds faults that pass the timing check, such as fat left bright by STIR, an off-centre readout, missing start-up shots, and spoilers that do nothing. For research and education only; does not check SAR, nerve stimulation, or scanner safety.
 - **[PathML](../skills/pathml/SKILL.md)** - Supports local computational pathology research with PathML: slide loading and tiling, preprocessing and QC, h5path storage, multiplex quantification, spatial graphs, and bounded model inference. Use for whole-slide H&E, CODEX, Vectra, Mesmer, HoVer-Net, and HACTNet workflows.
 - **[pydicom](../skills/pydicom/SKILL.md)** - Reads, inspects, writes, transforms, and preflights local DICOM datasets and pixel data. Applies to DICOM metadata, transfer syntaxes, compression plugins, frames, private elements, JSON, and bounded de-identification review.
 

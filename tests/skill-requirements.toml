@@ -701,6 +701,11 @@ packages = ["qutip==5.3.1", "qutip-qip==0.4.2", "qutip-qtrl==0.2.0", "qutip-jax=
 [skills.astropy]
 packages = ["astropy", "matplotlib", "numpy", "pandas", "dask", "scipy", "h5py"]
 
+[skills.mri-bloch-simulation]
+# single_spin_check.py also needs komamripy and a Julia download, so its
+# simulation is run by hand; the suite checks the sequence it builds.
+packages = ["pypulseq==1.5.0.post2", "numpy==2.5.3"]
+
 [skills.fluidsim]
 packages = ["fluidsim", "fluidfft", "pyfftw", "h5py", "numpy"]
 
