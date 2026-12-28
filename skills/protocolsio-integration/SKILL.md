@@ -5,12 +5,12 @@ license: MIT
 allowed-tools: Read Write Python
 compatibility: >-
   Bundled CLIs require Python 3.11+ and use only the standard library. Offline
-  validation and planning need no credentials or network. REST reads require
+  validation, Markdown rendering, and planning need no credentials or network. REST reads require
   HTTPS access to official protocols.io hosts and usually a named bearer token;
   network access is disabled unless --execute is supplied. The scripts never
   load .env files or execute mutations.
 metadata:
-  version: "1.4"
+  version: "1.5"
   last-reviewed: "2026-09-30"
   skill-author: "K-Dense Inc."
   openclaw:
@@ -175,6 +175,26 @@ The local contract and
 [`assets/protocol-snapshot.schema.json`](assets/protocol-snapshot.schema.json)
 are intentionally conservative envelopes around documented protocol
 responses, not official protocols.io schemas.
+
+### Offline Markdown rendering
+
+Render a validated snapshot as escaped Markdown with provenance front matter:
+
+```bash
+python3 -B scripts/render_protocol_markdown.py \
+  --input saved-protocol.json --output protocol.md --require-version
+```
+
+Without `--output` the Markdown is written to stdout; with `--output` a JSON
+summary reports the relative output path, byte count, rendered step and
+material counts, and validation warnings. The renderer applies the same
+validation and linked-step ordering as `validate_protocol_json.py`, requires
+input and output paths inside the current working directory, refuses to
+overwrite an existing output file, and never accesses the network. Remote
+fields are escaped as literal text so titles, step text, sections, and material
+names cannot inject HTML, Markdown links, headings, or lists. Only step text
+(with optional `section` and `is_substep` structure) and named materials are
+rendered; unknown material objects are omitted rather than guessed.
 
 ## Mutation and Upload Workflow
 
