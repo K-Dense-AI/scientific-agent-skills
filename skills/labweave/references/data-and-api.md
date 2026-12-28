@@ -74,8 +74,8 @@ claude mcp add --transport http labweave https://labweave.co/api/mcp
 
 ## Quote requests
 
-`GET /api/quote-requests` describes the request as JSON, with the allowed values of `service`.
-`POST /api/quote-requests` takes one of two JSON objects.
+`GET /api/quote-requests` describes every request as JSON, with an example of each and the allowed values.
+`POST /api/quote-requests` takes one JSON object: one of these five. The fields tell them apart, so do not mix them.
 
 **An experiment**
 
@@ -95,12 +95,41 @@ claude mcp add --transport http labweave https://labweave.co/api/mcp
 | `samples` | yes | How many samples, and by when |
 | `market` | yes | Where it will be sold or used |
 
-**In both**
+**A safety study.** IND-enabling studies, and studies of chemicals and pesticides.
+
+| Field | Required | Content |
+| --- | --- | --- |
+| `studies` | yes | Which studies, or what must be proven |
+| `product` | yes | What the product is, in a sentence, without a structure |
+| `authority` | yes | Who the studies are for, such as the FDA or the EPA |
+| `timing` | no | When the reports are needed |
+
+**A GMP batch or a first trial of a drug**
+
+| Field | Required | Content |
+| --- | --- | --- |
+| `step` | yes | What is needed: a batch, a trial, or both |
+| `drug` | yes | What the drug is, in a sentence, without a structure |
+| `place` | yes | Where it should be done |
+| `timing` | no | When it is needed |
+
+**A lab instrument or its service, in the United States.** This request goes to GMI, a seller and repair
+company, with the user's phone number. GMI answers the user itself. Say so before you send it.
+
+| Field | Required | Content |
+| --- | --- | --- |
+| `want` | yes | `new`, `used` (refurbished) or `service` |
+| `instruments` | yes | A list of up to 12 names from the GET |
+| `details` | yes | Which model, or what it has to do, and by when |
+| `state` | yes | The US state, as two letters |
+| `phone` | yes | The user's phone number |
+
+**In all five**
 
 | Field | Required | Content |
 | --- | --- | --- |
 | `name`, `email` | yes | The person who wants the prices |
-| `organization` | for a test | Company or university, or `household` |
+| `organization` | yes, except for an experiment | Company or university. `household` will do for a test at home |
 | `dry_run` | no | `true` checks the request and keeps nothing |
 | `approved` | to send | `true` once that person has read the request and asked for it to be sent |
 

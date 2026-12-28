@@ -112,11 +112,14 @@ initiative.
 1. Write the request with the user. Leave out patient data, unpublished structures and anything
    confidential. Say what the lab receives, how many samples, what should come back and by when.
 2. Send it with `"dry_run": true`. This checks the request. Nothing is sent or kept.
-3. Show the user the request that comes back, the address it goes to, and that a lab may pay Labweave a
+3. Show the user the request that comes back, with whom it is `shared`, and that a lab may pay Labweave a
    referral fee.
 4. Only after an explicit yes, send it again without `dry_run` and with `"approved": true`.
 5. Give the user the reference. Labweave answers their email address, usually within one working day, and
    asks before it shares the request with a lab they did not name.
+
+The same address takes product tests, safety studies, GMP batches and first trials, and US prices for lab
+instruments. Each has its own fields: see [references/data-and-api.md](references/data-and-api.md#quote-requests).
 
 ```python
 request = {
