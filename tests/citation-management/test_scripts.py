@@ -214,9 +214,46 @@ class DeduplicationTests(BibTeXTestCase):
         )
         self.assertEqual(len(self.formatter.deduplicate_entries(entries)), 1)
 
-    def test_entries_sharing_a_citation_key_collapse_to_one(self) -> None:
+    def test_different_papers_with_the_same_key_are_both_kept(self) -> None:
+        # A key collision is not proof of a duplicate: `citation_key()` builds
+        # the key from the first author, year and one title word, so two
+        # different papers can collide. Dropping the second loses a reference.
+        entries = self._entries(
+            ("Smith2020deep", {"doi": "10.1/a", "author": "Smith, Anna", "year": "2020", "title": "Deep morphology"}),
+            ("Smith2020deep", {"doi": "10.1/b", "author": "Smith, Bob", "year": "2020", "title": "Deep graphs"}),
+        )
+        kept = self.formatter.deduplicate_entries(entries)
+        self.assertEqual(len(kept), 2)
+        self.assertEqual(kept[0]["key"], "Smith2020deep")
+        self.assertNotEqual(kept[1]["key"], "Smith2020deep")
+        self.assertEqual({e["fields"]["doi"] for e in kept}, {"10.1/a", "10.1/b"})
+
+    def test_a_renamed_key_does_not_take_another_entrys_key(self) -> None:
+        entries = self._entries(
+            ("same", {"doi": "10.1/a"}),
+            ("same", {"doi": "10.1/b"}),
+            ("sameb", {"doi": "10.1/c"}),
+        )
+        kept = self.formatter.deduplicate_entries(entries)
+        self.assertEqual(len(kept), 3)
+        self.assertEqual(len({e["key"] for e in kept}), 3)
+        self.assertEqual(kept[0]["key"], "same")
+        self.assertEqual(kept[2]["key"], "sameb")
+
+    def test_renaming_does_not_mutate_the_input_entry(self) -> None:
         entries = self._entries(("same", {"doi": "10.1/a"}), ("same", {"doi": "10.1/b"}))
-        self.assertEqual(len(self.formatter.deduplicate_entries(entries)), 1)
+        self.formatter.deduplicate_entries(entries)
+        self.assertEqual([e["key"] for e in entries], ["same", "same"])
+
+    def test_a_key_collision_warns_about_the_renamed_entry(self) -> None:
+        import io
+        from contextlib import redirect_stderr
+
+        entries = self._entries(("same", {"doi": "10.1/a"}), ("same", {"doi": "10.1/b"}))
+        diagnostic = io.StringIO()
+        with redirect_stderr(diagnostic):
+            self.formatter.deduplicate_entries(entries)
+        self.assertIn("renam", diagnostic.getvalue().lower())
 
     def test_distinct_entries_all_survive(self) -> None:
         entries = self._entries(
@@ -232,9 +269,68 @@ class DeduplicationTests(BibTeXTestCase):
         kept = self.formatter.deduplicate_entries(entries)
         self.assertEqual(kept[0]["key"], "first")
 
-    def test_entries_without_a_doi_are_deduplicated_by_key_alone(self) -> None:
+    def test_entries_without_metadata_are_not_merged_on_key_alone(self) -> None:
+        # With no DOI and no author/year/title there is no evidence the two
+        # `a` entries are the same paper, so both are kept and the second key
+        # is renamed rather than the entry discarded.
         entries = self._entries(("a", {}), ("a", {}), ("b", {}))
+        kept = self.formatter.deduplicate_entries(entries)
+        self.assertEqual(len(kept), 3)
+        self.assertEqual(len({e["key"] for e in kept}), 3)
+        self.assertEqual(kept[0]["key"], "a")
+
+    def test_the_same_paper_twice_without_a_doi_collapses_by_identity(self) -> None:
+        fields = {"author": "Doe, Jane", "year": "2021", "title": "Learned filters"}
+        entries = self._entries(("x1", dict(fields)), ("x2", dict(fields)))
+        kept = self.formatter.deduplicate_entries(entries)
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]["key"], "x1")
+
+    def test_title_matching_ignores_case_braces_and_punctuation(self) -> None:
+        entries = self._entries(
+            ("x1", {"author": "Doe, Jane", "year": "2021", "title": "Learned {AlphaFold} filters."}),
+            ("x2", {"author": "Doe, Jane", "year": "2021", "title": "learned alphafold filters"}),
+        )
+        self.assertEqual(len(self.formatter.deduplicate_entries(entries)), 1)
+
+    def test_identity_needs_author_year_and_title_all_present(self) -> None:
+        # Missing any one of the three is not enough to call two entries the
+        # same paper; the key alone cannot decide.
+        for missing in ("author", "year", "title"):
+            with self.subTest(missing=missing):
+                fields = {"author": "Doe, Jane", "year": "2021", "title": "Learned filters"}
+                del fields[missing]
+                entries = self._entries(("x1", dict(fields)), ("x2", dict(fields)))
+                self.assertEqual(len(self.formatter.deduplicate_entries(entries)), 2)
+
+    def test_a_preprint_and_its_journal_version_with_different_dois_both_survive(self) -> None:
+        common = {"author": "Doe, Jane", "year": "2021", "title": "Learned filters"}
+        entries = self._entries(
+            ("preprint", {**common, "doi": "10.1101/2021.01.01.1"}),
+            ("journal", {**common, "doi": "10.1038/s41586-021-1"}),
+        )
         self.assertEqual(len(self.formatter.deduplicate_entries(entries)), 2)
+
+    def test_a_doi_less_copy_collapses_into_the_entry_with_a_doi(self) -> None:
+        common = {"author": "Doe, Jane", "year": "2021", "title": "Learned filters"}
+        entries = self._entries(
+            ("withdoi", {**common, "doi": "10.1/x"}),
+            ("nodoi", dict(common)),
+        )
+        self.assertEqual(len(self.formatter.deduplicate_entries(entries)), 1)
+
+    def test_a_skipped_identity_duplicate_does_not_let_its_doi_through_twice(self) -> None:
+        # First entry has no DOI; second carries DOI A for the same paper and
+        # is skipped. A third entry with DOI A but different metadata must
+        # still be recognised as a duplicate of the skipped entry.
+        common = {"author": "Doe, Jane", "year": "2021", "title": "Learned filters"}
+        entries = self._entries(
+            ("first", dict(common)),
+            ("second", {**common, "doi": "10.1/x"}),
+            ("third", {"author": "Roe, Rick", "year": "2020", "title": "Other", "doi": "10.1/x"}),
+        )
+        kept = self.formatter.deduplicate_entries(entries)
+        self.assertEqual([e["key"] for e in kept], ["first"])
 
 
 class SortTests(BibTeXTestCase):
@@ -352,6 +448,41 @@ class EndToEndTests(BibTeXTestCase):
         output = self.root / "clean.bib"
         self.formatter.format_file(self.bib(), output=str(output))
         self.assertEqual(len(self.formatter.parse_bibtex_file(str(output))), 2)
+
+
+class DeduplicationEndToEndTests(BibTeXTestCase):
+    def test_deduplicating_keeps_two_different_papers_with_the_same_key(self) -> None:
+        path = self.bib(
+            "@article{Smith2020deep,\n"
+            "  author = {Smith, Anna}, title = {Deep morphology for images},\n"
+            "  journal = {Journal A}, year = {2020}, doi = {10.1000/aaa}\n}\n\n"
+            "@article{Smith2020deep,\n"
+            "  author = {Smith, Bob}, title = {Deep graphs for text},\n"
+            "  journal = {Journal B}, year = {2020}, doi = {10.1000/bbb}\n}\n"
+        )
+        result = self.formatter.format_file(path, deduplicate=True)
+        entries = _common.parse_bibtex(result)
+        self.assertEqual(len(entries), 2)
+        self.assertEqual(len({e["key"] for e in entries}), 2)
+        self.assertEqual(
+            {e["fields"]["doi"] for e in entries}, {"10.1000/aaa", "10.1000/bbb"}
+        )
+
+    def test_rekey_and_deduplicate_collapse_two_copies_without_a_doi(self) -> None:
+        # Rekeying used to run first, so the suffixes it added hid the two
+        # copies from the identity check and both survived.
+        path = self.bib(
+            "@article{x1,\n"
+            "  author = {Doe, Jane}, title = {Learned filters},\n"
+            "  journal = {Journal A}, year = {2021}\n}\n\n"
+            "@article{x2,\n"
+            "  author = {Doe, Jane}, title = {Learned filters},\n"
+            "  journal = {Journal A}, year = {2021}\n}\n"
+        )
+        result = self.formatter.format_file(path, deduplicate=True, rekey=True)
+        entries = _common.parse_bibtex(result)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["key"], "Doe2021learned")
 
 
 class ValidationTests(BibTeXTestCase):

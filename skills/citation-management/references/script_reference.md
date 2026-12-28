@@ -196,7 +196,7 @@ Format and clean BibTeX files.
 **Features**:
 - Standardize formatting
 - Sort entries (by key, year, author)
-- Remove duplicates
+- Remove duplicates by DOI, or by first author, year, and title when a DOI is missing; key collisions rename the later entry instead of dropping it
 - Validate syntax
 - Fix common errors
 - Enforce citation key conventions

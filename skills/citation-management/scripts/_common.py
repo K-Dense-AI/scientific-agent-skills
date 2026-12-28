@@ -270,6 +270,25 @@ def _looks_like_initials(word: str) -> bool:
     return bool(stripped) and len(stripped) <= 3 and stripped.isupper()
 
 
+def first_author_surname(authors: str) -> str:
+    """Return the first author's surname from a BibTeX author field.
+
+    Handles both ``Last, First`` and PubMed's comma-less ``Last First`` form;
+    returns ``''`` when no author is present.
+    """
+    first = (authors or '').split(' and ')[0].strip()
+    if not first:
+        return ''
+    if ',' in first:
+        return first.split(',')[0].strip()
+    words = first.split()
+    if len(words) > 1 and _looks_like_initials(words[-1]):
+        # PubMed's comma-less form puts the surname first: `Smith JA`.
+        return words[0]
+    # Western given-name-first order: `John Smith`.
+    return words[-1]
+
+
 def citation_key(authors: str, year: str, title: str) -> str:
     """Build the citation key used by every producer in this skill.
 
@@ -279,23 +298,7 @@ def citation_key(authors: str, year: str, title: str) -> str:
     deduplication in ``format_bibtex.py`` and ``validate_citations.py`` able to
     see the same paper twice.
     """
-    surname = ''
-    if authors:
-        first = authors.split(' and ')[0].strip()
-        if ',' in first:
-            surname = first.split(',')[0]
-        else:
-            words = first.split()
-            if not words:
-                surname = ''
-            elif len(words) > 1 and _looks_like_initials(words[-1]):
-                # PubMed's comma-less form puts the surname first: `Smith JA`.
-                surname = words[0]
-            else:
-                # Western given-name-first order: `John Smith`.
-                surname = words[-1]
-
-    surname = sanitize_key(surname) or 'unknown'
+    surname = sanitize_key(first_author_surname(authors)) or 'unknown'
 
     digits = re.sub(r'[^0-9]', '', str(year or ''))
     year_part = digits[:4] if digits else 'XXXX'
