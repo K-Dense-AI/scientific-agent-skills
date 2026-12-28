@@ -5,7 +5,7 @@ license: MIT
 compatibility: Bundled core CLIs require Python 3.11+ and are local/network-free; the complete pinned optional snapshot requires Python 3.12+, uv, and format-specific libraries listed below.
 allowed-tools: Read Write Edit Bash Glob
 metadata:
-  version: "1.4"
+  version: "1.5"
   last-reviewed: "2026-09-30"
   skill-author: K-Dense Inc.
 ---
