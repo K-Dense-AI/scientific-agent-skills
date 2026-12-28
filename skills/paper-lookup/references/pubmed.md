@@ -104,6 +104,9 @@ For `cmd=neighbor_score`, read `linksets[].linksetdbs[].links[]` objects with `i
 
 ## Search Syntax Tips
 
+- **Start with concepts, not prose.** PubMed's Automatic Term Mapping can expand untagged terms and combine them with AND. For discovery, use short queries such as `orthodontic removable retainers`; split complex questions into several searches. For a known paper, search by title.
+- **Check how PubMed read the query.** Inspect `esearchresult.querytranslation`, especially for abbreviations. If a mapping is unrelated, spell out the term or target it with `[TIAB]`.
+- **Retry sparse results.** Before interpreting zero or very few hits as a gap in the literature, try a broader query with fewer terms. Report the exact queries and their counts.
 - **Field tags:** `aspirin[TI]` (title), `Smith J[AU]` (author), `Nature[TA]` (journal), `neoplasms[MH]` (MeSH heading)
 - **Boolean:** `CRISPR AND (therapy OR treatment)`
 - **Date range:** `2020/01/01:2024/12/31[PDAT]`
@@ -128,3 +131,4 @@ HTTP 400 for bad requests, 429 for rate limiting.
 ## Official sources reviewed 2026-09-30
 
 - https://www.ncbi.nlm.nih.gov/books/NBK25499/
+- [PubMed Help: Automatic Term Mapping](https://pubmed.ncbi.nlm.nih.gov/help/#automatic-term-mapping)
