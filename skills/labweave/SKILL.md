@@ -118,8 +118,8 @@ initiative.
 5. Give the user the reference. Labweave answers their email address, usually within one working day, and
    asks before it shares the request with a lab they did not name.
 
-The same address takes product tests, safety studies, GMP batches and first trials, and US prices for lab
-instruments. Each has its own fields: see [references/data-and-api.md](references/data-and-api.md#quote-requests).
+The same address takes product tests, safety studies, GMP batches and first trials, lab space to rent, lab
+software, a firm for the research tax credit, and US prices for lab instruments. Each has its own fields: see [references/data-and-api.md](references/data-and-api.md#quote-requests).
 
 ```python
 request = {
