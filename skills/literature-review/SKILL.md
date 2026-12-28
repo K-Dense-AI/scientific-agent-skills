@@ -5,7 +5,7 @@ allowed-tools: Read Write Edit Bash
 license: MIT license
 compatibility: Python 3.10+ with requests; network for DOI checks and searches. Optional parallel-cli requires Parallel authentication. PDF export needs Pandoc and XeLaTeX; AI schematics need OPENROUTER_API_KEY.
 metadata:
-  version: "1.11"
+  version: "1.12"
   last-reviewed: "2026-09-30"
   skill-author: K-Dense Inc.
   openclaw:
@@ -177,7 +177,8 @@ review is in [references/example_workflow.md](references/example_workflow.md).
 ```bash
 # CLI syntax checked with parallel-cli 0.9.3
 uv tool install "parallel-web-tools[cli]==0.9.3"
-# Authenticate: parallel-cli auth (or set PARALLEL_API_KEY)
+# Sign in with parallel-cli login or set PARALLEL_API_KEY.
+# Check sign-in status with parallel-cli auth.
 ```
 
 ### Python tooling
