@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import csv
+import io
 import json
 import stat
 import sys
@@ -11,6 +12,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 
@@ -45,6 +47,7 @@ from validate_claim_evidence import load_matrix  # noqa: E402
 from validate_claim_evidence import validate_matrix  # noqa: E402
 from validate_review_intake import validate_intake  # noqa: E402
 
+import audit_binary_outcomes as outcomes
 import skill_contract
 
 
@@ -185,6 +188,112 @@ class ClaimEvidenceTests(unittest.TestCase):
             "SUPPORTED_CLAIM_HAS_NO_EVIDENCE",
             {item["code"] for item in report["errors"]},
         )
+
+
+class BinaryOutcomeTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.matrix = load_matrix(ASSETS / "claim_evidence_matrix_template.csv")
+        self.row = load_asset_json("binary_outcomes_template.json")[0]
+
+    def result(self) -> dict:
+        return outcomes.audit(self.matrix, [self.row])["results"][0]
+
+    def test_missing_is_different_from_documented_failure(self) -> None:
+        result = self.result()
+        self.assertEqual(result["reported_change"], "20")
+        self.assertEqual(result["assigned_bounds"], ["0", "20"])
+        self.assertEqual(result["status"], "UNRESOLVED")
+        self.row["candidate"].update(unknown=0, omitted_failures=2)
+        result = self.result()
+        self.assertEqual(result["reported_change"], "20")
+        self.assertEqual(result["assigned_bounds"], ["0", "0"])
+        self.assertEqual(result["status"], "MISMATCH")
+        self.assertEqual(self.matrix[0]["support_level"], "supported")
+        self.assertNotIn("Synthetic primary", json.dumps(result))
+
+    def test_units_and_negative_change(self) -> None:
+        self.row["candidate"].update(reported=10, successes=6, unknown=0)
+        self.row["change"] = -20
+        self.assertEqual(self.result()["status"], "MATCH")
+        self.row["unit"] = "relative_percent"
+        self.assertEqual(self.result()["reported_change"], "-25")
+        self.assertEqual(self.result()["status"], "MISMATCH")
+        self.row["change"] = -25
+        self.assertEqual(self.result()["status"], "MATCH")
+
+    def test_possible_zero_baseline_does_not_produce_relative_change(self) -> None:
+        self.row["unit"] = "relative_percent"
+        self.row["baseline"].update(successes=0, reported=9, unknown=1)
+        result = self.result()
+        self.assertIsNone(result["reported_change"])
+        self.assertIsNone(result["assigned_bounds"])
+        self.assertEqual(result["status"], "UNRESOLVED")
+
+    def test_in_bounds_but_no_whole_success_count(self) -> None:
+        self.row["change"] = 15
+        self.assertEqual(self.result()["reason"], "NO_INTEGER_COMPLETION")
+        self.row["baseline"].update(reported=9, unknown=1)
+        self.assertEqual(self.result()["reason"], "NO_INTEGER_COMPLETION")
+        self.row["change"] = 10
+        self.assertEqual(self.result()["status"], "UNRESOLVED")
+
+    def test_fractional_bounds_and_empty_report(self) -> None:
+        self.row["baseline"].update(successes=1, assigned=3, reported=3)
+        self.row["candidate"].update(successes=0, assigned=3, reported=0, unknown=3)
+        result = self.result()
+        self.assertIsNone(result["reported_change"])
+        self.assertEqual(result["assigned_bounds"], ["-100/3", "200/3"])
+
+    def test_relative_change_with_unknowns_in_both_groups(self) -> None:
+        self.row["unit"] = "relative_percent"
+        self.row["baseline"].update(reported=9, unknown=1)
+        self.assertEqual(self.result()["reason"], "NO_INTEGER_COMPLETION")
+        self.row["change"] = 25
+        self.assertEqual(self.result()["status"], "UNRESOLVED")
+        self.row["candidate"].update(successes=0)
+        self.row["change"] = -100
+        self.assertEqual(self.result()["status"], "UNRESOLVED")
+
+    def test_cli_exit_codes_and_input_preservation(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            matrix = ASSETS / "claim_evidence_matrix_template.csv"
+            counts = Path(directory) / "counts.json"
+            report = Path(directory) / "report.json"
+            argv = ["audit_binary_outcomes.py", str(matrix), str(counts), "-o"]
+            counts.write_text(json.dumps([self.row]), encoding="utf-8")
+            with patch.object(sys, "argv", [*argv, str(report)]):
+                self.assertEqual(outcomes.main(), 0)
+            self.row["change"] = 30
+            counts.write_text(json.dumps([self.row]), encoding="utf-8")
+            with patch.object(sys, "argv", [*argv, str(report), "--force"]):
+                self.assertEqual(outcomes.main(), 1)
+            self.assertEqual(read_json(report)["results"][0]["status"], "MISMATCH")
+            with (
+                patch.object(sys, "argv", [*argv, str(counts), "--force"]),
+                patch("sys.stderr", io.StringIO()),
+            ):
+                self.assertEqual(outcomes.main(), 2)
+            self.assertEqual(read_json(counts), [self.row])
+
+    def test_matrix_and_join_errors(self) -> None:
+        with self.assertRaises(ValidationError):
+            outcomes.audit(self.matrix, [self.row, self.row])
+        with self.assertRaises(ValidationError):
+            outcomes.audit(self.matrix, [dict(self.row, claim_id="UNKNOWN")])
+        self.matrix[0]["evidence_ids"] = []
+        with self.assertRaises(ValidationError):
+            self.result()
+
+    def test_strict_schema_and_accounting(self) -> None:
+        for changes in ({"reported": 7}, {"unknown": 1}, {"assigned": 0},
+                        {"unknown": -1}, {"successes": True}, {"successes": 8.0},
+                        {"extra": 0}, {"assigned": 10**12 + 1}):
+            row = dict(self.row, candidate=dict(self.row["candidate"], **changes))
+            with self.subTest(changes=changes), self.assertRaises(ValidationError):
+                outcomes.audit(self.matrix, [row])
+        for changes in ({"change": True}, {"change": 20.5}, {"unit": "percent"}):
+            with self.subTest(changes=changes), self.assertRaises(ValidationError):
+                outcomes.audit(self.matrix, [dict(self.row, **changes)])
 
 
 class StatisticsReproducibilityTests(unittest.TestCase):

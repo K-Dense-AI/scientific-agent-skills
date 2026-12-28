@@ -1,0 +1,13 @@
+[
+  {
+    "claim_id": "CLAIM-SYN-001",
+    "unit": "percentage_points",
+    "change": 20,
+    "baseline": {
+      "successes": 8, "reported": 10, "omitted_failures": 0, "unknown": 0, "assigned": 10
+    },
+    "candidate": {
+      "successes": 8, "reported": 8, "omitted_failures": 0, "unknown": 2, "assigned": 10
+    }
+  }
+]

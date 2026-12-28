@@ -123,6 +123,45 @@ Rules include:
 
 The tool does not determine whether evidence is true or sufficient.
 
+## Optional binary outcome audit
+
+```bash
+python3 scripts/audit_binary_outcomes.py \
+  assets/claim_evidence_matrix_template.csv assets/binary_outcomes_template.json
+```
+
+Use only for an **exact integer change** in unadjusted binary success rates across
+all assigned units. Check the outcome, population, timing, and scoring rule against
+the protocol. Skip rounded claims, adjusted or weighted estimates, time-to-event
+analyses, and claims limited to completers.
+
+Supply a JSON array of 1–2,000 records, one per selected matrix `claim_id`. Each
+record gives a signed `change` (absolute value at most 10^14) and a `unit` of
+`percentage_points` (100 × difference) or `relative_percent` (100 × (ratio − 1)),
+with the candidate compared to the baseline. For both `baseline` and `candidate`:
+
+- Enter integer counts from 0 to 10^12. Count `successes` among `reported` units.
+- Reconcile `reported + omitted_failures + unknown = assigned` with a positive total.
+  Count omitted units as failures only with documented evidence under the scoring
+  rule. If there are known omitted successes, reconstruct the counts first or skip
+  this check. Do not infer failure from absence.
+
+In the synthetic example, 8/8 versus 8/10 gives a `reported_change` of 20 points.
+Two unknown candidate outcomes give `assigned_bounds` of 0 to 20 points.
+If both were documented timeouts scored as failures, set `omitted_failures` to 2
+and `unknown` to 0. The assigned change is then exactly 0.
+
+Read each status against the **assigned** population. `MATCH` means the counts
+force the exact change. `MISMATCH` means it falls outside the bounds or requires
+fractional successes. `UNRESOLVED` means multiple changes remain possible or the
+relative baseline can be zero. Values are exact fraction strings. Undefined
+reported changes and bounds are null. These bounds describe possible outcomes.
+They do not measure sampling uncertainty. Investigate discrepancies manually.
+
+Exit 1 for any mismatch, 0 otherwise (including unresolved results), 2 for invalid
+inputs such as duplicate or unmatched IDs. Reports include aggregate counts and
+changes, so keep them private. The tool leaves the matrix and support labels intact.
+
 ## Statistics and reproducibility checklist
 
 ```bash
