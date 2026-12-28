@@ -32,6 +32,21 @@ def _array(data):
     return values
 
 
+def _align_pair(x, y):
+    if not (isinstance(x, pd.Series) and isinstance(y, pd.Series)):
+        return x, y
+    if x.index.equals(y.index):
+        return x, y
+    same_labels = (len(x) == len(y) and x.index.is_unique and y.index.is_unique
+                   and x.index.isin(y.index).all())
+    if not same_labels:
+        raise ValueError(
+            "x and y Series must have the same index labels; align them "
+            "explicitly or pass arrays to pair by position"
+        )
+    return x, y.reindex(x.index)
+
+
 def _clean(data, minimum=1, variable=False):
     values = _array(data)
     positions = np.flatnonzero(~np.isnan(values))
@@ -168,7 +183,10 @@ def check_linearity(x: Union[np.ndarray, pd.Series], y: Union[np.ndarray, pd.Ser
     """Simple-regression scatter/residual plots; Pearson r does not test linearity.
 
     Rows missing either variable are omitted together, preserving pairing.
+    Series are paired by index label: reordered labels are aligned first and
+    mismatched labels raise ValueError. Arrays pair by position.
     """
+    x, y = _align_pair(x, y)
     x, y = _array(x), _array(y)
     if len(x) != len(y):
         raise ValueError("x and y must have the same length and aligned rows")
