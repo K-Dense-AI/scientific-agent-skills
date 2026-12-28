@@ -534,6 +534,29 @@ class RekeyTests(BibTeXTestCase):
         self.assertEqual(len(set(keys)), 2)
         self.assertEqual(keys[0], "Smith2021study")
 
+    def test_generated_suffix_can_also_be_a_title_word(self) -> None:
+        for titles in (["Super cells", "Super fluids", "Superb stars"],
+                       ["Superb stars", "Super cells", "Super fluids"]):
+            with self.subTest(titles=titles):
+                entries = [
+                    {"fields": {"author": "Smith, J", "year": "2021", "title": title}}
+                    for title in titles
+                ]
+                rekeyed = self.formatter.rekey_entries(entries)
+                self.assertEqual(len({e["key"] for e in rekeyed}), 3)
+
+    def test_more_than_26_collisions_survive_a_bibtex_round_trip(self) -> None:
+        source = "".join(
+            f"@article{{key{i}, author={{Smith, J}}, year={{2021}}, title={{Study {i}}}}}\n"
+            for i in range(28)
+        )
+        output = self.formatter.format_file(self.bib(source), rekey=True)
+        entries = _common.parse_bibtex(output)
+        self.assertEqual([e["fields"]["title"] for e in entries], [f"Study {i}" for i in range(28)])
+        keys = [e["key"] for e in entries]
+        self.assertEqual(keys[1], "Smith2021studyb")
+        self.assertEqual(keys[-3:], ["Smith2021studyz", "Smith2021studyaa", "Smith2021studyab"])
+
 
 @unittest.skipUnless(REQUESTS_AVAILABLE, "requests is not installed")
 class EntryRenderingTests(unittest.TestCase):
