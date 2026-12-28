@@ -39,6 +39,9 @@ packages = ["requests", "python-dotenv"]
 [skills.infographics]
 packages = ["requests"]
 
+[skills.biophysical-binding-analysis]
+packages = []
+
 [skills.generate-image]
 # The bundled CLI is standard-library only, and a test enforces that.
 packages = []
