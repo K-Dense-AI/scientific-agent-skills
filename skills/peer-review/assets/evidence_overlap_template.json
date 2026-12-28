@@ -1,0 +1,22 @@
+[
+  {
+    "check_id": "CHECK-A",
+    "claim_id": "CLAIM-SYN-001",
+    "revision_id": "REV-1",
+    "evidence_id": "FIG-SYN-001",
+    "datasets": ["SET-A"],
+    "exporters": ["COMPLETED-ONLY-V1"],
+    "scorers": ["SCORE-A"],
+    "execution_logs": ["LOG-A"]
+  },
+  {
+    "check_id": "CHECK-B",
+    "claim_id": "CLAIM-SYN-001",
+    "revision_id": "REV-1",
+    "evidence_id": "syn-analysis-001",
+    "datasets": ["SET-B"],
+    "exporters": ["COMPLETED-ONLY-V1"],
+    "scorers": [null],
+    "execution_logs": ["LOG-B"]
+  }
+]

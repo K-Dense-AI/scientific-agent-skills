@@ -4,7 +4,7 @@ description: Prepares evidence-bounded, constructive peer-review drafts and stru
 license: MIT
 compatibility: Python 3.11+ standard library. Bundled CLIs are deterministic and local-only; they accept bounded JSON, CSV, or Markdown and make no network, model, image, or external-service calls.
 metadata:
-  version: "2.4"
+  version: "2.5"
   last-reviewed: "2026-10-01"
   skill-author: K-Dense Inc.
 ---
@@ -193,6 +193,12 @@ Check, as applicable:
 
 Do not claim reproduction unless authorized inputs were actually run with documented commands, environment, and outputs.
 
+When two checks address the same claim and revision, ask what each observed
+and which inputs or processing steps they shared. Optionally compare their local
+IDs with `scripts/audit_evidence_overlap.py` and `assets/evidence_overlap_template.json`
+(see `references/tool_reference.md`). Keep unknown sources explicit. Distinct log
+IDs alone cannot establish independent reproduction.
+
 ### 7. Review ethics and integrity
 
 Check applicable approvals, consent, welfare, privacy, community governance, funding, sponsor role, conflicts, authorship/contribution, registration, biosafety, and dual-use concerns.
@@ -282,6 +288,7 @@ Before handoff:
 - `scripts/audit_statistics_reproducibility.py` — methods/statistics/reproducibility checklist
 - `scripts/audit_citations.py` — local citation/reference consistency
 - `scripts/generate_review_scaffold.py` — separated private Markdown scaffold
+- `scripts/audit_evidence_overlap.py` — declared sources shared by two checks of one claim
 - `scripts/lint_review.py` — tone, channel, and actionability lint
 
 Full schemas and exit codes: `references/tool_reference.md`.
