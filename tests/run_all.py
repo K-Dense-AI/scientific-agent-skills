@@ -6,6 +6,7 @@ directories share top-level module names (see tests/conftest.py).
 
     python tests/run_all.py                     # every skill under tests/
     python tests/run_all.py qutip pydicom       # only the named skills
+    python tests/run_all.py --list-suites      # list available skills, no tests
     python tests/run_all.py -- -x --tb=long     # pass extra args to pytest
 
 A full run starts with `tests/_meta`, the repo-wide guard that checks every
@@ -113,14 +114,19 @@ def run_meta(pytest_args: list[str]) -> int:
 
 
 def main(argv: list[str]) -> int:
-    isolated = "--isolated" in argv
-    argv = [argument for argument in argv if argument != "--isolated"]
-
     if "--" in argv:
         separator = argv.index("--")
         names, pytest_args = argv[:separator], argv[separator + 1 :]
     else:
         names, pytest_args = argv, []
+
+    isolated = "--isolated" in names
+    list_suites = "--list-suites" in names
+    names = [name for name in names if name not in ("--isolated", "--list-suites")]
+    if list_suites:
+        for suite in discover(names):
+            print(suite.name)
+        return 0
 
     entries: dict[str, dict] = {}
     default_python = ""
