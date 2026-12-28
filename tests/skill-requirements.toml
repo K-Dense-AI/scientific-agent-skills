@@ -883,6 +883,9 @@ packages = [
     "python-libsbml==5.21.2", "python-libsedml==2.0.34", "python-libcombine==0.2.20",
 ]
 
+[skills.doi-retraction-audit]
+packages = []
+
 # --- packages a skill documents that cannot be installed here -------------
 #
 # The runner prints these when it sets up the skill, so the gap is visible in
