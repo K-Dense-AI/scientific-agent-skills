@@ -504,10 +504,12 @@ Resample the sampling unit: correlations and paired effects require `paired=True
 **Purpose**: Determine required sample size before study
 
 **Steps**:
-1. Specify expected effect size (from literature, pilot data, or minimum meaningful effect)
-2. Set α level (typically 0.05)
-3. Set desired power (typically 0.80)
-4. Calculate required n
+1. Specify a plausible range of effect sizes using prior research, pilot data, or effects that would matter for the study.
+2. Set α level (typically 0.05).
+3. Set desired power (typically 0.80).
+4. Calculate and report the required sample size across the range.
+
+The calls below illustrate one effect size for each test. Repeat the relevant call for each effect size in the study's range.
 
 **Python implementation**:
 ```python

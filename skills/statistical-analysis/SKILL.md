@@ -1,10 +1,10 @@
 ---
 name: statistical-analysis
-description: Guided statistical analysis for research data - test selection, assumption checking, effect sizes, power analysis, Bayesian alternatives, and APA-formatted reporting. Use whenever a user wants to compare groups, test a hypothesis, analyze experimental or survey data, check statistical assumptions, compute required sample sizes, or write up results - even if they never name a specific test. Covers t-tests, ANOVA, chi-square, correlation, regression, non-parametric and Bayesian methods. For low-level model APIs, see the statsmodels and pymc skills.
+description: Guides statistical analysis of experimental and survey data, including test selection, assumption checking, effect sizes, post-study sensitivity analysis, Bayesian alternatives, and APA-style reporting. Use it to compare groups, test hypotheses, analyze outcomes, check statistical assumptions, and write up results. Use statistical-power for prospective sample-size and power planning. Covers t-tests, ANOVA, chi-square, correlation, regression, non-parametric and Bayesian methods. For low-level model APIs, see the statsmodels and pymc skills.
 license: MIT license
 compatibility: Requires Python 3.12+ and the documented isolated scientific Python environment; network access only for installation and documentation.
 metadata:
-  version: "2.0"
+  version: "2.1"
   last-reviewed: "2026-10-01"
   skill-author: K-Dense Inc.
 ---
@@ -22,9 +22,11 @@ Use this skill when:
 - Performing regression or correlation analyses
 - Running Bayesian statistical analyses
 - Checking statistical assumptions and diagnostics
-- Calculating effect sizes and conducting power analyses
+- Calculating effect sizes or the minimum detectable effect for an achieved sample size
 - Reporting statistical results in APA format
 - Analyzing experimental or observational data for research
+
+For a priori power and sample-size planning, use the statistical-power skill when it is available.
 
 ---
 
@@ -271,35 +273,37 @@ print(f"d = {d:.2f}, 95% CI [{ci_lower:.2f}, {ci_upper:.2f}]")
 
 ### A Priori Power Analysis (Study Planning)
 
-Determine required sample size before data collection. These are independent, equal-variance planning models; unequal variances, clustering, attrition or a different estimand require appropriate design-specific calculations or simulation:
+If statistical-power is unavailable, calculate and report the required sample size across a study-justified range of effect sizes. Draw on prior evidence or effects that would matter for the study. The Cohen's d and f values below are illustrative. These calculations assume independent groups and equal variances. Adjust the enrollment target for expected attrition. Use a design-specific calculation or simulation for unequal variances, clustering, or a different estimand.
 
 ```python
-from statsmodels.stats.power import tt_ind_solve_power, FTestAnovaPower
+from math import ceil
 
-# T-test: What n per group is needed to detect d = 0.5?
-n_required = tt_ind_solve_power(
-    effect_size=0.5,
-    alpha=0.05,
-    power=0.80,
-    ratio=1.0,
-    alternative='two-sided'
-)
-import math
-print(f"Required n per group: {math.ceil(n_required)}")
+from statsmodels.stats.power import FTestAnovaPower, tt_ind_solve_power
 
-# One-way ANOVA: What n is needed to detect Cohen's f = 0.25?
-# Notes: the parameter is k_groups; effect_size is Cohen's f (f = sqrt(eta2/(1-eta2)));
-# and solve_power returns the TOTAL sample size, not n per group.
-import math
+# Two-sided t-test with equal group sizes
+for d in (0.4, 0.5, 0.6):
+    n_required = tt_ind_solve_power(
+        effect_size=d,
+        alpha=0.05,
+        power=0.80,
+        ratio=1.0,
+        alternative="two-sided",
+    )
+    print(f"d = {d:.2f}, {ceil(n_required)} per group")
+
+# One-way ANOVA with three equal-size groups
+k_groups = 3
 anova_power = FTestAnovaPower()
-n_total = anova_power.solve_power(
-    effect_size=0.25,
-    k_groups=3,
-    alpha=0.05,
-    power=0.80
-)
-per_group = math.ceil(n_total / 3)
-print(f"Balanced design: {3 * per_group} total ({per_group} per group)")
+for f in (0.20, 0.25, 0.30):
+    n_total = anova_power.solve_power(
+        effect_size=f,
+        k_groups=k_groups,
+        alpha=0.05,
+        power=0.80,
+    )
+    # solve_power returns total n. Round up the size of each group.
+    per_group = ceil(n_total / k_groups)
+    print(f"f = {f:.2f}, {per_group * k_groups} total ({per_group} per group)")
 ```
 
 ### Sensitivity Analysis (Post-Study)
