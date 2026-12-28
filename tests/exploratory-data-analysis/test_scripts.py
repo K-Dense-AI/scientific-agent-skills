@@ -174,6 +174,43 @@ class TabularTests(unittest.TestCase):
         self.assertNotIn("subject-secret", serialized)
         self.assertNotIn("group-secret", serialized)
 
+    def test_profile_duplicate_rows_preserve_field_boundaries(self) -> None:
+        for suffix, delimiter in (("csv", ","), ("tsv", "\t")):
+            with self.subTest(suffix=suffix), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / f"study.{suffix}"
+                first = delimiter.join(("a\0b", "c"))
+                second = delimiter.join(("a", "b\0c"))
+                path.write_text(
+                    "\n".join((delimiter.join(("x", "y")), first, second, first)) + "\n",
+                    encoding="utf-8",
+                )
+                report = _tabular.profile_table(path)
+                self.assertEqual(report["duplicate_row_count_in_scanned_rows"], 1)
+
+    def test_leakage_audit_preserves_field_boundaries(self) -> None:
+        for suffix, delimiter in (("csv", ","), ("tsv", "\t")):
+            with self.subTest(suffix=suffix), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / f"study.{suffix}"
+                rows = [
+                    ("x", "split", "y"),
+                    ("a\0b", "train", "c"),
+                    ("a", "test", "b\0c"),
+                ]
+                path.write_text(
+                    "\n".join(delimiter.join(row) for row in rows) + "\n",
+                    encoding="utf-8",
+                )
+                audit = _tabular.audit_missingness_and_leakage(path, split_column="split")
+                self.assertEqual(
+                    audit["leakage_audit"]["identical_row_hashes_in_multiple_splits"], 0
+                )
+                with path.open("a", encoding="utf-8") as handle:
+                    handle.write(delimiter.join(("a\0b", "test", "c")) + "\n")
+                audit = _tabular.audit_missingness_and_leakage(path, split_column="split")
+                self.assertEqual(
+                    audit["leakage_audit"]["identical_row_hashes_in_multiple_splits"], 1
+                )
+
     def test_distribution_report_flags_outlier_but_changes_nothing(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = self._write_table(Path(directory))
