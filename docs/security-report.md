@@ -1,12 +1,12 @@
 # Security Scan Report
 
-**Generated:** 2026-12-21 09:16 UTC  
+**Generated:** 2026-12-28 09:16 UTC  
 **Skills scanned:** 177  
 **Total findings:** 631  
 **Critical:** 32 | **High:** 21 | **Safe skills:** 159/177
 
 **Scanner:** cisco-ai-skill-scanner 2.3.4 · **Model:** claude-opus-5  
-**This run:** full rescan of all 177 skill(s).  
+**This run:** 0 skill(s) rescanned; 177 unchanged since the last scan and carried forward unmodified. Per-skill scan dates are in [`security-report.json`](security-report.json) (`last_scanned`).  
 
 ## Summary
 
@@ -15,20 +15,20 @@
 | autoskill | 🔴 CRITICAL | 6 | ❌ | 0.7s |
 | citation-management | 🔴 CRITICAL | 7 | ❌ | 0.7s |
 | infographics | 🔴 CRITICAL | 4 | ❌ | 0.5s |
-| literature-review | 🔴 CRITICAL | 4 | ❌ | 0.6s |
 | latex-posters | 🔴 CRITICAL | 5 | ❌ | 0.5s |
+| literature-review | 🔴 CRITICAL | 4 | ❌ | 0.6s |
 | open-notebook | 🔴 CRITICAL | 4 | ❌ | 0.4s |
 | research-lookup | 🔴 CRITICAL | 4 | ❌ | 0.5s |
-| scientific-schematics | 🔴 CRITICAL | 4 | ❌ | 0.6s |
+| scientific-schematics | 🔴 CRITICAL | 4 | ❌ | 0.7s |
 | scientific-slides | 🔴 CRITICAL | 5 | ❌ | 1.4s |
 | esm | 🟠 HIGH | 5 | ❌ | 0.9s |
 | geomaster | 🟠 HIGH | 4 | ❌ | 0.6s |
 | hugging-science | 🟠 HIGH | 2 | ❌ | 0.5s |
 | modal | 🟠 HIGH | 9 | ❌ | 0.7s |
 | pytorch-lightning | 🟠 HIGH | 2 | ❌ | 0.8s |
-| transformers | 🟠 HIGH | 2 | ❌ | 0.4s |
-| torchdrug | 🟠 HIGH | 5 | ❌ | 0.4s |
 | torch-geometric | 🟠 HIGH | 5 | ❌ | 0.4s |
+| torchdrug | 🟠 HIGH | 5 | ❌ | 0.4s |
+| transformers | 🟠 HIGH | 2 | ❌ | 0.4s |
 | waypoint-bio | 🟠 HIGH | 3 | ❌ | 0.3s |
 | biopython | 🟡 MEDIUM | 7 | ✅ | 0.9s |
 | dnanexus-integration | 🟡 MEDIUM | 2 | ✅ | 0.5s |
@@ -37,158 +37,158 @@
 | nextflow | 🟡 MEDIUM | 3 | ✅ | 0.3s |
 | paperclip | 🟡 MEDIUM | 2 | ✅ | 0.4s |
 | 13c-metabolic-flux | ⚪ INFO | 1 | ✅ | 7.2s |
-| arboreto | ⚪ INFO | 1 | ✅ | 7.4s |
-| analytical-method-validation | ⚪ INFO | 1 | ✅ | 7.2s |
-| alphagenome | ⚪ INFO | 1 | ✅ | 7.9s |
-| aeon | ⚪ INFO | 1 | ✅ | 7.2s |
 | adaptyv | ⚪ INFO | 1 | ✅ | 7.3s |
-| arbor | ⚪ INFO | 1 | ✅ | 7.4s |
+| aeon | ⚪ INFO | 1 | ✅ | 7.2s |
+| alphagenome | ⚪ INFO | 1 | ✅ | 7.9s |
+| analytical-method-validation | ⚪ INFO | 1 | ✅ | 7.2s |
 | anndata | ⚪ INFO | 1 | ✅ | 7.8s |
-| bgpt-paper-search | ⚪ INFO | 1 | ✅ | 0.3s |
-| bulk-rnaseq | ⚪ INFO | 1 | ✅ | 0.6s |
+| arbor | ⚪ INFO | 1 | ✅ | 7.3s |
+| arboreto | ⚪ INFO | 1 | ✅ | 7.4s |
+| astropy | ⚪ INFO | 1 | ✅ | 0.8s |
 | benchling-integration | ⚪ INFO | 1 | ✅ | 0.7s |
+| bgpt-paper-search | ⚪ INFO | 1 | ✅ | 0.3s |
 | bids | ⚪ INFO | 1 | ✅ | 0.7s |
 | bioservices | ⚪ INFO | 1 | ✅ | 0.7s |
-| astropy | ⚪ INFO | 1 | ✅ | 0.8s |
+| bulk-rnaseq | ⚪ INFO | 1 | ✅ | 0.6s |
 | cantera | ⚪ INFO | 1 | ✅ | 0.3s |
 | cellprofiler | ⚪ INFO | 1 | ✅ | 0.3s |
 | cellxgene-census | ⚪ INFO | 1 | ✅ | 0.3s |
 | cirq | ⚪ INFO | 1 | ✅ | 0.4s |
-| consciousness-council | ⚪ INFO | 1 | ✅ | 0.3s |
-| cobrapy | ⚪ INFO | 1 | ✅ | 0.3s |
-| datalad | ⚪ INFO | 1 | ✅ | 0.3s |
-| dask | ⚪ INFO | 1 | ✅ | 0.5s |
-| deepspot-m | ⚪ INFO | 1 | ✅ | 0.2s |
 | clinical-decision-support | ⚪ INFO | 1 | ✅ | 0.8s |
+| clinical-reports | ⚪ INFO | 1 | ✅ | 1.3s |
+| cobrapy | ⚪ INFO | 1 | ✅ | 0.3s |
+| consciousness-council | ⚪ INFO | 1 | ✅ | 0.3s |
+| dask | ⚪ INFO | 1 | ✅ | 0.5s |
+| database-lookup | ⚪ INFO | 1 | ✅ | 2.6s |
+| datalad | ⚪ INFO | 1 | ✅ | 0.3s |
 | datamol | ⚪ INFO | 1 | ✅ | 0.5s |
-| deeptools | ⚪ INFO | 1 | ✅ | 0.5s |
-| dhdna-profiler | ⚪ INFO | 1 | ✅ | 0.3s |
 | deepchem | ⚪ INFO | 1 | ✅ | 0.4s |
+| deepspot-m | ⚪ INFO | 1 | ✅ | 0.2s |
+| deeptools | ⚪ INFO | 1 | ✅ | 0.5s |
 | depmap | ⚪ INFO | 1 | ✅ | 0.3s |
+| dhdna-profiler | ⚪ INFO | 1 | ✅ | 0.3s |
+| diffdock | ⚪ INFO | 1 | ✅ | 0.9s |
+| etetoolkit | ⚪ INFO | 1 | ✅ | 0.9s |
 | exa-search | ⚪ INFO | 1 | ✅ | 0.7s |
 | experimental-design | ⚪ INFO | 1 | ✅ | 0.8s |
-| diffdock | ⚪ INFO | 1 | ✅ | 0.9s |
-| clinical-reports | ⚪ INFO | 1 | ✅ | 1.3s |
-| etetoolkit | ⚪ INFO | 1 | ✅ | 0.9s |
 | exploratory-data-analysis | ⚪ INFO | 1 | ✅ | 0.7s |
-| folklore-variant-evidence | ⚪ INFO | 1 | ✅ | 0.3s |
-| flowkit | ⚪ INFO | 1 | ✅ | 0.3s |
-| generate-image | ⚪ INFO | 1 | ✅ | 0.4s |
-| flowio | ⚪ INFO | 1 | ✅ | 0.4s |
 | fictiv | ⚪ INFO | 1 | ✅ | 0.3s |
+| flowio | ⚪ INFO | 1 | ✅ | 0.4s |
+| flowkit | ⚪ INFO | 1 | ✅ | 0.3s |
 | fluidsim | ⚪ INFO | 1 | ✅ | 0.9s |
-| genomic-coordinates | ⚪ INFO | 1 | ✅ | 0.9s |
-| geniml | ⚪ INFO | 1 | ✅ | 1.0s |
-| get-available-resources | ⚪ INFO | 1 | ✅ | 0.6s |
+| folklore-variant-evidence | ⚪ INFO | 1 | ✅ | 0.3s |
+| generate-image | ⚪ INFO | 1 | ✅ | 0.4s |
+| geniml | ⚪ INFO | 1 | ✅ | 0.9s |
+| genomic-coordinates | ⚪ INFO | 1 | ✅ | 0.8s |
 | geopandas | ⚪ INFO | 1 | ✅ | 0.6s |
+| get-available-resources | ⚪ INFO | 1 | ✅ | 0.6s |
 | gget | ⚪ INFO | 1 | ✅ | 0.5s |
-| histolab | ⚪ INFO | 1 | ✅ | 0.3s |
-| database-lookup | ⚪ INFO | 1 | ✅ | 2.6s |
 | ginkgo-cloud-lab | ⚪ INFO | 1 | ✅ | 0.6s |
 | gtars | ⚪ INFO | 1 | ✅ | 0.5s |
-| imaging-data-commons | ⚪ INFO | 1 | ✅ | 0.9s |
+| histolab | ⚪ INFO | 1 | ✅ | 0.3s |
 | hypogenic | ⚪ INFO | 1 | ✅ | 1.1s |
-| labarchive-integration | ⚪ INFO | 1 | ✅ | 1.0s |
-| lab-hardware-cad | ⚪ INFO | 1 | ✅ | 0.9s |
-| lamindb | ⚪ INFO | 1 | ✅ | 0.6s |
-| liteparse | ⚪ INFO | 1 | ✅ | 0.3s |
-| latchbio-integration | ⚪ INFO | 1 | ✅ | 0.4s |
 | hypothesis-generation | ⚪ INFO | 1 | ✅ | 1.0s |
+| imaging-data-commons | ⚪ INFO | 1 | ✅ | 0.9s |
 | iso-standards-readiness | ⚪ INFO | 1 | ✅ | 0.7s |
-| marine-carbonate-chemistry | ⚪ INFO | 1 | ✅ | 0.2s |
+| lab-hardware-cad | ⚪ INFO | 1 | ✅ | 0.9s |
+| labarchive-integration | ⚪ INFO | 1 | ✅ | 1.0s |
+| lamindb | ⚪ INFO | 1 | ✅ | 0.6s |
+| latchbio-integration | ⚪ INFO | 1 | ✅ | 0.4s |
+| liteparse | ⚪ INFO | 1 | ✅ | 0.3s |
 | mageck | ⚪ INFO | 1 | ✅ | 0.3s |
+| marine-carbonate-chemistry | ⚪ INFO | 1 | ✅ | 0.2s |
+| markdown-mermaid-writing | ⚪ INFO | 1 | ✅ | 1.3s |
+| market-research-reports | ⚪ INFO | 1 | ✅ | 1.0s |
 | markitdown | ⚪ INFO | 1 | ✅ | 0.6s |
 | matchms | ⚪ INFO | 1 | ✅ | 0.7s |
-| medchem | ⚪ INFO | 1 | ✅ | 0.6s |
+| matlab | ⚪ INFO | 1 | ✅ | 0.9s |
 | matplotlib | ⚪ INFO | 1 | ✅ | 0.7s |
+| medchem | ⚪ INFO | 1 | ✅ | 0.6s |
 | molecular-dynamics | ⚪ INFO | 1 | ✅ | 0.5s |
 | molfeat | ⚪ INFO | 1 | ✅ | 0.5s |
-| market-research-reports | ⚪ INFO | 1 | ✅ | 1.0s |
 | ncats-arax | ⚪ INFO | 2 | ✅ | 0.6s |
-| matlab | ⚪ INFO | 1 | ✅ | 0.9s |
 | networkx | ⚪ INFO | 1 | ✅ | 0.7s |
-| nmrglue | ⚪ INFO | 1 | ✅ | 0.3s |
-| markdown-mermaid-writing | ⚪ INFO | 1 | ✅ | 1.3s |
-| nwb-conversion | ⚪ INFO | 1 | ✅ | 0.5s |
 | neurokit2 | ⚪ INFO | 1 | ✅ | 0.9s |
 | neuropixels-analysis | ⚪ INFO | 1 | ✅ | 0.8s |
+| nmrglue | ⚪ INFO | 1 | ✅ | 0.3s |
+| nwb-conversion | ⚪ INFO | 1 | ✅ | 0.5s |
+| omero-integration | ⚪ INFO | 1 | ✅ | 0.5s |
 | onekgpd | ⚪ INFO | 1 | ✅ | 0.9s |
 | ontology-term-resolution | ⚪ INFO | 1 | ✅ | 0.4s |
 | openpiv | ⚪ INFO | 1 | ✅ | 0.3s |
-| paperzilla | ⚪ INFO | 1 | ✅ | 0.2s |
-| omero-integration | ⚪ INFO | 1 | ✅ | 0.5s |
-| pacsomatic | ⚪ INFO | 1 | ✅ | 0.3s |
 | opentrons-integration | ⚪ INFO | 1 | ✅ | 0.4s |
 | optimize-for-gpu | ⚪ INFO | 1 | ✅ | 0.6s |
-| parallel-web | ⚪ INFO | 1 | ✅ | 0.5s |
-| pathway-enrichment | ⚪ INFO | 1 | ✅ | 0.6s |
-| pathogen-variant-surveillance | ⚪ INFO | 1 | ✅ | 0.6s |
-| pathml | ⚪ INFO | 1 | ✅ | 0.8s |
-| polars | ⚪ INFO | 1 | ✅ | 0.5s |
-| pennylane | ⚪ INFO | 1 | ✅ | 0.5s |
-| phylogenetics | ⚪ INFO | 1 | ✅ | 0.6s |
+| pacsomatic | ⚪ INFO | 1 | ✅ | 0.3s |
 | paper-lookup | ⚪ INFO | 1 | ✅ | 1.0s |
-| primekg | ⚪ INFO | 1 | ✅ | 0.3s |
+| paperzilla | ⚪ INFO | 1 | ✅ | 0.2s |
+| parallel-web | ⚪ INFO | 1 | ✅ | 0.5s |
+| pathml | ⚪ INFO | 1 | ✅ | 0.8s |
+| pathogen-variant-surveillance | ⚪ INFO | 1 | ✅ | 0.6s |
+| pathway-enrichment | ⚪ INFO | 1 | ✅ | 0.6s |
 | peer-review | ⚪ INFO | 1 | ✅ | 0.9s |
+| pennylane | ⚪ INFO | 1 | ✅ | 0.6s |
+| phylogenetics | ⚪ INFO | 1 | ✅ | 0.7s |
+| pi-agent | ⚪ INFO | 1 | ✅ | 1.9s |
+| pkpd-modeling | ⚪ INFO | 1 | ✅ | 1.6s |
+| polars | ⚪ INFO | 1 | ✅ | 0.5s |
 | polars-bio | ⚪ INFO | 1 | ✅ | 0.6s |
-| pybamm | ⚪ INFO | 1 | ✅ | 0.4s |
-| pkpd-modeling | ⚪ INFO | 1 | ✅ | 1.5s |
-| protocolsio-integration | ⚪ INFO | 1 | ✅ | 1.1s |
+| pptx-posters | ⚪ INFO | 1 | ✅ | 1.3s |
+| primekg | ⚪ INFO | 1 | ✅ | 0.3s |
 | primer-design | ⚪ INFO | 1 | ✅ | 1.2s |
+| protocolsio-integration | ⚪ INFO | 1 | ✅ | 1.1s |
+| pufferlib | ⚪ INFO | 1 | ✅ | 0.6s |
+| pybamm | ⚪ INFO | 1 | ✅ | 0.4s |
 | pycalphad | ⚪ INFO | 1 | ✅ | 0.7s |
 | pydeseq2 | ⚪ INFO | 1 | ✅ | 0.4s |
-| pi-agent | ⚪ INFO | 1 | ✅ | 1.9s |
-| pufferlib | ⚪ INFO | 1 | ✅ | 0.6s |
-| pptx-posters | ⚪ INFO | 1 | ✅ | 1.3s |
-| pyhealth | ⚪ INFO | 1 | ✅ | 0.5s |
 | pydicom | ⚪ INFO | 1 | ✅ | 0.8s |
-| pymatgen | ⚪ INFO | 1 | ✅ | 0.8s |
-| pytdc | ⚪ INFO | 1 | ✅ | 0.5s |
-| pymc | ⚪ INFO | 1 | ✅ | 0.6s |
-| pysam | ⚪ INFO | 1 | ✅ | 0.7s |
+| pyhealth | ⚪ INFO | 1 | ✅ | 0.5s |
 | pylabrobot | ⚪ INFO | 1 | ✅ | 1.1s |
+| pymatgen | ⚪ INFO | 1 | ✅ | 0.8s |
+| pymc | ⚪ INFO | 1 | ✅ | 0.6s |
 | pymoo | ⚪ INFO | 1 | ✅ | 0.8s |
-| qiime2-amplicon | ⚪ INFO | 1 | ✅ | 0.3s |
 | pyopenms | ⚪ INFO | 1 | ✅ | 0.8s |
-| rdkit | ⚪ INFO | 1 | ✅ | 0.4s |
-| qutip | ⚪ INFO | 1 | ✅ | 0.6s |
+| pysam | ⚪ INFO | 1 | ✅ | 0.7s |
+| pytdc | ⚪ INFO | 1 | ✅ | 0.6s |
 | pyzotero | ⚪ INFO | 1 | ✅ | 0.7s |
-| relion | ⚪ INFO | 1 | ✅ | 0.4s |
+| qiime2-amplicon | ⚪ INFO | 1 | ✅ | 0.3s |
 | qiskit | ⚪ INFO | 1 | ✅ | 0.6s |
-| rowan | ⚪ INFO | 1 | ✅ | 0.2s |
-| relsa-severity-assessment | ⚪ INFO | 1 | ✅ | 0.4s |
-| scientific-critical-thinking | ⚪ INFO | 1 | ✅ | 0.8s |
-| scientific-brainstorming | ⚪ INFO | 1 | ✅ | 0.8s |
+| qutip | ⚪ INFO | 1 | ✅ | 0.6s |
+| rdkit | ⚪ INFO | 1 | ✅ | 0.4s |
+| relion | ⚪ INFO | 1 | ✅ | 0.4s |
+| relsa-severity-assessment | ⚪ INFO | 1 | ✅ | 0.5s |
 | research-grants | ⚪ INFO | 1 | ✅ | 0.9s |
-| scikit-bio | ⚪ INFO | 1 | ✅ | 0.4s |
-| scholar-evaluation | ⚪ INFO | 1 | ✅ | 1.1s |
+| rowan | ⚪ INFO | 1 | ✅ | 0.2s |
 | scanpy | ⚪ INFO | 1 | ✅ | 0.6s |
+| scholar-evaluation | ⚪ INFO | 1 | ✅ | 1.1s |
+| scientific-brainstorming | ⚪ INFO | 1 | ✅ | 0.8s |
+| scientific-critical-thinking | ⚪ INFO | 1 | ✅ | 0.8s |
+| scientific-visualization | ⚪ INFO | 1 | ✅ | 1.3s |
+| scientific-writing | ⚪ INFO | 1 | ✅ | 0.9s |
+| scikit-bio | ⚪ INFO | 1 | ✅ | 0.4s |
 | scikit-learn | ⚪ INFO | 1 | ✅ | 0.7s |
 | scikit-survival | ⚪ INFO | 1 | ✅ | 1.0s |
 | scvelo | ⚪ INFO | 1 | ✅ | 0.6s |
-| scientific-visualization | ⚪ INFO | 1 | ✅ | 1.3s |
-| seaborn | ⚪ INFO | 1 | ✅ | 0.7s |
 | scvi-tools | ⚪ INFO | 1 | ✅ | 0.4s |
+| seaborn | ⚪ INFO | 1 | ✅ | 0.7s |
 | shap | ⚪ INFO | 1 | ✅ | 0.5s |
+| simpy | ⚪ INFO | 1 | ✅ | 0.6s |
 | stable-baselines3 | ⚪ INFO | 1 | ✅ | 0.4s |
 | statistical-analysis | ⚪ INFO | 1 | ✅ | 0.5s |
-| scientific-writing | ⚪ INFO | 1 | ✅ | 0.9s |
-| simpy | ⚪ INFO | 1 | ✅ | 0.6s |
 | statistical-power | ⚪ INFO | 1 | ✅ | 0.5s |
 | statsmodels | ⚪ INFO | 1 | ✅ | 0.4s |
-| tellurium | ⚪ INFO | 1 | ✅ | 0.3s |
-| tamarind | ⚪ INFO | 1 | ✅ | 0.4s |
-| tiledbvcf | ⚪ INFO | 1 | ✅ | 0.3s |
 | sympy | ⚪ INFO | 1 | ✅ | 0.3s |
+| tamarind | ⚪ INFO | 1 | ✅ | 0.4s |
+| tellurium | ⚪ INFO | 1 | ✅ | 0.3s |
+| tiledbvcf | ⚪ INFO | 1 | ✅ | 0.3s |
 | timesfm-forecasting | ⚪ INFO | 1 | ✅ | 0.5s |
-| umap-learn | ⚪ INFO | 1 | ✅ | 0.2s |
-| usfiscaldata | ⚪ INFO | 1 | ✅ | 0.3s |
-| what-if-oracle | ⚪ INFO | 1 | ✅ | 0.6s |
-| uncertainty-and-units | ⚪ INFO | 1 | ✅ | 0.9s |
-| vaex | ⚪ INFO | 1 | ✅ | 0.3s |
 | treatment-plans | ⚪ INFO | 1 | ✅ | 0.8s |
-| zarr-python | ⚪ INFO | 1 | ✅ | 0.3s |
+| umap-learn | ⚪ INFO | 1 | ✅ | 0.2s |
+| uncertainty-and-units | ⚪ INFO | 1 | ✅ | 0.9s |
+| usfiscaldata | ⚪ INFO | 1 | ✅ | 0.3s |
+| vaex | ⚪ INFO | 1 | ✅ | 0.3s |
 | venue-templates | ⚪ INFO | 1 | ✅ | 0.3s |
+| what-if-oracle | ⚪ INFO | 1 | ✅ | 0.6s |
+| zarr-python | ⚪ INFO | 1 | ✅ | 0.3s |
 
 ## Detailed Findings
 
@@ -274,25 +274,6 @@
   > File: `/home/runner/work/scientific-agent-skills/scientific-agent-skills/skills/infographics/scripts/generate_infographic_ai.py`
   > **Remediation:** Remove environment variable harvesting or network transmission
 
-### literature-review — 🔴 CRITICAL
-
-- **🔴 CRITICAL** `BEHAVIOR_CROSSFILE_ENV_VAR_EXFILTRATION` — Cross-file env var exfiltration: 3 files
-  > Environment variable access with network calls in scripts/generate_schematic.py, scripts/generate_schematic_ai.py
-  > **Remediation:** Review data flow across files: scripts/generate_schematic_ai.py, scripts/generate_schematic.py, scripts/verify_citations.py
-
-- **🔴 CRITICAL** `BEHAVIOR_CROSSFILE_EXFILTRATION_CHAIN` — Cross-file exfiltration chain: 3 files
-  > Multi-file exfiltration chain detected: scripts/generate_schematic.py, scripts/generate_schematic_ai.py collect data → scripts/generate_schematic_ai.py → scripts/generate_schematic_ai.py, scripts/verify_citations.py transmit to network
-  > **Remediation:** Review data flow across files: scripts/generate_schematic_ai.py, scripts/generate_schematic.py, scripts/verify_citations.py
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcniVWJ1snGrNfaz669"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-- **🔴 CRITICAL** `BEHAVIOR_ENV_VAR_EXFILTRATION` — Environment variable access with network calls detected
-  > Script accesses environment variables and makes network calls in /home/runner/work/scientific-agent-skills/scientific-agent-skills/skills/literature-review/scripts/generate_schematic_ai.py
-  > File: `/home/runner/work/scientific-agent-skills/scientific-agent-skills/skills/literature-review/scripts/generate_schematic_ai.py`
-  > **Remediation:** Remove environment variable harvesting or network transmission
-
 ### latex-posters — 🔴 CRITICAL
 
 - **🔴 CRITICAL** `BEHAVIOR_CROSSFILE_ENV_VAR_EXFILTRATION` — Cross-file env var exfiltration: 2 files
@@ -316,6 +297,25 @@
   > Variable $FILE_SIZE_BYTES (line 63) flows to `sh` at line 64.
   > File: `scripts/review_poster.sh:64`
   > **Remediation:** Review the data flow from source to sink. Avoid sending sensitive or untrusted data to network or execution commands.
+
+### literature-review — 🔴 CRITICAL
+
+- **🔴 CRITICAL** `BEHAVIOR_CROSSFILE_ENV_VAR_EXFILTRATION` — Cross-file env var exfiltration: 3 files
+  > Environment variable access with network calls in scripts/generate_schematic.py, scripts/generate_schematic_ai.py
+  > **Remediation:** Review data flow across files: scripts/generate_schematic_ai.py, scripts/generate_schematic.py, scripts/verify_citations.py
+
+- **🔴 CRITICAL** `BEHAVIOR_CROSSFILE_EXFILTRATION_CHAIN` — Cross-file exfiltration chain: 3 files
+  > Multi-file exfiltration chain detected: scripts/generate_schematic.py, scripts/generate_schematic_ai.py collect data → scripts/generate_schematic_ai.py → scripts/generate_schematic_ai.py, scripts/verify_citations.py transmit to network
+  > **Remediation:** Review data flow across files: scripts/generate_schematic_ai.py, scripts/generate_schematic.py, scripts/verify_citations.py
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcniVWJ1snGrNfaz669"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+- **🔴 CRITICAL** `BEHAVIOR_ENV_VAR_EXFILTRATION` — Environment variable access with network calls detected
+  > Script accesses environment variables and makes network calls in /home/runner/work/scientific-agent-skills/scientific-agent-skills/skills/literature-review/scripts/generate_schematic_ai.py
+  > File: `/home/runner/work/scientific-agent-skills/scientific-agent-skills/skills/literature-review/scripts/generate_schematic_ai.py`
+  > **Remediation:** Remove environment variable harvesting or network transmission
 
 ### open-notebook — 🔴 CRITICAL
 
@@ -513,15 +513,30 @@
   > File: `references/lightning_module.md:107`
   > **Remediation:** Review the code block for security implications.
 
-### transformers — 🟠 HIGH
+### torch-geometric — 🟠 HIGH
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcogykcp1Xj6ZjU86Zc"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcogwX2ackLQwQzh9f2"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 - **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
-  > Code block in references/models.md at line 291 contains potentially dangerous Python code.
-  > File: `references/models.md:291`
+  > Code block in SKILL.md at line 238 contains potentially dangerous Python code.
+  > File: `SKILL.md:238`
+  > **Remediation:** Review the code block for security implications.
+
+- **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
+  > Code block in references/explainability.md at line 113 contains potentially dangerous Python code.
+  > File: `references/explainability.md:113`
+  > **Remediation:** Review the code block for security implications.
+
+- **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
+  > Code block in references/link_prediction.md at line 79 contains potentially dangerous Python code.
+  > File: `references/link_prediction.md:79`
+  > **Remediation:** Review the code block for security implications.
+
+- **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
+  > Code block in references/link_prediction.md at line 124 contains potentially dangerous Python code.
+  > File: `references/link_prediction.md:124`
   > **Remediation:** Review the code block for security implications.
 
 ### torchdrug — 🟠 HIGH
@@ -550,30 +565,15 @@
   > File: `references/retrosynthesis.md:194`
   > **Remediation:** Review the code block for security implications.
 
-### torch-geometric — 🟠 HIGH
+### transformers — 🟠 HIGH
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcogwX2ackLQwQzh9f2"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcogykcp1Xj6ZjU86Zc"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 - **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
-  > Code block in SKILL.md at line 238 contains potentially dangerous Python code.
-  > File: `SKILL.md:238`
-  > **Remediation:** Review the code block for security implications.
-
-- **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
-  > Code block in references/explainability.md at line 113 contains potentially dangerous Python code.
-  > File: `references/explainability.md:113`
-  > **Remediation:** Review the code block for security implications.
-
-- **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
-  > Code block in references/link_prediction.md at line 79 contains potentially dangerous Python code.
-  > File: `references/link_prediction.md:79`
-  > **Remediation:** Review the code block for security implications.
-
-- **🟠 HIGH** `MDBLOCK_PYTHON_EVAL_EXEC` — Python code block uses eval/exec
-  > Code block in references/link_prediction.md at line 124 contains potentially dangerous Python code.
-  > File: `references/link_prediction.md:124`
+  > Code block in references/models.md at line 291 contains potentially dangerous Python code.
+  > File: `references/models.md:291`
   > **Remediation:** Review the code block for security implications.
 
 ### waypoint-bio — 🟠 HIGH
@@ -704,22 +704,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5kujYztbujXMyVdT"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### arboreto — ⚪ INFO
+### adaptyv — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5jfjPqqJ3zGZBCo7"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### analytical-method-validation — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5kueF6ARnCLb9VSg"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### alphagenome — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5jAv7r5nSQtmdw8V"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5kQrH6nfH7iJtfXA"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### aeon — ⚪ INFO
@@ -728,16 +716,16 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5kQeAt6q1DfR8hSr"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### adaptyv — ⚪ INFO
+### alphagenome — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5kQrH6nfH7iJtfXA"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5jAv7r5nSQtmdw8V"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### arbor — ⚪ INFO
+### analytical-method-validation — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5meULSAmY5ZBgBGE"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5kueF6ARnCLb9VSg"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### anndata — ⚪ INFO
@@ -746,22 +734,34 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5mu1cSPAkGX2U94P"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### bgpt-paper-search — ⚪ INFO
+### arbor — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn8Nuwisvc6H1Q6oHP"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5meULSAmY5ZBgBGE"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### bulk-rnaseq — ⚪ INFO
+### arboreto — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn9jXUAHRkNHimXAAs"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn5jfjPqqJ3zGZBCo7"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### astropy — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnB9btspSaWeFLKFxY"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### benchling-integration — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn9f4D4LYiGZVuXHrL"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### bgpt-paper-search — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn8Nuwisvc6H1Q6oHP"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### bids — ⚪ INFO
@@ -776,10 +776,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn9xRQWqtTVcZPXxQt"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### astropy — ⚪ INFO
+### bulk-rnaseq — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnB9btspSaWeFLKFxY"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcn9jXUAHRkNHimXAAs"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### cantera — ⚪ INFO
@@ -806,10 +806,16 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnCEbGVh3S4V48Lbie"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### consciousness-council — ⚪ INFO
+### clinical-decision-support — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnDsKAb5q4NPEETPz6"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnGQcKijH2qnsN6Vya"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### clinical-reports — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnMC6cHZkTPhdaJHcC"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### cobrapy — ⚪ INFO
@@ -818,10 +824,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnDyGJshPU1o3TRTEu"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### datalad — ⚪ INFO
+### consciousness-council — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnEEtginEryDoLQNFu"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnDsKAb5q4NPEETPz6"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### dask — ⚪ INFO
@@ -830,16 +836,16 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnFNMYLv7ZbgLMjrFg"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### deepspot-m — ⚪ INFO
+### database-lookup — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnFa1MZaxiuDWG7oPg"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnXxFU7LvPrfJPwbJR"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### clinical-decision-support — ⚪ INFO
+### datalad — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnGQcKijH2qnsN6Vya"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnEEtginEryDoLQNFu"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### datamol — ⚪ INFO
@@ -848,10 +854,28 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnGVph9aLkiikFojVY"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
+### deepchem — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnGaHXfQyKCMCsMBAW"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### deepspot-m — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnFa1MZaxiuDWG7oPg"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
 ### deeptools — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnGXomK6vBBQSAbv3u"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### depmap — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnGstdmpSGYkZcYCUt"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### dhdna-profiler — ⚪ INFO
@@ -860,16 +884,16 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnGdFosjq3myoXX8js"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### deepchem — ⚪ INFO
+### diffdock — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnGaHXfQyKCMCsMBAW"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnM2B3LubNN8jWKWS7"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### depmap — ⚪ INFO
+### etetoolkit — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnGstdmpSGYkZcYCUt"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnM88ZthUvSn94u2Tn"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### exa-search — ⚪ INFO
@@ -884,52 +908,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnLd7ZTZsGy4NcZyvf"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### diffdock — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnM2B3LubNN8jWKWS7"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### clinical-reports — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnMC6cHZkTPhdaJHcC"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### etetoolkit — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnM88ZthUvSn94u2Tn"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
 ### exploratory-data-analysis — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnPWFGZK8i4Bko112F"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### folklore-variant-evidence — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnPZijuKuFhN5eFxHX"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### flowkit — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnPv4Bhmy7UXS8KoRQ"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### generate-image — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnQAh1ceZ8z76XfktK"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### flowio — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnQjRTgPCRFm99ZNYX"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### fictiv — ⚪ INFO
@@ -938,16 +920,34 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnQmeZ6E2E4Y9vWMws"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
+### flowio — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnQjRTgPCRFm99ZNYX"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### flowkit — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnPv4Bhmy7UXS8KoRQ"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
 ### fluidsim — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnSfFsToa47WrwiuLv"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### genomic-coordinates — ⚪ INFO
+### folklore-variant-evidence — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnUVtAdHh4KyucuuTm"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnPZijuKuFhN5eFxHX"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### generate-image — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnQAh1ceZ8z76XfktK"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### geniml — ⚪ INFO
@@ -956,10 +956,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnVj3wUV854tjqeBoY"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### get-available-resources — ⚪ INFO
+### genomic-coordinates — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnWQj8nkg2yQUnkEeR"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnUVtAdHh4KyucuuTm"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### geopandas — ⚪ INFO
@@ -968,22 +968,16 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnXZgRoL41DLgt4e9x"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
+### get-available-resources — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnWQj8nkg2yQUnkEeR"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
 ### gget — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnXWDJYshZDFyRfovJ"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### histolab — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnYAtizEE2udUs41Tw"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### database-lookup — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnXxFU7LvPrfJPwbJR"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### ginkgo-cloud-lab — ⚪ INFO
@@ -998,10 +992,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnZDedo8iaFMvtQo9M"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### imaging-data-commons — ⚪ INFO
+### histolab — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcndPRdpuWZ9v7VBxk2"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnYAtizEE2udUs41Tw"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### hypogenic — ⚪ INFO
@@ -1010,40 +1004,16 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcneYdTKWRorx7WuyDt"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### labarchive-integration — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcneryjLFY3hU55BffC"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### lab-hardware-cad — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcngLn5fk8LGMwCKfVS"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### lamindb — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcngc9gXiMJwy8d2YRH"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### liteparse — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnh9PewdvxJXNYKouH"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### latchbio-integration — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcngqY83YpQyJ4aQoLY"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
 ### hypothesis-generation — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcngyUfA1F4YiuzCfUX"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### imaging-data-commons — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcndPRdpuWZ9v7VBxk2"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### iso-standards-readiness — ⚪ INFO
@@ -1052,16 +1022,58 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnhXxsdALdXUzXNhym"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### marine-carbonate-chemistry — ⚪ INFO
+### lab-hardware-cad — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnim8Ri1ABDmCE7hi8"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcngLn5fk8LGMwCKfVS"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### labarchive-integration — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcneryjLFY3hU55BffC"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### lamindb — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcngc9gXiMJwy8d2YRH"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### latchbio-integration — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcngqY83YpQyJ4aQoLY"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### liteparse — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnh9PewdvxJXNYKouH"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### mageck — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnioN58XwvCbAwny6t"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### marine-carbonate-chemistry — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnim8Ri1ABDmCE7hi8"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### markdown-mermaid-writing — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnsym3d2ZCEJFBUtan"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### market-research-reports — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnqWSLJa379mxyS6Uw"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### markitdown — ⚪ INFO
@@ -1076,16 +1088,22 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnjjfjFhumyMycTRLK"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### medchem — ⚪ INFO
+### matlab — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnmY4tAbiWMWgr3R74"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnqukARpKoQkM5Q9gf"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### matplotlib — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnmxcUgpd5m1QVQT7K"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### medchem — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnmY4tAbiWMWgr3R74"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### molecular-dynamics — ⚪ INFO
@@ -1100,12 +1118,6 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcno756Jr5snrYyqVeB"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### market-research-reports — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnqWSLJa379mxyS6Uw"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
 ### ncats-arax — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
@@ -1117,34 +1129,10 @@
   > File: `scripts/arax_client.py`
   > **Remediation:** Increase llm_analysis.max_code_file_chars in your scan policy to include more content. The full file was not analyzed.
 
-### matlab — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnqukARpKoQkM5Q9gf"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
 ### networkx — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnqtWLEeuXQRkVF5Nq"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### nmrglue — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnro5FZRuPuDxJrJGd"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### markdown-mermaid-writing — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnsym3d2ZCEJFBUtan"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### nwb-conversion — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcntRJbWXzYUpM2awEZ"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### neurokit2 — ⚪ INFO
@@ -1157,6 +1145,24 @@
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnv2YVWcuUbbnBDDf1"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### nmrglue — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnro5FZRuPuDxJrJGd"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### nwb-conversion — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcntRJbWXzYUpM2awEZ"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### omero-integration — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnximJS5VhzQk9xstr"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### onekgpd — ⚪ INFO
@@ -1177,24 +1183,6 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnx6pCnHvQsgJRush2"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### paperzilla — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnxbL1aFgd7C5iCUuD"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### omero-integration — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnximJS5VhzQk9xstr"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### pacsomatic — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnxqDeu5f3gebQbu9G"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
 ### opentrons-integration — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
@@ -1207,22 +1195,28 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnyryR5yfdKgsDDwYt"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
+### pacsomatic — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnxqDeu5f3gebQbu9G"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### paper-lookup — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco2ge8UvaAEwyAQxSc"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### paperzilla — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcnxbL1aFgd7C5iCUuD"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
 ### parallel-web — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco11RvXC35uEhWQ6wZ"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### pathway-enrichment — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco1WSy2736y8EutmoP"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### pathogen-variant-surveillance — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco1qHwd87qH4cBchz9"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### pathml — ⚪ INFO
@@ -1231,10 +1225,22 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco2YTTRn2vr5X9nHgs"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### polars — ⚪ INFO
+### pathogen-variant-surveillance — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco33DoauVpQ8pYMaCY"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco1qHwd87qH4cBchz9"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### pathway-enrichment — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco1WSy2736y8EutmoP"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### peer-review — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco5uN2YUp3dV29KBwp"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### pennylane — ⚪ INFO
@@ -1249,34 +1255,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco2YhmR74HhktYVhQm"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### paper-lookup — ⚪ INFO
+### pi-agent — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco2ge8UvaAEwyAQxSc"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### primekg — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco5TpqEeLLZzQ4yqsz"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### peer-review — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco5uN2YUp3dV29KBwp"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### polars-bio — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco78Y24FMi1ARFuLFU"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### pybamm — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco9JFqXFxRNjFrn5hg"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoDP5MfXQurC3MhNXQ"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### pkpd-modeling — ⚪ INFO
@@ -1285,16 +1267,52 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoAKmu6PPD2p96hhWv"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### protocolsio-integration — ⚪ INFO
+### polars — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoBoaCwzdQvwDGmeaV"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco33DoauVpQ8pYMaCY"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### polars-bio — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco78Y24FMi1ARFuLFU"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### pptx-posters — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoDPKVdjvup5o3oFuX"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### primekg — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco5TpqEeLLZzQ4yqsz"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### primer-design — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoC1EEEgBohMB9aHfH"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### protocolsio-integration — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoBoaCwzdQvwDGmeaV"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### pufferlib — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoDKrLEWAk2Nocg9GE"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### pybamm — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEco9JFqXFxRNjFrn5hg"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### pycalphad — ⚪ INFO
@@ -1309,22 +1327,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoDWWfihRY2VF3WceA"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### pi-agent — ⚪ INFO
+### pydicom — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoDP5MfXQurC3MhNXQ"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### pufferlib — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoDKrLEWAk2Nocg9GE"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### pptx-posters — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoDPKVdjvup5o3oFuX"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoFfVYqkpneEKeCEJK"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### pyhealth — ⚪ INFO
@@ -1333,10 +1339,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoEyKdRmNJLhpPtgXd"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### pydicom — ⚪ INFO
+### pylabrobot — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoFfVYqkpneEKeCEJK"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoJDHexC2rtTBWFnJr"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### pymatgen — ⚪ INFO
@@ -1345,28 +1351,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoHUPM2SPz3hUzPXDe"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### pytdc — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoHb5U3AbLEKXhjABH"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
 ### pymc — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoHrhYQVGHCTS4T9e1"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### pysam — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoJSBV78krSxPQEEmf"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### pylabrobot — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoJDHexC2rtTBWFnJr"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### pymoo — ⚪ INFO
@@ -1375,28 +1363,22 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoLP1G7CwYbbCmM3U3"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### qiime2-amplicon — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoLyUXVWUpaqWAsUd9"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
 ### pyopenms — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoLwjpvwxMrVXihiMB"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### rdkit — ⚪ INFO
+### pysam — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoN7SJNa5saNos1Pgy"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoJSBV78krSxPQEEmf"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### qutip — ⚪ INFO
+### pytdc — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoNxnHrQXZ89bd5KfT"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoHb5U3AbLEKXhjABH"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### pyzotero — ⚪ INFO
@@ -1405,10 +1387,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoNw3i9tgJHYEBdN3u"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### relion — ⚪ INFO
+### qiime2-amplicon — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoP2WHxCzn9xRGGAAF"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoLyUXVWUpaqWAsUd9"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### qiskit — ⚪ INFO
@@ -1417,10 +1399,22 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoPPLaVnKpr2eevRZY"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### rowan — ⚪ INFO
+### qutip — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoQkSW1hnACaiynTf7"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoNxnHrQXZ89bd5KfT"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### rdkit — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoN7SJNa5saNos1Pgy"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### relion — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoP2WHxCzn9xRGGAAF"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### relsa-severity-assessment — ⚪ INFO
@@ -1429,28 +1423,22 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoQjhQB5k5Q4UXHwxy"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### scientific-critical-thinking — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoSNv1SHPX7CHVQTsb"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### scientific-brainstorming — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoSXbLtDod6zbJ16NM"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
 ### research-grants — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoSgmsLU8Timn3Znni"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### scikit-bio — ⚪ INFO
+### rowan — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoVUSy4CrGLWh9JoDd"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoQkSW1hnACaiynTf7"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### scanpy — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoWbv8iNoZSaV8cvW9"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### scholar-evaluation — ⚪ INFO
@@ -1459,10 +1447,34 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoVgbkSQsNnrBkB7ko"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### scanpy — ⚪ INFO
+### scientific-brainstorming — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoWbv8iNoZSaV8cvW9"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoSXbLtDod6zbJ16NM"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### scientific-critical-thinking — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoSNv1SHPX7CHVQTsb"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### scientific-visualization — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoamwHUqDtEcUnp33g"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### scientific-writing — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoeCpWLaS5u7sMwr6c"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### scikit-bio — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoVUSy4CrGLWh9JoDd"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### scikit-learn — ⚪ INFO
@@ -1483,10 +1495,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoYndkP5L3H6ou9UFD"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### scientific-visualization — ⚪ INFO
+### scvi-tools — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoamwHUqDtEcUnp33g"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcobg1nM8V2AN94Tmje"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### seaborn — ⚪ INFO
@@ -1495,16 +1507,16 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcob5YfqLjTdvv7hUKw"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### scvi-tools — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcobg1nM8V2AN94Tmje"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
 ### shap — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcocgHaoeRkwSfgANBi"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### simpy — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoeWAxG2hmt4m5SECd"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### stable-baselines3 — ⚪ INFO
@@ -1519,18 +1531,6 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoe8r9mL6LMSegqSWx"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### scientific-writing — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoeCpWLaS5u7sMwr6c"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### simpy — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoeWAxG2hmt4m5SECd"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
 ### statistical-power — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
@@ -1543,10 +1543,10 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoepH1HaoF6pmmNdxd"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### tellurium — ⚪ INFO
+### sympy — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcof1w8RuWNkyGSTF6k"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcof983V5N7jrJrZrKy"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### tamarind — ⚪ INFO
@@ -1555,16 +1555,16 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoezSgdr1VXidSMgNi"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
+### tellurium — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcof1w8RuWNkyGSTF6k"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
 ### tiledbvcf — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcof88PunruQmnbuLni"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### sympy — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcof983V5N7jrJrZrKy"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### timesfm-forecasting — ⚪ INFO
@@ -1573,22 +1573,16 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcogMo2pmfambsemKpq"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
+### treatment-plans — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcom54qsHmCkELv1DjD"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
 ### umap-learn — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcogR23QyMtJLCHv51U"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### usfiscaldata — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoh9fv2HRbboRKa5pF"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### what-if-oracle — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcok8GHfq4d12ZSrpxm"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### uncertainty-and-units — ⚪ INFO
@@ -1597,26 +1591,32 @@
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcokTrRjEeR1z9za1Kr"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
+### usfiscaldata — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcoh9fv2HRbboRKa5pF"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
 ### vaex — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcokutaWgF3QdZ8RPBa"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
-### treatment-plans — ⚪ INFO
+### venue-templates — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcom54qsHmCkELv1DjD"}
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEconEGJDk2YE95aS4oT"}
+  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
+
+### what-if-oracle — ⚪ INFO
+
+- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
+  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcok8GHfq4d12ZSrpxm"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
 
 ### zarr-python — ⚪ INFO
 
 - **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
   > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEcom64628WV3d9W5ikJ"}
-  > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
-
-### venue-templates — ⚪ INFO
-
-- **⚪ INFO** `LLM_ANALYSIS_FAILED` — LLM analysis failed
-  > The LLM analyzer encountered an error and could not complete semantic analysis: litellm.BadRequestError: AnthropicException - {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiEconEGJDk2YE95aS4oT"}
   > **Remediation:** Check your LLM provider configuration (API key, model name, network connectivity). The scan completed with static analysis only — LLM-based threat detection was not performed.
