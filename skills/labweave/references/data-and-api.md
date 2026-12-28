@@ -75,7 +75,7 @@ claude mcp add --transport http labweave https://labweave.co/api/mcp
 ## Quote requests
 
 `GET /api/quote-requests` describes every request as JSON, with an example of each and the allowed values.
-`POST /api/quote-requests` takes one JSON object: one of these five. The fields tell them apart, so do not mix them.
+`POST /api/quote-requests` takes one JSON object: one of these eight. The fields tell them apart, so do not mix them.
 
 **An experiment**
 
@@ -124,7 +124,34 @@ company, with the user's phone number. GMI answers the user itself. Say so befor
 | `state` | yes | The US state, as two letters |
 | `phone` | yes | The user's phone number |
 
-**In all five**
+**A lab bench, a private lab room or a whole lab to rent**
+
+| Field | Required | Content |
+| --- | --- | --- |
+| `city` | yes | The city or region, and the country |
+| `room` | yes | A number of benches or people, or an area |
+| `start` | yes | From when, and for how long if known |
+| `plans` | yes | What will be done there, and what the lab must have |
+
+**Lab software: a LIMS, a LIS or a lab notebook**
+
+| Field | Required | Content |
+| --- | --- | --- |
+| `lab_type` | yes | One of the names the GET returns, such as `clinical` |
+| `must_do` | yes | What the software must do, in a sentence or two |
+| `users` | yes | How many people will use it |
+| `lab_place` | yes | The city and country of the lab |
+| `uses_now` | no | What the lab uses now |
+
+**A firm that claims the research tax credit on lab bills**
+
+| Field | Required | Content |
+| --- | --- | --- |
+| `research` | yes | What the labs did for the company, in a sentence |
+| `lab_spend` | yes | About how much it paid them, and in which year |
+| `tax_country` | yes | Where the company pays tax. In the US, the state as well |
+
+**In all eight**
 
 | Field | Required | Content |
 | --- | --- | --- |
