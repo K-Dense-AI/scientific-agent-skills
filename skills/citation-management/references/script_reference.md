@@ -2,8 +2,8 @@
 
 Purpose, arguments, and usage examples for each script in `scripts/`:
 `search_openalex.py`, `search_pubmed.py`, `search_google_scholar.py`,
-`extract_metadata.py`, `validate_citations.py`, `format_bibtex.py`, and
-`doi_to_bibtex.py`.
+`extract_metadata.py`, `validate_citations.py`, `format_bibtex.py`,
+`doi_to_bibtex.py`, and `bibtex_to_csl_json.py`.
 
 `_common.py` is not a command. It holds the brace-aware BibTeX parser, the
 entry renderer, the page-range normaliser, and the citation-key scheme that
@@ -251,4 +251,29 @@ python scripts/doi_to_bibtex.py --input dois.txt --output references.bib
 
 # Copy to clipboard (macOS; use xclip on Linux)
 python scripts/doi_to_bibtex.py 10.1038/nature12345 | pbcopy
+```
+
+### bibtex_to_csl_json.py
+
+Convert a local BibTeX file to CSL-JSON for Pandoc, Quarto, Zotero, and citeproc. Offline, standard library only.
+
+**Features**:
+- Maps BibTeX entry types to CSL types; unknown types fall back to `document`
+- Parses `author`/`editor`/`translator` names into CSL name objects, including brace-protected corporate names and `von` particles in family names
+- Converts `year`/`month`/`day` to `issued` date-parts, normalizes page ranges, strips DOI resolver prefixes and `\url{...}` wrappers
+- Converts common LaTeX accents, special letters, escaped punctuation, and case-protection braces in prose fields
+- Rejects duplicate citation keys (JSON output requires unique item IDs)
+- `--indent 0` emits compact JSON; default indentation is 2
+
+**Usage**:
+```bash
+# Write CSL-JSON to stdout
+python scripts/bibtex_to_csl_json.py references.bib
+
+# Write an indented CSL-JSON file
+python scripts/bibtex_to_csl_json.py references.bib \
+  --output references.csl.json --indent 2
+
+# Compact output for piping
+python scripts/bibtex_to_csl_json.py references.bib --indent 0
 ```
