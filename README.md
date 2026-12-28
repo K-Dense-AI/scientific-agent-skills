@@ -603,6 +603,7 @@ Package versions below identify the baselines documented by the skills. Follow e
 #### 🧪 **Laboratory Automation** (6 skills)
 - Liquid handling: offline-first PyLabRobot planning/simulation and Opentrons authoring, with physical execution behind explicit operator safety gates
 - Cloud lab: Ginkgo Cloud Lab (protein expression & purification across cell-free/E. coli/Pichia, IVT RNA synthesis, thermal shift and Echo-MS assays, SPR onboarding, fluorescent pixel art via autonomous RAC infrastructure)
+- Outsourced lab work: [Labweave](skills/labweave/SKILL.md) (published prices of core facilities, CROs and testing labs, budget ranges, and quote requests that need the user's approval)
 - Protocol management: bounded protocols.io reads across documented v3/v4 endpoints and non-executing write plans
 - LIMS/ELN integration: Benchling and the separate LabArchives legacy ELN and Inventory v1 APIs
 
