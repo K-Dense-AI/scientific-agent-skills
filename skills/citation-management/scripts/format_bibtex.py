@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import unicodedata
 from collections import OrderedDict
 from typing import Dict, List, Optional
 
@@ -21,10 +22,19 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from _common import (  # noqa: E402
     FIELD_ORDER,
     citation_key,
+    first_author_surname,
     format_pages,
     parse_bibtex_file,
     render_entry,
+    sanitize_key,
 )
+
+
+def _normalized_title(title: str) -> str:
+    """Lowercase, accent-folded title with braces and punctuation removed."""
+    decomposed = unicodedata.normalize('NFKD', title or '')
+    folded = ''.join(char for char in decomposed if not unicodedata.combining(char))
+    return ' '.join(re.findall(r'[a-z0-9]+', folded.lower()))
 
 
 class BibTeXFormatter:
@@ -99,9 +109,46 @@ class BibTeXFormatter:
         fixed['fields'] = fields
         return fixed
 
+    @staticmethod
+    def _paper_identity(entry: Dict) -> Optional[tuple]:
+        """First author, year and normalized title, or None if incomplete.
+
+        Two DOI-less entries are only treated as the same paper when all three
+        are present: any one of them alone is too weak to merge records.
+        """
+        fields = entry.get('fields', {})
+        surname = sanitize_key(first_author_surname(fields.get('author', ''))).lower()
+        year = re.sub(r'[^0-9]', '', str(fields.get('year', '')))[:4]
+        title = _normalized_title(fields.get('title', ''))
+        if not (surname and year and title):
+            return None
+        return surname, year, title
+
+    @staticmethod
+    def _free_key(base: str, occupied: set) -> str:
+        """Return ``base`` plus the first free letter suffix (b..z, aa, ab...)."""
+        index = 2
+        while True:
+            letters = []
+            number = index
+            while number:
+                number, remainder = divmod(number - 1, 26)
+                letters.append(chr(ord('a') + remainder))
+            candidate = base + ''.join(reversed(letters))
+            if candidate not in occupied:
+                return candidate
+            index += 1
+
     def deduplicate_entries(self, entries: List[Dict]) -> List[Dict]:
         """
-        Remove duplicate entries based on DOI or citation key.
+        Remove duplicate entries based on DOI or bibliographic identity.
+
+        Two entries are the same paper when they share a DOI (case-insensitive)
+        or, when at least one of them has no DOI, when first author, year and
+        normalized title all match. A repeated citation key alone is not
+        enough: a different paper that happens to collide keeps its place
+        under a free key, with a warning, because the manuscript may cite the
+        original.
 
         Args:
             entries: List of entry dictionaries
@@ -110,27 +157,57 @@ class BibTeXFormatter:
             List of unique entries
         """
         seen_dois = set()
-        seen_keys = set()
+        # identity -> whether the retained entry with that identity has a DOI
+        identity_has_doi: Dict[tuple, bool] = {}
+        occupied_keys = {entry['key'] for entry in entries}
+        used_keys = set()
         unique_entries = []
 
         for entry in entries:
-            doi = entry['fields'].get('doi', '').strip().lower()
+            fields = entry.get('fields', {})
+            doi = fields.get('doi', '').strip().lower()
             key = entry['key']
 
-            # Check DOI first (more reliable)
-            if doi:
-                if doi in seen_dois:
-                    print(f'Duplicate DOI found: {doi} (skipping {key})', file=sys.stderr)
-                    continue
-                seen_dois.add(doi)
-
-            # Check citation key
-            if key in seen_keys:
-                print(f'Duplicate citation key found: {key} (skipping)', file=sys.stderr)
+            # Same DOI (case-insensitive) is the strongest signal.
+            if doi and doi in seen_dois:
+                print(f'Duplicate DOI found: {doi} (skipping {key})', file=sys.stderr)
                 continue
-            seen_keys.add(key)
 
-            unique_entries.append(entry)
+            # Without a DOI on both sides, fall back to bibliographic identity.
+            identity = self._paper_identity(entry)
+            if identity is not None and identity in identity_has_doi:
+                # Same DOI was handled above, so both entries having a DOI
+                # means the DOIs differ (e.g. a preprint and its journal
+                # version): keep both. Otherwise at least one side has no DOI
+                # and the identity match says this is the same paper.
+                if not doi or not identity_has_doi[identity]:
+                    print(
+                        f'Duplicate paper found: {key} matches an earlier entry (skipping)',
+                        file=sys.stderr,
+                    )
+                    if doi:
+                        # A later entry carrying this DOI is a duplicate too.
+                        seen_dois.add(doi)
+                    continue
+
+            if doi:
+                seen_dois.add(doi)
+            if identity is not None:
+                identity_has_doi.setdefault(identity, bool(doi))
+
+            kept = entry
+            if key in used_keys:
+                new_key = self._free_key(key, occupied_keys | used_keys)
+                print(
+                    f'Citation key collision: {key} belongs to a different paper; '
+                    f'renaming to {new_key}',
+                    file=sys.stderr,
+                )
+                kept = dict(entry)
+                kept['key'] = new_key
+                key = new_key
+            used_keys.add(key)
+            unique_entries.append(kept)
 
         return unique_entries
 
@@ -232,12 +309,8 @@ class BibTeXFormatter:
             print('Fixing common issues...', file=sys.stderr)
             entries = [self.fix_common_issues(e) for e in entries]
 
-        # Rekey before deduplicating, so cross-source duplicates collapse.
-        if rekey:
-            print('Rewriting citation keys...', file=sys.stderr)
-            entries = self.rekey_entries(entries)
-
-        # Deduplicate
+        # Deduplicate before rekeying: rekey suffixes would otherwise hide
+        # two copies of the same paper from the identity check.
         if deduplicate:
             print('Removing duplicates...', file=sys.stderr)
             original_count = len(entries)
@@ -245,6 +318,11 @@ class BibTeXFormatter:
             removed = original_count - len(entries)
             if removed > 0:
                 print(f'Removed {removed} duplicate(s)', file=sys.stderr)
+
+        # Rekey the surviving entries to the shared scheme.
+        if rekey:
+            print('Rewriting citation keys...', file=sys.stderr)
+            entries = self.rekey_entries(entries)
 
         # Sort
         if sort_by:
@@ -303,7 +381,7 @@ def main():
     parser.add_argument(
         '--rekey',
         action='store_true',
-        help="Rewrite citation keys to this skill's shared scheme before deduplicating"
+        help="Rewrite citation keys to this skill's shared scheme after deduplicating"
     )
 
     parser.add_argument(

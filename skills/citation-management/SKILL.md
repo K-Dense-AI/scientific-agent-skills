@@ -5,7 +5,7 @@ allowed-tools: Read Write Edit Bash WebSearch WebFetch
 license: MIT License
 compatibility: Requires Python 3.9+ with requests. Google Scholar search additionally needs scholarly. Needs network access to api.openalex.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, doi.org, export.arxiv.org, and api.datacite.org.
 metadata:
-  version: "2.3"
+  version: "2.4"
   last-reviewed: "2026-09-30"
   skill-author: K-Dense Inc.
   openclaw:
@@ -133,8 +133,12 @@ python scripts/format_bibtex.py references.bib --output clean.bib --rekey --dedu
 ```
 
 Writing is opt-in: without `--output` (or `--in-place`) the result goes to
-stdout and the input file is left alone. Use `--rekey` when merging results
-from several sources, so the same paper collapses to one entry.
+stdout and the input file is left alone. `--deduplicate` removes entries that
+are the same paper: matching DOIs (case-insensitive), or — when at least one
+copy has no DOI — matching first author, year, and normalized title. A repeated
+citation key alone does not discard a different paper; the later entry gets a
+free key and a warning. Use `--rekey` when merging results from several sources
+to put the surviving entries on the shared key scheme.
 
 ### Phase 4: Citation Validation
 
