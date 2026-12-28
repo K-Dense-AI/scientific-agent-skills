@@ -5,7 +5,7 @@ allowed-tools: Read Bash
 license: MIT
 compatibility: Needs network access and curl. The bundled scripts require Python 3.11+ and use only the standard library. No credentials are required; NCBI_API_KEY, S2_API_KEY, CORE_API_KEY, and OPENALEX_API_KEY raise rate limits or unlock full text where noted.
 metadata:
-  version: "2.4"
+  version: "2.5"
   last-reviewed: "2026-09-30"
   skill-author: "K-Dense Inc."
 ---
@@ -19,6 +19,8 @@ A literature lookup is only as trustworthy as it is repeatable. Prefer explicit 
 Endpoint contracts were reviewed against official documentation on 2026-09-30. Response examples are illustrative shapes or explicitly dated historical captures; counts, prices, availability, and status values are not current lookup results. Selected public smoke calls and offline parser tests do not establish authenticated full-text access.
 
 **These APIs can fail with HTTP 200.** That is the recurring hazard, and the reason for most of the rules below. PMC eFetch returns a well-formed article with no `<body>` when the publisher forbids redistribution. arXiv returns `totalResults: 1` and one entry titled `Error` for a malformed parameter, and silently rewrites an unknown field prefix to `all:`. Europe PMC puts `errCode` in a 200 body. bioRxiv treats cursors as absolute offsets, so an incorrect step skips records. Figshare `GET /articles?search_for=` ignores the query and still 200s. OpenCitations answers an unknown DOI with `[{"count": "0"}]`. None of these raise, and every one of them produces a confident, wrong answer. Verify the shape of what you got, not just the status code.
+
+**Downloads can also fail with HTTP 200.** A PMC `/bin/` supplement can arrive as a JavaScript “Preparing to download” page under the expected filename. Even a PDF reader may open the HTML as a nearly empty document. [Check the downloaded bytes](#check-downloaded-attachments) before extracting content.
 
 ## Core Workflow
 
@@ -190,6 +192,38 @@ labeling a paper. Check the publisher record when status is material, and report
 "no notice found in the sources checked" when evidence is absent. An empty OA or
 Crossref response does not establish that a paper has never been retracted. See
 [Crossref post-publication updates](https://community.crossref.org/t/ticket-of-the-month-june-2026-post-publication-updates-in-metadata-manager/16253).
+
+### Check downloaded attachments
+
+Check the size and first bytes against the expected format. If the file is unexpectedly small, pause and compare its size with the source's listing. This Python example screens common attachments before parsing:
+
+```python
+from pathlib import Path
+from zipfile import ZipFile
+
+def check_attachment(filename):
+    path = Path(filename)
+    size = path.stat().st_size
+    with path.open("rb") as stream:
+        head = stream.read(512)
+        if not size or head.lstrip().lower().startswith((b"<!doctype html", b"<html")):
+            raise ValueError("Empty download or HTML page")
+        suffix = path.suffix.lower()
+        if suffix == ".pdf":
+            stream.seek(max(0, size - 1024))
+            if not head.startswith(b"%PDF-") or b"%%EOF" not in stream.read():
+                raise ValueError("Missing PDF header or end marker")
+    if suffix in {".zip", ".docx", ".xlsx"}:
+        if not head.startswith(b"PK"):
+            raise ValueError("Missing ZIP signature")
+        with ZipFile(path) as archive:
+            part = {".docx": "word/document.xml", ".xlsx": "xl/workbook.xml"}.get(suffix)
+            if part and part not in archive.namelist():
+                raise ValueError(f"Missing {part}")
+    return size
+```
+
+On failure (including `BadZipFile`), report the attachment as unavailable. A successful check still requires a format-specific parser to confirm integrity. For a PMC interstitial, open the link in a browser, let the page finish, download from that session and check the saved file again. In [the reported case](https://github.com/K-Dense-AI/scientific-agent-skills/issues/374), changing curl headers alone did not help.
 
 ## Bundled Scripts
 
