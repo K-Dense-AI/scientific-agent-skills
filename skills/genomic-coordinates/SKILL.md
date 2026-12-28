@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Python 3.11+. Scripts use only the standard library - no third-party packages and no network access. Variant normalisation needs an uncompressed reference FASTA with exact contig names; .fai enables indexed access. Without .fai the entire FASTA is loaded into memory.
 allowed-tools: Read Write Edit Bash
 metadata:
-  version: "1.3"
+  version: "1.4"
   last-reviewed: "2026-10-01"
   skill-author: K-Dense Inc.
 ---
@@ -178,6 +178,30 @@ Exit code 1 on any fatal finding. This is a targeted coordinate audit, not a ful
 format validator. Special VCF alleles produce `structural_extent_unchecked`;
 circular GFF3 spans need feature-aware validation. The narrowPeak/broadPeak
 readers do not interpret signal columns as BED thickStart/thickEnd.
+
+## Convert transcript models to BED12
+
+```bash
+python3 gtf_to_bed12.py annotation.gtf -o models.bed
+python3 gtf_to_bed12.py annotation.gff3 --transcript ENST00000269305.9
+python3 gtf_to_bed12.py annotation.gtf --exclude-noncoding
+```
+
+`gtf_to_bed12.py` builds BED12 rows from GTF or GFF3 `exon` and `CDS` rows. It
+converts 1-based inclusive coordinates to 0-based half-open, keeps blocks in
+ascending genomic order on both strands, writes `blockStarts` as offsets from
+`chromStart` (first offset 0), and sets `thickStart`/`thickEnd` to the CDS span
+(or to `chromStart`/`chromEnd` for non-coding transcripts). Output is sorted by
+contig, start, end, and transcript ID; `--transcript` filters to named IDs and
+`--exclude-noncoding` drops transcripts without CDS rows.
+
+It fails rather than guesses on overlapping or duplicate exons, CDS segments
+not contained within a single exon, CDS-only transcripts with no exon rows,
+inconsistent contig or strand for one transcript, malformed rows, or whitespace
+in transcript IDs. Exon/CDS rows with no `transcript_id` (GTF) or `Parent`
+(GFF3) are skipped with a warning count on stderr. Other feature types (genes,
+mRNAs, stop codons, UTRs) are ignored; use a native annotation converter when
+you need to preserve every attribute.
 
 ## Transcript, CDS, and protein positions
 

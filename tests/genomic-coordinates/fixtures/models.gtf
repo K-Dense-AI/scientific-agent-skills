@@ -1,0 +1,14 @@
+#!genome-build test-assembly
+# Synthetic three-transcript GTF fixture for gtf_to_bed12 tests.
+chr1	test	transcript	1001	1500	.	+	.	gene_id "G1"; transcript_id "tx_plus";
+chr1	test	exon	1001	1100	.	+	.	gene_id "G1"; transcript_id "tx_plus";
+chr1	test	CDS	1051	1100	.	+	0	gene_id "G1"; transcript_id "tx_plus";
+chr1	test	exon	1201	1300	.	+	.	gene_id "G1"; transcript_id "tx_plus";
+chr1	test	CDS	1251	1300	.	+	2	gene_id "G1"; transcript_id "tx_plus";
+chr1	test	exon	1401	1500	.	+	.	gene_id "G1"; transcript_id "tx_plus";
+chr1	test	CDS	1451	1460	.	+	0	gene_id "G1"; transcript_id "tx_plus";
+chr2	test	exon	2001	2100	.	-	.	gene_id "G2"; transcript_id "tx_minus";
+chr2	test	CDS	2021	2080	.	-	0	gene_id "G2"; transcript_id "tx_minus";
+chr2	test	exon	3001	3200	.	-	.	gene_id "G2"; transcript_id "tx_minus";
+chr2	test	CDS	3051	3180	.	-	2	gene_id "G2"; transcript_id "tx_minus";
+chr3	test	exon	500	600	.	+	.	gene_id "G3"; transcript_id "tx_nc";
