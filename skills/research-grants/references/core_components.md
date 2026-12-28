@@ -236,7 +236,8 @@ Detailed description of how the research will be conducted.
 **For Computational Research**:
 - Describe algorithms, models, and software
 - Specify datasets and validation approaches
-- Explain computational resources required
+- Explain computational resources required: GPU-hours or core-hours, how they were
+  measured, and what available facilities or allocations already cover
 - Address code availability and documentation
 - Describe benchmarking and performance metrics
 

@@ -65,6 +65,45 @@ dates separately. Synthetic annual schedule:
 | Collaboration visit | 1 × $1,800, Year 3 | $0 | $0 | $1,800 |
 | Total | | $9,700 | $7,500 | $11,500 |
 
+## Computing time and cloud services
+
+NSF accepts computer services as a direct cost only where institutional policy charges
+them directly, and asks for a justification based on the organization's established
+rates ([PAPPG Chapter II](https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation),
+budget line G4). NIH takes the total under ADP/Computer Services in section F and the
+established rates, if applicable, in the section L justification
+([R&R Budget Form](https://grants.nih.gov/grants/how-to-apply-application-guide/forms-i/general/g.300-r&r-budget-form.htm)).
+Look for the rate in this order:
+
+1. The institution's own cluster or cloud rate, with its effective date.
+2. A no-cost allocation for the work it can cover, such as
+   [ACCESS](https://allocations.access-ci.org/project-types) or the
+   [NAIRR Pilot](https://nairrpilot.org/opportunities/allocations). State whether it is
+   planned, requested or awarded.
+3. A dated commercial rate for the rest: a provider's quote, price page or calculator, or
+   a dated market record. [FastGPU](https://fastgpu.co/gpu-cost-estimate), for example,
+   prices GPU-hours at a 30-day median of posted prices and keeps each saved estimate
+   unchanged at its own address for a reviewer to open.
+
+Never supply a rate from model memory or an undated article. Interruptible (spot) prices
+fit only work that can stop and resume, so say so if the budget rests on them.
+
+| Aim/task | Basis for hours | GPUs × hours × runs | GPU-hours | Rate, source and date | Cost |
+| --- | --- | --- | ---: | --- | ---: |
+| [Aim/task] | [timed pilot run or benchmark] | [n × h × r] | [total] | [rate, source, date] | [amount] |
+
+- **Need:** [why available facilities are insufficient: memory, queue time, deadline]
+- **Repeats:** [allowance for failed or repeated runs, its reason, and whether the call permits it]
+- **Separate lines:** [storage, data transfer and staff time]
+- **F&A:** [treatment under the applicable agreement]
+
+Synthetic example: 1 GPU × 14 hours × 20 runs = 280 GPU-hours. At a documented $2.00
+rate that is $560, and a stated 10% allowance adds $56, for $616. Count every GPU: a run
+on 4 GPUs for 4 hours is 16 GPU-hours, not 4.
+
+An outside calculator needs only the GPU model, count and hours. Do not send it aims,
+unpublished results or names.
+
 ## Participant support
 
 Describe the training/conference activity, eligible participants, support type and
