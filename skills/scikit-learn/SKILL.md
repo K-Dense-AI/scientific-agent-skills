@@ -5,7 +5,7 @@ license: BSD-3-Clause license
 allowed-tools: Read Write Edit Bash
 compatibility: Requires Python 3.11+ and scikit-learn 1.9.1. NumPy, SciPy, and joblib are dependencies; bundled scripts also require pandas and matplotlib. Installation needs network access; bundled examples use local datasets without credentials.
 metadata:
-  version: "1.5"
+  version: "1.6"
   last-reviewed: "2026-10-01"
   upstream-version: "1.9.1"
   skill-author: K-Dense Inc.
@@ -263,6 +263,9 @@ X_all_scaled = scaler.fit_transform(np.vstack([X_train, X_test]))
 
 ### Match the Split to the Independent Unit
 For independent classification rows, preserve class distribution as below. For repeated patients, specimens, sites, or related molecules, keep each group entirely in one partition using `GroupKFold` or `StratifiedGroupKFold`; class stratification alone does not prevent group leakage. For future prediction, use a chronological split and exclude features unavailable at prediction time. Apply the same grouping/time rule to both inner tuning and outer evaluation. See the [cross-validation guide](https://scikit-learn.org/stable/modules/cross_validation.html).
+
+For forecasting, use only training labels available at the fit cutoff; see the [forecast gap example](references/model_evaluation.md#cross-validation-strategies).
+
 ```python
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, stratify=y, random_state=42
