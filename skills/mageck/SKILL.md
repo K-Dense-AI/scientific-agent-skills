@@ -4,7 +4,7 @@ description: Analyzes pooled CRISPR screen FASTQ reads and guide-count matrices 
 license: MIT
 compatibility: Requires Python 3.10+ for the helper and MAGeCK 0.5.9.5 with its compiled RRA executable for analysis. Tested runtime uses Python 3.11, NumPy 1.26.4 and SciPy 1.13.1. Source installation needs a C++ compiler; network is needed only for installation. No credentials.
 metadata:
-  version: "1.1"
+  version: "1.2"
   skill-author: K-Dense Inc.
   upstream-version: "0.5.9.5"
   last-reviewed: "2026-10-01"
