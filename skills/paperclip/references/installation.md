@@ -34,7 +34,15 @@ For an environment managed by uv:
 
 ```bash
 uv venv .venv
-uv pip install --python .venv/bin/python https://paperclip.gxl.ai/paperclip.whl
+curl -fsSL https://paperclip.gxl.ai/version.json -o paperclip-version.json
+paperclip_version="$(python3 -c 'import json; print(json.load(open("paperclip-version.json"))["version"])')"
+expected_sha256="$(python3 -c 'import json; print(json.load(open("paperclip-version.json"))["sha256"])')"
+wheel="gxl_paperclip-${paperclip_version}-py3-none-any.whl"
+curl -fsSL https://paperclip.gxl.ai/paperclip.whl -o "$wheel"
+# Verify the download against the SHA-256 published in version.json. The
+# wheel filename matters: uv/pip reject the bare paperclip.whl name.
+echo "${expected_sha256}  ${wheel}" | sha256sum -c -
+uv pip install --python .venv/bin/python "./${wheel}"
 .venv/bin/paperclip --version
 ```
 
