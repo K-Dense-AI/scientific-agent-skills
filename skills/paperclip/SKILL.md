@@ -5,7 +5,7 @@ allowed-tools: Bash Read Write
 license: MIT
 compatibility: Requires network access and the GXL paperclip CLI. The macOS/Linux installer requires Python 3.8+ plus curl or wget; it installs a Python launcher and private library, not an interpreter. Use PAPERCLIP_API_KEY or existing browser-login credentials. Hosted MCP is available without local CLI installation. Reviewed against CLI/SDK 0.7.92.
 metadata:
-  version: "1.5"
+  version: "1.6"
   skill-author: "K-Dense Inc."
   last-reviewed: "2026-09-30"
   upstream-version: "0.7.92"
