@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Python 3.9+ and network access to openrouter.ai. The bundled script uses only the standard library. Image generation requires the OPENROUTER_API_KEY credential and bills per request; listing models, inspecting a model, and --dry-run do not. Targets the OpenRouter Image API (POST /api/v1/images) documentation and public discovery reviewed on 2026-09-30.
 allowed-tools: Read Write Edit Bash
 metadata:
-  version: "3.3"
+  version: "3.4"
   skill-author: K-Dense Inc.
   last-reviewed: "2026-09-30"
   openclaw:
@@ -32,9 +32,9 @@ system architecture diagrams, CONSORT diagrams, and other technical schematics.
 
 ## API key
 
-Generation requires an OpenRouter key. The script resolves it in this order:
+Generation requires an OpenRouter key. Prefer the environment variable: a key passed on the command line is visible in process listings, shell history, and agent transcripts. The script resolves it in this order:
 
-1. `--api-key`
+1. `--api-key` (last resort; avoid it on shared machines, see above)
 2. the `OPENROUTER_API_KEY` environment variable
 3. `OPENROUTER_API_KEY=` in a `.env` file, searching the working directory upward, then the
    script's own directory
