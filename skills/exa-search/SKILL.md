@@ -4,7 +4,7 @@ description: "Searches scientific and technical web content with Exa and extract
 compatibility: Requires Python 3.11+, exa-py>=2.23.0,<3, an EXA_API_KEY, and internet access.
 license: MIT
 metadata:
-  version: "1.4"
+  version: "1.5"
   last-reviewed: "2026-09-30"
   skill-author: Exa
   website: https://exa.ai
