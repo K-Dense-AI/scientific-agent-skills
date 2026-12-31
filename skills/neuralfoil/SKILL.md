@@ -2,7 +2,7 @@
 name: neuralfoil
 description: Predicts 2D airfoil (wing section) lift, drag, pitching moment, transition and boundary-layer data in Python with NeuralFoil, a fast neural-network alternative to XFoil that needs no binary and always returns an answer. Use for airfoil polars, CL/CD/CM against angle of attack and Reynolds number, maximum L/D, comparing NACA or UIUC airfoils, analyzing .dat coordinate files, section data for propeller, rotor, wind-turbine and blade-element (BEM) codes or flight simulators, and gradient-based airfoil shape optimization, instead of scripting XFoil or writing a panel method.
 license: MIT
-compatibility: Requires Python 3.11+ and neuralfoil 0.4+, whose install brings NumPy, SciPy, CasADi and AeroSandbox. Runs offline, on the CPU. An XFoil binary is optional, to verify optimized shapes.
+compatibility: Requires Python 3.11+, neuralfoil 0.4.2+ and aerosandbox 4.6+, whose install brings NumPy, SciPy and CasADi. Runs offline, on the CPU. An XFoil binary is optional, to verify optimized shapes.
 metadata:
   version: "1.0"
   skill-author: Peter Sharpe
@@ -27,10 +27,10 @@ for its sections), for multi-element airfoils, and for transonic flow with shock
 ## Install
 
 ```bash
-uv pip install "neuralfoil>=0.4"
+uv pip install "neuralfoil>=0.4.2" "aerosandbox>=4.6"
 ```
 
-The examples below were tested with NeuralFoil 0.4.0 and AeroSandbox 4.3.1.
+The examples below were tested with NeuralFoil 0.4.10 and AeroSandbox 4.6.2.
 
 ## Quick start
 
@@ -73,25 +73,29 @@ All four take the same operating conditions:
 - `Re`: Reynolds number based on the chord, `density * speed * chord / viscosity`.
 - `mach`: Mach number, 0 by default.
 - `n_crit`: transition criterion, 9 by default (an average wind tunnel). Use about 5 for
-  turbulent flow, such as a propeller in a wake, and 12 or more for a sailplane.
+  turbulent flow, such as a propeller in a wake. XFoil's manual gives 12 to 14 for sailplanes, but
+  fits to measured transition are lower: about 7 to 8.5 on smooth wings above `Re = 1e6`, and 8.5 to
+  12 for laminar separation bubbles at lower Reynolds numbers.
 - `xtr_upper`, `xtr_lower`: x/c of a boundary-layer trip. The default, 1, means no trip.
 - `model_size`: `"xsmall"`, `"small"`, `"medium"`, `"large"` (default) or `"xlarge"`. Keep the
   default unless speed matters, or you need the closest agreement with XFoil (`"xlarge"`).
 
-Each of these except `model_size` can be a 1D array; all arrays must have the same length. Do not
-loop over operating points: one call with 10,000 points is far faster than 10,000 calls.
+Each of these except `model_size` can be an array, and arrays broadcast as in NumPy. In
+`get_aero_from_airfoil()`, a list of airfoils counts as an array with one entry per airfoil: with
+`alpha[:, None]`, it gives a table of angles by airfoils. Do not loop over operating points: one call
+with 10,000 points is far faster than 10,000 calls.
 
 ## Outputs
 
-Results have the shape of the operating conditions: numbers if they are all scalars, otherwise
-arrays with one entry per point.
+Results have the shape of the inputs, broadcast together: numbers if they are all scalars, otherwise
+arrays.
 
 | Key | Meaning |
 |---|---|
 | `"CL"`, `"CD"`, `"CM"` | Lift, drag and moment coefficients; the moment is about the quarter chord, positive nose-up |
 | `"analysis_confidence"` | 0 to 1: how likely XFoil is to converge at this point, lowered for unusual shapes and conditions |
 | `"transition"` | `["upper"]` and `["lower"]`: x/c where the boundary layer becomes turbulent |
-| `"boundary_layer"` | Only with `include_boundary_layer=True`: `["upper"]` and `["lower"]`, each with `"theta"` (momentum thickness / chord), `"H"` (shape factor) and `"ue_over_vinf"` (edge velocity ratio), at the 32 stations x/c = `nf.bl_x_points`: shape (32,), or (points, 32) for arrays |
+| `"boundary_layer"` | Only with `include_boundary_layer=True`: `["upper"]` and `["lower"]`, each with `"theta"` (momentum thickness / chord), `"H"` (shape factor) and `"ue_over_vinf"` (edge velocity ratio), at the 32 stations x/c = `nf.bl_x_points`: the last dimension of each array |
 
 The incompressible pressure coefficient is `1 - ue_over_vinf**2`.
 
@@ -105,11 +109,9 @@ import neuralfoil as nf
 
 alpha = np.linspace(-10, 15, 51)
 Re = np.geomspace(2e4, 2e5, 8)
-alpha_grid, Re_grid = np.meshgrid(alpha, Re, indexing="ij")
 
-aero = nf.get_aero_from_airfoil("sd7037", alpha=alpha_grid.ravel(), Re=Re_grid.ravel())
-CL = aero["CL"].reshape(alpha_grid.shape)  # rows: alpha, columns: Re
-CD = aero["CD"].reshape(alpha_grid.shape)
+aero = nf.get_aero_from_airfoil("sd7037", alpha=alpha[:, None], Re=Re)
+CL, CD = aero["CL"], aero["CD"]  # shape (51, 8): rows are alpha, columns are Re
 ```
 
 A blade-element code often needs no table: in each iteration, make one call with the arrays of
@@ -197,7 +199,7 @@ airfoil.write_dat("optimized.dat")
   network: wavy, too thin, or unlike anything it was trained on.
 - Use `"medium"` or `"large"` here, not `"xlarge"`, which optimizers exploit more often.
 - A design for one operating point often performs poorly close to it: the drag of the example above is
-  28% higher 1.5 degrees past the design angle. Pass arrays of `alpha`, with one target lift
+  27% higher 1.5 degrees past the design angle. Pass arrays of `alpha`, with one target lift
   coefficient each, and minimize the mean drag.
 - If the aircraft has to trim the pitching moment, limit it, for example with
   `aero["CM"] >= -0.05` (nose-down is negative).
@@ -213,20 +215,21 @@ airfoil.write_dat("optimized.dat")
    the answer can be wrong by orders of magnitude.
 2. **Confidence.** Look at `analysis_confidence` before you report a number. A low value means that
    XFoil itself would probably not converge there, or that the shape is unusual. A high value does
-   not prove accuracy: it stays near 1 past stall, and it does not reliably flag a Mach number that
-   is too high.
+   not prove accuracy: it can stay near 1 past stall and above the critical Mach number.
 3. **Stall.** Like XFoil, NeuralFoil tends to predict a maximum lift that is too high. Treat
    points near and beyond maximum lift as rough.
 4. **Drag.** `CD` is the drag of the section only: friction and pressure drag, without the induced
    drag of a wing. Above the airfoil's critical Mach number it also lacks the wave drag.
 
 For stall, all 360 degrees, or speeds near the critical Mach number, call
-`asb.Airfoil(name).get_aero_from_neuralfoil(alpha=alpha, Re=Re, mach=mach)` from AeroSandbox. It
-adds a post-stall model and wave drag, and returns the critical Mach number as `"mach_crit"`. Some
-of its keys differ, such as `"Top_Xtr"` for `["transition"]["upper"]`.
+`asb.Airfoil(name).get_aero_from_neuralfoil(alpha_deg=alpha, Re=Re, mach=mach)` from AeroSandbox. It
+adds a post-stall model and wave drag, and returns the critical Mach number as `"mach_crit"`. Its
+default size is `"medium"`, its `analysis_confidence` ignores the Mach number, and some of its keys
+differ, such as `"Top_Xtr"` for `["transition"]["upper"]`.
 
 ## References
 
-- Code and documentation: https://github.com/peterdsharpe/NeuralFoil
+- Documentation: https://peterdsharpe.github.io/NeuralFoil/
+- Code: https://github.com/peterdsharpe/NeuralFoil
 - Method and validation: https://arxiv.org/abs/2503.16323
 - AeroSandbox: https://github.com/peterdsharpe/AeroSandbox
