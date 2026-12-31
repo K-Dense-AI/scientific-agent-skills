@@ -247,6 +247,15 @@ class EndToEndTests(ScratchDirectoryTestCase):
         )
         self.assertIsNotNone(result)
 
+    def test_clustering_accepts_a_list_of_rows(self) -> None:
+        rows = [[0, 0], [0, 1], [1, 0], [9, 9], [9, 8], [8, 9]]
+        result = clustering_analysis.complete_clustering_analysis(
+            rows, scale=False, find_k=False, n_clusters=2
+        )
+        np.testing.assert_array_equal(result["X_processed"], rows)
+        labels = result["comparison"]["K-Means"]["labels"]
+        np.testing.assert_array_equal(labels == labels[0], [True] * 3 + [False] * 3)
+
     def test_the_classification_pipeline_trains_and_scores(self) -> None:
         frame = mixed_frame(120)
         rng = np.random.default_rng(4)

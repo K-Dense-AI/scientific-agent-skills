@@ -273,10 +273,10 @@ def complete_clustering_analysis(X, true_labels=None, scale=True,
     print("="*60)
     print("Clustering Analysis")
     print("="*60)
-    print(f"Data shape: {X.shape}")
 
     # Preprocess data
     X_processed = preprocess_for_clustering(X, scale=scale)
+    print(f"Data shape: {X_processed.shape}")
 
     # Find optimal K if requested
     optimization_results = None
