@@ -17,6 +17,7 @@ the values they were built from.
 from __future__ import annotations
 
 import argparse
+import filecmp
 import json
 import subprocess
 import sys
@@ -210,16 +211,14 @@ class FigureExportTests(unittest.TestCase):
 
 
 class ReportRunTests(unittest.TestCase):
-    """One end-to-end CLI run, shared by the assertions about its output."""
+    """End-to-end checks of a small seeded report."""
 
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls._directory = tempfile.TemporaryDirectory()
-        cls.output = Path(cls._directory.name) / "report"
+    @staticmethod
+    def run_report(output: Path) -> str:
         completed = subprocess.run(
             [
                 sys.executable, str(REPORT),
-                "--output-dir", str(cls.output),
+                "--output-dir", str(output),
                 "--background-size", "150",
                 "--explain-size", "12",
                 "--max-display", "5",
@@ -233,12 +232,25 @@ class ReportRunTests(unittest.TestCase):
             raise AssertionError(
                 f"tabular_report.py exited {completed.returncode}:\n{completed.stderr}"
             )
-        cls.stdout = completed.stdout
+        return completed.stdout
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls._directory = tempfile.TemporaryDirectory()
+        cls.output = Path(cls._directory.name) / "report"
+        cls.stdout = cls.run_report(cls.output)
         cls.metadata = json.loads((cls.output / "metadata.json").read_text())
 
     @classmethod
     def tearDownClass(cls) -> None:
         cls._directory.cleanup()
+
+    def test_same_seed_reproduces_report_in_the_same_environment(self) -> None:
+        repeat = self.output.with_name("repeat")
+        self.run_report(repeat)
+        for path in self.output.iterdir():
+            with self.subTest(artifact=path.name):
+                self.assertTrue(filecmp.cmp(path, repeat / path.name, shallow=False), path.name)
 
     def test_every_documented_artefact_is_written(self) -> None:
         expected = {

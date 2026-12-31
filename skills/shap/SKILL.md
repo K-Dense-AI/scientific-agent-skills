@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Python 3.12+ and uv for SHAP 0.52.0; model-specific libraries are optional.
 allowed-tools: "Read Bash"
 metadata:
-  version: "2.3"
+  version: "2.4"
   last-reviewed: "2026-10-01"
   upstream-version: "0.52.0"
   skill-author: K-Dense Inc.
@@ -272,6 +272,8 @@ uv run --no-project --python 3.12 --with "shap[plots]==0.52.0" \
 ```
 
 The script labels the default output as **benign probability**, retains the requested background up to the training-set size, and rejects non-finite validation tolerances. Its synthetic software checks and built-in dataset demo do not validate causal or clinical claims. Some SHAP 0.52.0 forest configurations fail explicit reconstruction (including seed 3 with 150 background rows); the script rejects those without writing report artifacts. See [references/troubleshooting.md](references/troubleshooting.md).
+
+Use the same `--seed` to repeat a report in the same environment. The script uses one worker to sum tree probabilities in a fixed order and seeds the point order and jitter in the plots.
 
 It exports `feature_importance.csv`, `first_row_contributions.csv`, `prediction_reconstruction.csv`, and `metadata.json`, plus `bar.png`, `beeswarm.png`, `waterfall-first-row.png`, and `scatter-top-feature.png`. Plot titles identify the selected class probability.
 

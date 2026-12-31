@@ -96,7 +96,7 @@ def parse_args() -> argparse.Namespace:
         "--seed",
         type=int,
         default=7,
-        help="Random seed for splitting, fitting, and background sampling.",
+        help="Random seed for splitting, fitting, background sampling, and plotting.",
     )
     parser.add_argument(
         "--atol",
@@ -187,7 +187,7 @@ def main() -> int:
         n_estimators=200,
         min_samples_leaf=3,
         random_state=args.seed,
-        n_jobs=-1,
+        n_jobs=1,  # Sum tree probabilities in a fixed order for repeatable CSV and JSON output.
     )
     model.fit(X_train, y_train)
 
@@ -273,6 +273,8 @@ def main() -> int:
         index=False,
     )
 
+    # SHAP 0.52 uses NumPy's global RNG for point order and jitter.
+    np.random.seed(args.seed)
     plot_title = f"SHAP for {dataset.target_names[int(model.classes_[args.class_index])]} probability"
     axis = shap.plots.bar(
         explanation,
