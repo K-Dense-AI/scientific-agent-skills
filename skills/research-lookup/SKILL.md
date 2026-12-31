@@ -4,7 +4,7 @@ description: "Compiles current scholarly evidence for a scientific manuscript or
 license: MIT license
 compatibility: Requires Python 3.10+ and network access; targets parallel-web-tools CLI 0.9.3 for Search, Extract, and Research. Optional keyless MCP requires mcp>=1.28,<2 and Python 3.10+. Explicit Chat requires requests and PARALLEL_API_KEY; optional Perplexity through openrouter.ai requires requests and OPENROUTER_API_KEY.
 metadata:
-  version: "1.8"
+  version: "1.9"
   last-reviewed: "2026-09-30"
   skill-author: K-Dense Inc.
   openclaw:
@@ -82,8 +82,10 @@ This explicit option uses the official MCP client to call `web_search` and
 `web_fetch` at `https://search.parallel.ai/mcp`. Anonymous search uses Fast mode.
 It fetches excerpts from up to three returned source URLs by default; use
 `--extract-limit 0` (or `--no-extract`) for search only, or a limit up to 10.
-`--max-results` caps retained search results locally. Queries and selected URLs
-are sent to Parallel, and requests identify this project through its User-Agent.
+`--max-results` caps unique valid source URLs in search order. Fetched
+excerpts appear with their matching source under `extraction_excerpts`.
+Parallel receives the query, selected URLs, connection IP address and project
+User-Agent. This option ignores environment proxies and does not follow redirects.
 Free service limits apply. No API keys or CLI credentials are sent, and errors
 never trigger a paid fallback. Each lookup has a 60-second total deadline.
 

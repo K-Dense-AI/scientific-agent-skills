@@ -256,11 +256,16 @@ class ResearchLookup:
         from anonymous_search import lookup
         evidence = lookup(query, max_results=self.max_results,
                           fetch_limit=self.mcp_fetch_limit, timeout=min(self.cli_timeout, 60))
-        sources = evidence["search"]["results"]
         pages = evidence["pages"]
+        fetched = {page["url"]: page["excerpts"] for page in pages["results"]}
+        sources = [
+            {**source, "extraction_excerpts": fetched.get(source["url"], [])}
+            for source in evidence["search"]["results"]
+        ]
         lines = ["Public web evidence (not a verified manuscript reference packet):"]
-        for source in sources + pages["results"]:
+        for source in sources:
             lines.extend([source.get("title") or source["url"], source["url"], *source["excerpts"]])
+            lines.extend(source["extraction_excerpts"])
         for label, payload in (("Search", evidence["search"]), ("Fetch", pages)):
             for key in ("errors", "warnings"):
                 if payload.get(key):
@@ -1005,10 +1010,8 @@ class ResearchLookup:
     def lookup(self, query: str) -> dict[str, Any]:
         """Perform one lookup while isolating errors in the result envelope."""
         backend = self._select_backend(query)
-        print(
-            f"[Research] Backend: {backend} | Query: {query[:80]}...",
-            file=sys.stderr,
-        )
+        detail = "" if backend == "mcp" else f" | Query: {query[:80]}..."
+        print(f"[Research] Backend: {backend}{detail}", file=sys.stderr)
         try:
             if backend == "mcp":
                 return self._anonymous_search(query)
@@ -1054,9 +1057,9 @@ class ResearchLookup:
                 time.sleep(delay)
             result = self.lookup(query)
             results.append(result)
+            detail = "" if result.get("backend") == "mcp" else f": {query[:50]}..."
             print(
-                f"[Research] Completed query {index + 1}/{len(queries)}: "
-                f"{query[:50]}...",
+                f"[Research] Completed query {index + 1}/{len(queries)}{detail}",
                 file=sys.stderr,
             )
         return results
