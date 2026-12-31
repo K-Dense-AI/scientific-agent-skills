@@ -2,7 +2,7 @@
 name: aerosandbox
 description: Sizes, analyzes and optimizes airplanes in Python with AeroSandbox, a library of aerodynamics (vortex lattice, viscous drag, airfoil polars), stability, propulsion, weight and atmosphere models with a gradient-based optimizer. Use for any script about an airplane, UAV, RC plane, glider or wing, such as sizing, lift, drag and spanwise loading, static margin and center of gravity, stability derivatives, trim, dynamic modes, motor, propeller and battery choice, endurance, range, glide and climb performance, or airfoil choice and shape, instead of writing textbook formulas, a vortex lattice or a SciPy optimization by hand.
 license: MIT
-compatibility: Requires Python 3.11+ and aerosandbox 4.3+, whose install brings NumPy, SciPy, CasADi, pandas, Matplotlib and NeuralFoil. Runs offline, on the CPU. AVL and XFoil binaries are optional, to verify results.
+compatibility: Requires Python 3.11+ and aerosandbox 4.6+, whose install brings NumPy, SciPy, CasADi, pandas, Matplotlib and NeuralFoil. Runs offline, on the CPU. AVL and XFoil binaries are optional, to verify results.
 metadata:
   version: "1.0"
   skill-author: Peter Sharpe
@@ -24,7 +24,7 @@ For a single airfoil, the smaller library NeuralFoil is enough. For separated or
 ## Install
 
 ```bash
-uv pip install "aerosandbox>=4.3"  # aerosandbox[full] adds 3D drawing and CAD export
+uv pip install "aerosandbox>=4.6"  # aerosandbox[full] adds 3D drawing and CAD export
 ```
 
 ```python
@@ -32,7 +32,7 @@ import aerosandbox as asb
 import aerosandbox.numpy as np  # instead of numpy wherever optimization variables flow through
 ```
 
-The code below was tested with AeroSandbox 4.3.0. Units are SI. Angles of attack, sideslip and control deflections are in degrees. Geometry axes: x aft, y right, z up.
+The code below was tested with AeroSandbox 4.6.2. Units are SI. Angles of attack, sideslip and control deflections are in degrees. Geometry axes: x aft, y right, z up.
 
 ## Complete scripts
 
@@ -62,12 +62,12 @@ If one of them answers the question at hand, read it first, then copy it and cha
 
 | Task | Use | Know this |
 |---|---|---|
-| Whole airplane: lift, drag, stability derivatives, neutral point | `asb.AeroBuildup(airplane, op_point).run()` or `.run_with_stability_derivatives()` | Viscous; includes fuselages and the wing's downwash on the tail. Takes arrays of operating points. A low `analysis_confidence` means that an airfoil is outside the range that the model knows. A high one does not rule out stall: sweep `alpha` to find it. For small airplanes (Reynolds numbers below 2e5), pass `model_size="medium"`. |
+| Whole airplane: lift, drag, stability derivatives, neutral point | `asb.AeroBuildup(airplane, op_point).run()` or `.run_with_stability_derivatives()` | Viscous; includes fuselages and the wing's downwash on the tail. Takes arrays of operating points. A low `analysis_confidence` means that an airfoil is outside the range that the model knows. A high one does not rule out stall: sweep `alpha_deg` to find it. For small airplanes (Reynolds numbers below 2e5), pass `model_size="medium"`. |
 | Lift along the span, induced drag, bending moment, where a wing stalls | `vlm = asb.VortexLatticeMethod(airplane, op_point)`, `vlm.run()`, `vlm.get_spanwise_loads(wing, include_stall_margin=True)` | Lift is inviscid. `CD` and `D` are the induced drag only, unless you pass `include_profile_drag=True`; do so to judge a winglet or a longer span. Leaves out fuselages. |
-| Trim: angle of attack, elevator, thrust | `asb.Trim(airplane=, op_point=, mass_props=, controls=["Elevator"])` | Gives `.op_point.alpha`, `.deflections["Elevator"]`, `.thrust`, `.static_margin`; with an array of velocities, for all of them. For a flying wing, compare with `analysis=functools.partial(asb.VortexLatticeMethod, include_profile_drag=True)`: with sweep, the default is inaccurate for elevons, and a lattice leaves out the friction that matters on small wings. |
+| Trim: angle of attack, elevator, thrust | `asb.Trim(airplane=, op_point=, mass_props=, controls=["Elevator"])` | Gives `.op_point.alpha_deg`, `.deflections_deg["Elevator"]`, `.thrust`, `.static_margin`; with an array of velocities, for all of them. For a flying wing, compare with `analysis=functools.partial(asb.VortexLatticeMethod, include_profile_drag=True)`: with sweep, the default is inaccurate for elevons, and a lattice leaves out the friction that matters on small wings. |
 | Phugoid, short period, Dutch roll | `asb.get_modes(trim.airplane, trim.op_point, mass_props, aero)` | Trim first; `aero` is from `AeroBuildup(trim.airplane, trim.op_point).run_with_stability_derivatives()`. |
 | Mass, center of gravity, inertia | `airplane.mass_properties(density=, areal_density=)`, `asb.MassProperties(mass=, x_cg=, Ixx=, ...)` | Add them up with `+`. |
-| Airfoil CL, CD, CM | `asb.Airfoil("naca2412").get_aero_from_neuralfoil(alpha=, Re=, mach=)` | Viscous; takes arrays; works inside an optimization. |
+| Airfoil CL, CD, CM | `asb.Airfoil("naca2412").get_aero_from_neuralfoil(alpha_deg=, Re=, mach=)` | Viscous; takes arrays; works inside an optimization. |
 | Choose an airfoil | `asb.find_airfoils(CL=, Re=, min_thickness=)` | Ranks a database of 2,174 airfoils by drag, in about 20 s. |
 | Motor, propeller, battery | `motor_propeller_battery_performance(...)` in `aerosandbox.library.propulsion_electric`, with `asb.Propeller.from_diameter_and_pitch(diameter, pitch)` | Speed, current and power for a given thrust or throttle. |
 | Range, endurance, fuel | `asb.Mission(drag=, fuel_flow=)`, or `electric_power=` | Climb, cruise and descent as segments. Each input is a function: `drag(op_point, lift)`, `fuel_flow(op_point, thrust)`, `electric_power(op_point, thrust)`. |
@@ -77,7 +77,7 @@ If one of them answers the question at hand, read it first, then copy it and cha
 
 `help(asb.Trim)` and the like say what a tool includes and leaves out, with an example that runs.
 
-Results for airplanes are dictionaries: `CL`, `CD`, `Cm`, `L`, `D`. (For airfoils, the moment coefficient is `CM`.) `run_with_stability_derivatives()` adds derivatives such as `CLa` and `Cma`, per radian, and the neutral point `x_np`. The static margin is `(x_np - airplane.xyz_ref[0]) / airplane.c_ref`, so set `xyz_ref` to the center of gravity (the default is the origin). For a flying wing, or a small airplane whose tail flies at a Reynolds number around 1e5 or below, compare `x_np` without fuselages to that of `VortexLatticeMethod`: they can differ by 10% of the chord, and the smaller static margin is the safe one. `x_np` also moves with `alpha` and the speed, by several percent of the chord: to place the center of gravity, take its smallest value over all flight conditions (arrays work), not the one in cruise. `s_ref`, `c_ref` and `b_ref`, the reference area, chord and span, are attributes, not methods.
+Results for airplanes are dictionaries: `CL`, `CD`, `Cm`, `L`, `D`. (For airfoils, the moment coefficient is `CM`.) `run_with_stability_derivatives()` adds derivatives such as `CLa` and `Cma`, per radian, and the neutral point `x_np`. The static margin is `(x_np - airplane.xyz_ref[0]) / airplane.c_ref`, so set `xyz_ref` to the center of gravity (the default is the origin). For a flying wing, or a small airplane whose tail flies at a Reynolds number around 1e5 or below, compare `x_np` without fuselages to that of `VortexLatticeMethod`: they can differ by 10% of the chord, and the smaller static margin is the safe one. `x_np` also moves with `alpha_deg` and the speed, by several percent of the chord: to place the center of gravity, take its smallest value over all flight conditions (arrays work), not the one in cruise. `s_ref`, `c_ref` and `b_ref`, the reference area, chord and span, are attributes, not methods.
 
 ## Geometry
 
@@ -101,10 +101,10 @@ fuselage = asb.Fuselage(
 airplane = asb.Airplane(  # xyz_ref: center of gravity
     wings=[wing], fuselages=[fuselage], xyz_ref=[0.08, 0, 0]
 )
-aero = asb.VortexLatticeMethod(airplane, asb.OperatingPoint(velocity=15, alpha=3)).run()
+aero = asb.VortexLatticeMethod(airplane, asb.OperatingPoint(velocity=15, alpha_deg=3)).run()
 ```
 
-An aileron, elevator or flap belongs to a cross-section and runs to the next one outboard: `asb.WingXSec(..., control_surfaces=[asb.ControlSurface(name="Elevator", hinge_point=0.75, deflection=-5, symmetric=True)])`. A positive deflection is trailing edge down, in degrees; ailerons have `symmetric=False`.
+An aileron, elevator or flap belongs to a cross-section and runs to the next one outboard: `asb.WingXSec(..., control_surfaces=[asb.ControlSurface(name="Elevator", hinge_point=0.75, deflection_deg=-5, symmetric=True)])`. A positive deflection is trailing edge down, in degrees; ailerons have `symmetric=False`.
 
 ## Optimization
 
@@ -117,7 +117,7 @@ alpha = opti.variable(init_guess=5, lower_bound=-5, upper_bound=12)
 
 atmo = asb.Atmosphere(altitude=0)
 Re = atmo.density() * speed * chord / atmo.dynamic_viscosity()
-aero = asb.Airfoil("sd7037").get_aero_from_neuralfoil(alpha=alpha, Re=Re)
+aero = asb.Airfoil("sd7037").get_aero_from_neuralfoil(alpha_deg=alpha, Re=Re)
 q = 0.5 * atmo.density() * speed**2
 CD = aero["CD"] + 0.015 + aero["CL"] ** 2 / (np.pi * 0.9 * span / chord)
 
@@ -133,7 +133,7 @@ For a trajectory, make each state a variable with `n_vars=N`, time a `np.linspac
 
 ## Check the results
 
-1. **Stall.** Sweep `alpha`, and check that `CL` still rises at your operating point. Below an `analysis_confidence` of about 0.8, the airfoil's shape, angle or Reynolds number is unusual: say so when you report the number. A high value does not rule out stall.
+1. **Stall.** Sweep `alpha_deg`, and check that `CL` still rises at your operating point. Below an `analysis_confidence` of about 0.8, the airfoil's shape, angle or Reynolds number is unusual: say so when you report the number. A high value does not rule out stall.
 2. **Maximum lift** is often 10 to 30% too high (measured with NACA airfoils), so the real stall speed is higher.
 3. **Stability.** For an airplane with a fuselage, `AeroBuildup` finds too little yaw stability (`Cnb`). Propellers are left out, and make an airplane less stable if they are ahead of the center of gravity.
 4. **Optimized designs.** Look at which variables ended at a bound: there, your limit decided, not the physics. Vary the most uncertain inputs, and see `sol.sensitivity_report()` for the parameters that matter.
