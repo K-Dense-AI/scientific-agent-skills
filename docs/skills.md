@@ -1,6 +1,6 @@
 # Scientific Skills
 
-This checkout contains **177 skills**. The catalog below groups skills by domain. Summaries mirror each skill's
+This checkout contains **178 skills**. The catalog below groups skills by domain. Summaries mirror each skill's
 current `description`; open its linked `SKILL.md` for setup, tested versions, workflows,
 and limitations. Browse the [illustrated skill guides](skill-guides/README.md) for
 scientist-facing explanations, or see [workflow examples](examples.md) for ways to combine them.
@@ -189,6 +189,7 @@ scientist-facing explanations, or see [workflow examples](examples.md) for ways 
 - **[FluidSim](../skills/fluidsim/SKILL.md)** - Plans, configures, inspects, restarts, and analyzes bounded FluidSim computational-fluid-dynamics simulations with explicit numerical-validity and HPC safety checks. Use for FluidSim solver selection, parameter review, FFT/MPI setup, output diagnostics, or restart compatibility.
 - **[OpenPIV](../skills/openpiv/SKILL.md)** - Performs Particle Image Velocimetry (PIV) analysis with OpenPIV. Use when extracting velocity fields from PIV image pairs, analyzing fluid dynamics or flow visualization experiments, cross-correlating interrogation windows, validating and replacing spurious PIV vectors, or computing vorticity, strain rate, and turbulence statistics from measured velocity fields.
 - **[SimPy](../skills/simpy/SKILL.md)** - Builds, inspects, tests, and analyzes bounded process-based discrete-event simulations with SimPy. Use for event scheduling, resource queues, interrupts, monitoring, independent replications, warm-up, and reproducible output analysis.
+- **[tensordict](../skills/tensordict/SKILL.md)** - Keeps the tensors of a PyTorch simulation, dataset, or trajectory together as one object with tensordict (TensorDict and TensorClass), so that indexing, stacking, device moves, saving, and torch.compile apply to all of them at once. Use when writing the state classes of a PyTorch simulation or library (particles, molecules, meshes, fields), batching systems of different sizes, or writing trajectories larger than memory. For chunked arrays in cloud storage use zarr-python; for graph neural networks use torch-geometric.
 - **[SymPy](../skills/sympy/SKILL.md)** - Performs exact symbolic mathematics with SymPy for algebra, calculus, equation solving, symbolic linear algebra, physics, and lambdify or LaTeX code generation. Use when a task needs symbolic results, explicit assumptions, or exact arithmetic; use NumPy or SciPy for purely numerical workloads.
 
 ### Data Analysis & Visualization
