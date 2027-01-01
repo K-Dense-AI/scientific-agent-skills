@@ -6,8 +6,8 @@ compatibility: Requires Python 3.10+, PyTorch 2.11+, and tensordict 0.16+. Needs
 metadata:
   version: "1.0"
   skill-author: Peter Sharpe
-  last-reviewed: "2026-12-23"
-  upstream-version: "0.16.0"
+  last-reviewed: "2027-01-01"
+  upstream-version: "0.17.0"
 ---
 
 # tensordict
@@ -24,7 +24,7 @@ Use something else for tables to filter, group, and join (Polars, pandas), array
 uv pip install "tensordict>=0.16"
 ```
 
-It is one pure-Python wheel for PyTorch 2.11 or later. Releases are not paired with PyTorch versions, so there is nothing to pin to match. This guide targets **tensordict 0.16.0**, released **2026-12-19**. Its Python code was run with that release on PyTorch 2.11, 2.14, 2.15, and 2.16, on CPU and GPU.
+It is one pure-Python wheel for PyTorch 2.11 or later. Releases are not paired with PyTorch versions, so there is nothing to pin to match. This guide targets **tensordict 0.17.0**, released **2027-01-01**. Its Python code was run with 0.17.0 and 0.16.2 on PyTorch 2.11, 2.15, and 2.16.
 
 ## Workflow
 
@@ -135,7 +135,7 @@ centers = atoms.pos.new_zeros(2, 3).index_add(0, atoms.system, atoms.pos) / n_at
 second = atoms[atoms.system == 1]  # batch_size [3]
 ```
 
-Values per system, such as the lattice or the energy, go in a second `TensorClass` with `batch_size=[systems]`. Bonds and mesh elements hold the numbers of their atoms or nodes: when you pack them, add the number of the first atom or node of their system. Nested tensors and padding are [other layouts](https://docs.pytorch.org/tensordict/stable/variable_size_batches.html).
+Values per system, such as the lattice or the energy, go in a second `TensorClass` with `batch_size=[systems]`. Bonds and mesh elements hold the numbers of their atoms or nodes: when you pack them, add the number of the first atom or node of their system. From tensordict 0.17 on, a `Packed` field (experimental) does this bookkeeping. `Packed`, nested tensors, and padding are described under [layouts for samples of different sizes](https://docs.pytorch.org/tensordict/stable/variable_size_batches.html).
 
 ## Check the physics
 
@@ -158,7 +158,7 @@ A trajectory that opens is not yet complete: after an interrupted run, the steps
 ## Mistakes to avoid
 
 - `batch_size` holds only the dimensions that every field shares. Keep a value that the whole batch shares, such as a periodic box, in an object of its own. You can also wrap it, `box=UnbatchedTensor(box)`, with `from tensordict import UnbatchedTensor` (experimental), but only if all the objects that you stack or concatenate have the same value: the result keeps the first one, which would be the wrong box for the others. `memmap` does not take it.
-- A field name that `TensorClass` already uses, such as `load`, `frac`, `values`, or `names`, raises. Rename the field, or write `class Beam(TensorClass, shadow=True)`. `batch_size` is always taken.
+- A field name that `TensorClass` already uses, such as `names` or `shape`, raises. Up to 0.16, so do `load`, `frac`, and `values`. Rename the field, or write `class Beam(TensorClass, shadow=True)`. `batch_size` is always taken.
 - A list is split over the batch, or becomes a tensor. For one value that all items share, such as the names of the species, use `NonTensorData([...])`, with `from tensordict import NonTensorData`.
 - `x.to(torch.float64)` also casts integer fields, such as indices and atomic numbers. Write `x.to(torch.float64, cast_filter=tensordict.is_inexact)`.
 - Read a field with `x.pos` or `x.get("pos")`, not `x["pos"]`: a tensorclass is indexed along its batch dimensions.
